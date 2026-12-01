@@ -1,0 +1,8 @@
+{
+  "appId": "it.mardok.rottentales",
+  "appName": "The Rotten Tales",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#04162A"
+  }
+}
