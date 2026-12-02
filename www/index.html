@@ -63,9 +63,9 @@ canvas.fx{pointer-events:none}
 .sign{transform-origin:45% 0;animation:swing 4.6s ease-in-out infinite}
 @keyframes swing{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
 .talk{display:flex;gap:4%;width:100%;height:100%;align-items:center}
-.talk .face{flex:0 0 44%;aspect-ratio:336/296;border-radius:10px;box-shadow:inset 0 0 0 3px #6b3a22,0 3px 10px #0006}
-.qs{flex:1;display:flex;flex-direction:column;gap:10px;align-items:stretch}
-.qs .fbtn{text-align:left;font-size:clamp(13px,1.7cqi,22px)}
+.talk .face{flex:0 0 38%;background-repeat:no-repeat;aspect-ratio:336/296;border-radius:10px;box-shadow:inset 0 0 0 3px #6b3a22,0 3px 10px #0006}
+.qs{flex:1;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.qs .fbtn{text-align:left;font-size:clamp(12px,1.45cqi,19px);padding:.3em .9em;min-height:36px}
 .qs .fbtn.done{opacity:.55}
 .places{flex-wrap:wrap;gap:3% 3%;align-content:center}
 .place{flex:0 0 27%!important;max-width:27%!important;gap:3px!important;font-family:inherit}
@@ -99,8 +99,9 @@ canvas.fx{pointer-events:none}
 #pop.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
 #pop>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 18px #000c)}
 #close{position:absolute;left:86%;top:3%;width:12%;height:19%;border:0;background:transparent;cursor:pointer;border-radius:50%}
-#content{position:absolute;left:12%;top:19%;width:76%;height:55%;display:grid;place-items:center}
-#caption{position:absolute;left:17%;right:17%;top:75%;text-align:center;color:#4a2414;font-size:clamp(12px,1.65cqi,23px);line-height:1.08}
+#content{position:absolute;left:12%;top:16%;width:76%;height:54%;display:grid;place-items:center}
+#caption{position:absolute;left:16%;right:16%;top:72%;max-height:17%;overflow:hidden;text-align:center;color:#4a2414;font-size:clamp(12px,1.65cqi,23px);line-height:1.08}
+#caption.long{font-size:clamp(11px,1.32cqi,18px);line-height:1.12}
 .zoom{position:relative;max-width:100%;max-height:100%;border-radius:10px;box-shadow:inset 0 0 0 3px #6b3a22,0 3px 10px #0006;overflow:hidden}
 .zoom .hot{border-radius:8px}
 /* gioco delle tre carte */
@@ -182,7 +183,7 @@ canvas.fx{pointer-events:none}
 <script>
 {
 const $=id=>document.getElementById(id),stage=$('stage'),sceneEl=$('scene');
-const ITEMS={carte:{img:'it_carte.png',name:'il mazzo del banco'},moneta:{img:'it_moneta.png',name:'una moneta appiccicosa'},boccale:{img:'it_boccale.png',name:'un boccale di birra tiepida'},rum:{img:'it_rum.png',name:'una bottiglia di rum del polpo'},bottone:{img:'it_bottone.png',name:'il bottone del gufo'},grappa:{img:'it_sali.png',name:'la grappa tripla X'},sapone:{img:'it_sapone.png',name:'una saponetta mai usata'}};
+const ITEMS={carte:{img:'it_carte.png',name:'il mazzo del banco'},moneta:{img:'it_moneta.png',name:'una moneta appiccicosa'},boccale:{img:'it_boccale.png',name:'un boccale di birra tiepida'},rum:{img:'it_rum.png',name:'una bottiglia di rum del polpo'},bottone:{img:'it_bottone.png',name:'il bottone del gufo'},grappa:{img:'it_sali.png',name:'la grappa tripla X'},sapone:{img:'it_sapone.png',name:'una saponetta mai usata'},manifesto:{img:'it_manifesto.png',name:'il manifesto della veglia'},fungo:{img:'it_fungo.png',name:'un fungo a pois'},specchio:{img:'it_specchio.png',name:'uno specchio nuovo di zecca'},lampada:{img:'it_lampada.png',name:'la lampada a olio del becchino'}};
 const PLACES=[['bar','Il Boccale Marcio'],['porto','Il porto'],['foresta','La foresta'],['stanza','La casa nel bosco'],['bagno','Il bagno']];
 const SLOT_X=[21.07-6,35.86-6,50.57-6,65.21-6,80-6];
 let S,cur,hist=[],popOpen=false;
@@ -191,27 +192,28 @@ const reset=()=>{S={inv:[],sel:null,f:{},v:{}};osteAsked=new Set();hist=[];rende
 /* ---------- scene ---------- */
 const SC={
  bar:{img:'bar.jpg',W:1870,H:841,
-  flames:[[888,260,20,37],[139,591,30,57],[1729,464,26,47]],
-  glows:[[892,256,131,'flick'],[139,587,198,'flick'],[1709,456,164,'flick'],[1064,155,322,'flick'],[162,286,207,'flick'],[684,268,217,'flick']],
+  flames:[[839,255,20,37],[133,593,30,57],[1727,456,26,47]],
+  glows:[[843,251,131,'flick'],[134,587,198,'flick'],[1708,448,164,'flick'],[1043,151,322,'flick'],[141,268,207,'flick'],[663,266,217,'flick']],
   smoke:[],
   hot:[
-   {r:[1201,176,1539,473],act:oste,when:()=>!S.f.oste},
-   {r:[1201,176,1539,473],say:'«Il barile vuole una moneta. Io non faccio credito, nemmeno ai morti», brontola l\'oste.',when:()=>S.f.oste},
-   {r:[696,315,1082,738],act:gorgo,when:()=>!S.f.carte},
-   {r:[696,315,1082,738],say:'Gorgo russa sul bancone, abbracciato al nulla. Senza mazzo sembra quasi innocente.',when:()=>S.f.carte},
-   {r:[1551,210,1714,406],act:barrel},
-   {r:[1222,67,1631,174],act:shelf},
-   {r:[933,191,1144,358],act:shelf},
-   {r:[368,75,557,213],say:'L\'insegna del “Boccale Marcio”. Cigola anche senza vento: dicono sia il fantasma di un cliente che non ha pagato.'},
-   {r:[609,164,758,376],say:'Dalla finestra entra una luce calda. Fuori, invece, fa freddo pure ai fantasmi.'},
-   {r:[939,22,1190,193],say:'La lampada ronza come una mosca intrappolata.'},
-   {r:[375,720,493,759],say:'Monete incollate al tavolo con la birra secca. Ci hanno provato in tanti. Ci sono ancora le unghie.'},
-   {r:[369,539,531,695],say:'Un boccale abbandonato a metà. Qui nessuno lascia la birra, a meno che non sia morto. Brutto segno.'},
-   {r:[295,626,426,700],say:'Olive. Almeno, speri che siano olive.'},
-   {r:[190,433,332,624],say:'Tre X sull\'etichetta: “velenoso ma buono”.'},
-   {r:[1609,400,1710,458],say:'Arance. Le uniche cose sane del locale, e nessuno le tocca.'},
-   {r:[1030,549,1193,756],say:'Sullo sgabello c\'è inciso: “Qui è morto Gustavo. Due volte.”'},
-   {r:[209,206,444,486],act:()=>go('porto')}
+   {r:[1191,174,1518,460],act:oste,when:()=>!S.f.oste},
+   {r:[1191,174,1518,460],say:'«Il barile vuole una moneta. Io non faccio credito, nemmeno ai morti. Soprattutto ai morti», brontola l\'oste.',when:()=>S.f.oste},
+   {r:[706,301,1081,712],act:gorgo,when:()=>!S.f.carte},
+   {r:[706,301,1081,712],say:'Gorgo russa sul bancone, abbracciato al nulla. Senza mazzo sembra quasi innocente.',when:()=>S.f.carte},
+   {r:[1529,208,1686,397],act:barrel},
+   {r:[1210,71,1597,172],act:shelf},
+   {r:[915,189,1111,344],act:shelf},
+   {r:[455,150,726,564],say:'«Veglia funebre del becchino.» Sotto, a matita, qualcuno ha scritto: «Era ora». Qualcun altro ha cancellato.'},
+   {r:[352,61,517,182],say:'L\'insegna del “Boccale Marcio”. Cigola anche senza vento: dicono sia il fantasma di un cliente che non ha pagato.'},
+   {r:[588,161,737,374],say:'Dalla finestra entra una luce calda. Fuori, invece, fa freddo pure ai fantasmi.'},
+   {r:[924,23,1165,187],say:'La lampada ronza come una mosca intrappolata.'},
+   {r:[341,718,450,754],say:'Monete incollate al tavolo con la birra secca. Ci hanno provato in tanti. Ci sono ancora le unghie.'},
+   {r:[337,551,486,694],say:'Un boccale abbandonato a metà. Qui nessuno lascia la birra, a meno che non sia morto. Brutto segno.'},
+   {r:[271,629,389,696],say:'Olive. Almeno, speri che siano olive.'},
+   {r:[183,454,309,624],say:'Tre X sull\'etichetta: “velenoso ma buono”.'},
+   {r:[1590,392,1691,450],say:'Arance. Le uniche cose sane del locale, e nessuno le tocca.'},
+   {r:[1031,533,1188,732],say:'Sullo sgabello c\'è inciso: “Qui è morto Gustavo. Due volte.”'},
+   {r:[164,205,365,444],act:()=>go('porto')}
   ]},
  porto:{img:'porto.jpg',W:1870,H:841,
   flames:[[604,598,23,42]],
@@ -221,24 +223,26 @@ const SC={
    {r:[1498,254,1690,423],act:captain},
    {r:[978,222,1137,372],act:()=>S.f.timbro?go('foresta'):say('Il passaggio verso la foresta. Un cartello cucito dice: “Solo col timbro del capitano”.')},
    {r:[1241,413,1376,543],say:'Un gabbiano con lo sguardo di chi ha visto troppo, e ne ha mangiato una parte.'},
-   {r:[134,316,399,618],say:'«Ancora una e poi vado a casa», dice da quarant\'anni.'},
-   {r:[630,436,1047,653],say:'Dorme con la faccia nel rum. Meglio non svegliarlo: morde.'},
-   {r:[409,331,620,478],act:polpo},
+   {r:[134,316,399,618],say:'«Il becchino? Offriva sempre da bere. Adesso chi ci paga le birre, i vivi?» Si gratta la testa: «E poi… come mi chiamo, io?»'},
+   {r:[630,436,1047,653],say:'Dorme con la faccia nel rum e borbotta nel sonno: «Black… stitch… il cuore… dove non guarda più…»'},
+   {r:[409,331,620,478],act:polpo,when:()=>!S.f.rosa},
+   {r:[409,331,620,478],say:'Il polpo mescola le carte con sei braccia e si asciuga l\'occhio con le altre due. «Va\' dalla Rosa, nel bosco.»',when:()=>S.f.rosa},
    {r:[563,538,649,653],say:'Una candela fatta col grasso di chissà chi. Profuma di zuppa.'},
    {r:[1778,191,1845,320],say:'L\'oblò dell\'ufficio. Dentro c\'è un pesce che legge il giornale.'},
    {r:[1629,374,1789,562],say:'Un tentacolo esce dalla cassa. Saluta. Tu ricambi, per educazione.'},
    {r:[69,-25,551,321],say:'La “Carcassa”. Galleggia per dispetto.'}
   ]},
- stanza:{img:'stanza.jpg',W:1870,H:841,
+ stanza:{get img(){return S&&S.f&&S.f.sveglia?'stanza2.jpg':'stanza.jpg'},W:1870,H:841,
   flames:[[978,366,26,50],[1142,402,16,36],[1675,593,30,63]],
   glows:[[980,362,202,'flick'],[1143,398,125,'flick'],[1675,591,203,'flick'],[137,285,204,'flick'],[1561,125,173,'flick']],
   smoke:[[660,329],[1058,444]],
   hot:[
-   {r:[346,239,878,730],act:doll,when:()=>!S.f.sveglia},
+   {r:[346,239,878,730],act:doll,when:()=>!S.f.lampada},
+   {r:[346,239,878,730],say:'La Rosa fuma alla finestra: «Il sentiero del cimitero parte dietro il cottage. Tieni accesa la lampada, straccetto.»',when:()=>S.f.lampada},
    {r:[64,641,346,832],act:chest,when:()=>!S.f.baule},
    {r:[64,641,346,832],say:'Il baule è vuoto. Dentro resta solo l\'odore di grappa e di segreti.',when:()=>S.f.baule},
    {r:[1389,74,1596,697],act:()=>go('bagno')},
-   {r:[1002,-13,1305,369],say:'Un ritratto: sembra l\'oste, ma ha più denti e meno debiti. Il fratello, forse.'},
+   {r:[1002,-13,1305,369],say:'Un ritratto: sembra l\'oste, ma ha più denti e meno debiti. Sotto, una dedica cucita: «Alla mia Rosa».'},
    {r:[399,-8,669,283],say:'Dalla finestra si vede la foresta. Gli alberi guardano dentro, curiosi.'},
    {r:[775,70,948,307],say:'Libri con titoli come “Come cucire un marito” e “Cento ricette con le dita”.'},
    {r:[1731,179,1831,545],say:'Un reggiseno appeso alla porta, rosso fuoco. Qui dentro nessuno si vergogna di niente.'},
@@ -277,6 +281,7 @@ const SC={
    {r:[769,331,889,483],say:'La lanterna è accesa. Qualcuno aspetta visite… o cena.'},
    {r:[1594,639,1731,765],say:'Un teschio di pezza. Sorride più di molti vivi.'},
    {r:[254,479,454,679],say:'Funghi rossi a pois. Il cartello dice “commestibili”. Il cartello mente.'},
+   {r:[398,600,505,720],act:e=>{S.f.fungo=true;give('fungo',e.target);build(cur);say('Cogli il fungo più piccolo. Puzza di cantina e di segreti: potrebbe servire, più avanti.')},when:()=>!S.f.fungo},
    {r:[1368,412,1491,524],say:'Una finestra calda. Dentro si muove un\'ombra con troppe braccia.'}
   ]}
 };
@@ -294,7 +299,7 @@ function build(id){
     h+=`<img class="fx" id="pboat" src="p_boat.png" alt="" style="${pct(s,95,11,451,321)}">`;
     h+=`<img class="fx" src="p_front.png" alt="" style="${pct(s,0,278,693,191)}">`;
     h+=`<img class="fx" id="pdrool" src="p_drool.png" alt="" style="${pct(s,839,555,34,93)}">`}
-  if(id==='bar')h+=`<img class="fx sign" src="sign.png" alt="" style="${pct(s,354,39,219,184)}">`;
+  if(id==='bar')h+=`<img class="fx sign" src="sign.png" alt="" style="${pct(s,338,28,195,164)}">`;
   if(id==='foresta'){h+=`<div class="fx owl${S.f.gufo?' count':''}" id="owl" style="${pct(s,305,62,96,114)}"></div>`;if(S.f.bottone)h+=`<div class="fx patch" style="${pct(s,40,242,94,94)}${crop(id,164,284,94,94)}"></div>`;
     if(S.f.porta)h+=`<div class="fx doorlight" style="${pct(s,1017,350,257,343)}"></div>`;
     h+=`<canvas class="fx" id="flies" style="inset:0;width:100%;height:100%"></canvas>`}
@@ -366,7 +371,7 @@ function openPop(fromEvt,html,cap){
   const p=$('pop'),st=stage.getBoundingClientRect();
   if(fromEvt){const pr=p.getBoundingClientRect?null:null;const x=(fromEvt.clientX-st.left)/st.width*100,y=(fromEvt.clientY-st.top)/st.height*100;
     p.style.transformOrigin='50% 50%'}
-  $('content').innerHTML=html;$('caption').textContent=cap||'';
+  $('content').innerHTML=html;setCaption(cap||'');
   $('veil').classList.add('on');p.classList.add('on');popOpen=true;$('msg').classList.remove('show')}
 let popOnClose=null;
 function closePop(quiet){$('pop').classList.remove('on');$('veil').classList.remove('on');popOpen=false;game=null;const f=popOnClose;popOnClose=null;if(f)f()}
@@ -384,11 +389,11 @@ function openZoom(sc,r,cap,hots){zoomHots=hots||[];openPop(lastEvt,zoomHTML(sc,r
 /* tavolo da gioco */
 function openTable(){
   if(S.sel){nope();return}
-  openZoom('bar',[265,589,714,786],S.f.vinto?'Il banco è sparito. Il suo mazzo è rimasto sul tavolo.':'Un tavolo da gioco. Le carte sono unte, le monete incollate dalla birra secca.',[
+  openZoom('bar',[241,597,655,779],S.f.vinto?'Il banco è sparito. Il suo mazzo è rimasto sul tavolo.':'Un tavolo da gioco. Le carte sono unte, le monete incollate dalla birra secca.',[
     {r:[268,722,434,821],act:(e,b)=>{if(S.f.vinto){if(S.f.carte)return;S.f.carte=true;give('carte',b);setCaption('Ti prendi il mazzo. Potrebbe servire a barare.');setTimeout(()=>{closePop();build(cur);say('Il tavolo ha dato tutto quello che poteva. Ora è solo appiccicoso.')},1300);return}startShell()}},
     {r:[649,803,733,851],act:()=>setCaption(S.f.vinto?'Questa l\'hai già vinta.':'Incollata al legno. Il banco te la lascia solo se lo batti a “tre carte”. Tocca le carte.')},
     {r:[552,660,740,754],act:()=>setCaption('La cicca brucia ancora. Il fumo disegna una faccia che non ti piace.')}])}
-const setCaption=t=>$('caption').textContent=t;
+const setCaption=t=>{const c=$('caption');c.textContent=t;c.classList.toggle('long',t.length>150)};
 
 /* ---------- enigma: gioco delle tre carte ---------- */
 let game=null;
@@ -414,10 +419,10 @@ $('content').addEventListener('click',e=>{const c=e.target.closest('.card');if(!
 async function barrel(e){
   if(S.f.birra)return say('Il barile è a secco. Come il tuo portafoglio.');
   if(S.sel==='moneta'){animating=true;S.f.birra=true;AU.sfx('whoosh');
-    const t=throwItem('moneta',[{x:1637,y:93,s:1,r:380,t:.45,e:'ease-in'},{x:1638,y:252,s:.8,r:640,t:.72,e:'ease-out'},{x:1629,y:209,s:.78,r:700,t:.84,e:'ease-in'},{x:1630,y:260,s:.25,r:760,o:0,t:1}],1400);
+    const t=throwItem('moneta',[{x:1622,y:92,s:1,r:380,t:.45,e:'ease-in'},{x:1611,y:247,s:.8,r:640,t:.72,e:'ease-out'},{x:1601,y:206,s:.78,r:700,t:.84,e:'ease-in'},{x:1603,y:256,s:.25,r:760,o:0,t:1}],1400);
     take('moneta');setTimeout(()=>AU.sfx('coin'),1000);setTimeout(()=>AU.sfx('coin',.6),1250);await t;
     say('La moneta salta sul barile, rimbalza e sparisce nella fessura cucita. Il rubinetto tossisce e riempie un boccale di schiuma.');
-    await wait(250);await mugUnderTap(1623,389);animating=false;return}
+    await wait(250);await mugUnderTap(1600,381);animating=false;return}
   if(S.sel)return nope();
   say('Sul barile c\'è una fessura cucita, giusta per una moneta. Qui nemmeno l\'aria è gratis.')}
 async function captain(){
@@ -426,7 +431,7 @@ async function captain(){
     const t=throwItem('boccale',[{x:1443,y:207,s:1.15,r:-8,t:.45},{x:1603,y:347,s:1.1,r:-15,t:.68},{x:1609,y:339,s:1.1,r:-80,t:.86},{x:1609,y:339,s:1,r:-85,o:0,t:1}],1700);
     take('boccale');setTimeout(()=>AU.sfx('gulp'),1150);await t;animating=false;return say('Il capitano tracanna il boccale in un sorso e ti timbra la fronte. Ora il passaggio verso la foresta è aperto.',5200)}
   if(S.sel)return nope();
-  say('«Timbri? Solo a chi mi bagna la gola», biascica il capitano del porto.')}
+  say('«Il bosco? Di notte? Timbro solo chi mi bagna la gola», biascica il capitano del porto. Gli manca un bottone della giacca, e non se ne accorge.')}
 $('endbtn').addEventListener('click',reset);
 $('map').addEventListener('click',()=>{if(popOpen)closePop();S.sel=null;renderBag();
   openPop(null,`<div class="places">${PLACES.map(([id,n])=>S.v[id]?`<button class="place${id===cur?' here':''}" data-go="${id}"><div class="th" style="background-image:url(${SC[id].img})"></div><span class="fbtn">${n}</span></button>`
@@ -435,28 +440,41 @@ $('map').addEventListener('click',()=>{if(popOpen)closePop();S.sel=null;renderBa
 $('content').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const id=b.dataset.go;closePop();if(id===cur)return say('Sei già qui. La mappa ti guarda con compassione.');go(id)});
 
 const OSTE=[
+ ['Sono qui per l\'annuncio del cimitero.','«Il cimitero? Arrivi tardi, straccetto. Il becchino è morto ieri notte, proprio tra le sue tombe. Stasera c\'è la veglia: tieni, è un manifesto. Ne ho stampati cento e non viene nessuno.»'],
+ ['Com\'è morto il becchino?','«Dicono di cuore. Io dico che uno che scava fosse da quarant\'anni non muore di cuore. Il vecchio giocava a carte col polpo, al porto: lui sa più di me.»'],
  ['Chi è quello che dorme sul bancone?','«Gorgo. Bara a tre carte anche nel sonno. Toccagli la spalla e scommetti: se trovi l\'asso, paga. Se no, ti mangia un dito.»'],
- ['Cosa si beve qui?','«Quello che esce dal barile. Ma il barile vuole una moneta: io non servo gratis, nemmeno a mia madre.»'],
- ['Come esco da questo posto?','«L\'arco porta al porto. Il capitano timbra solo chi gli bagna la gola. E nella foresta c\'è un gufo che conta tutto quello che vede. Tutto.»']];
+ ['Cosa si beve qui?','«Quello che esce dal barile. Ma il barile vuole una moneta: io non servo gratis, nemmeno a mia madre.»']];
 let osteAsked=new Set();
 function oste(){
   if(S.sel){nope();return}
-  openPop(lastEvt,`<div class="talk"><div class="face" style="${crop('bar',1207,176,336,296)}"></div><div class="qs">${OSTE.map((q,i)=>`<button class="fbtn${osteAsked.has(i)?' done':''}" data-q="${i}">${q[0]}</button>`).join('')}</div></div>`,'L\'oste asciuga un boccale con uno straccio più sporco del boccale.');
-  popOnClose=()=>{if(osteAsked.has(0)){S.f.oste=true;build(cur);say('L\'oste torna ad asciugare. Hai saputo quello che serviva.')}}}
-$('content').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=+b.dataset.q;osteAsked.add(i);b.classList.add('done');setCaption(OSTE[i][1])});
+  openPop(lastEvt,`<div class="talk"><div class="face" style="${crop('bar',1197,173,324,285)}"></div><div class="qs">${OSTE.map((q,i)=>`<button class="fbtn${osteAsked.has(i)?' done':''}" data-q="${i}">${q[0]}</button>`).join('')}</div></div>`,'L\'oste asciuga un boccale con uno straccio più sporco del boccale. Ti squadra: «Tu non sei di qui.»');
+  popOnClose=()=>{if(osteAsked.has(0)&&osteAsked.has(2)){S.f.oste=true;build(cur);say('L\'oste torna ad asciugare. Hai saputo quello che serviva.')}}}
+$('content').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=+b.dataset.q;if(b.closest('.dolltalk'))return;if(b.closest('.polpotalk'))return;osteAsked.add(i);b.classList.add('done');setCaption(OSTE[i][1]);if(i===0&&!S.f.manifesto){S.f.manifesto=true;setTimeout(()=>give('manifesto',b),900)}});
 function gorgo(){
   if(S.sel){nope();return}
   if(!S.f.oste)return say('Russa con la lingua fuori e un boccale rovesciato in mano. L\'oste saprà chi è.');
   openPop(lastEvt,'','');startShell()}
 /* ---------- casa nel bosco ---------- */
+const ROSA=[
+ ['Chi era il becchino, per te?','«Il mio rattoppatore. Mi ricuciva gli strappi senza chiedere niente in cambio. In questa città è più raro di un cuore.»'],
+ ['Cos\'è il Cuore di Pezza?','«Il cuore di Rotten City. Cucito con i fili delle prime creature della città: tiene insieme corpi e anime. Da quando è sparito perdiamo pezzi… e qualcuno perde anche la memoria.»'],
+ ['Perché lo hanno ucciso?','«Perché sapeva. Capitan Blackstitch aiutò a far sparire il Cuore e prima di morire lasciò un indizio sulla sua tomba. Solo il mio vecchio riuscì a leggerlo. Una notte, ubriaco, mi disse: “dorme dove il capitano non può più guardare”.»'],
+ ['E io cosa dovrei fare?','«Il suo lavoro. Il vecchio lasciava tutto in ordine: attrezzi, appunti… e questa. Era sua. Il sentiero per il cimitero parte dal bosco, e senza luce non lo trovi.»']];
+let rosaAsked=new Set();
 function doll(){
-  if(S.sel==='sapone')return wakeDoll();
+  if(S.f.sveglia){if(S.sel)return nope();return rosaTalk()}
+  if(S.sel==='specchio')return wakeDoll();
   if(S.sel)return nope();
-  say(S.f.specchio?'Nel sonno sussurra: «Il mio baule… il mio tesoro… nessuno deve sapere che mi lavo»':'Dorme con la sigaretta accesa e il rossetto sbavato. Nel sonno biascica: «Chi ha rotto il mio specchio…»')}
+  say(S.f.specchio?'Nel sonno sussurra: «Il mio baule… il mio specchio nuovo… nessuno deve vedermi così»':'Dorme con la sigaretta accesa e il rossetto sbavato. Nel sonno biascica: «Chi ha rotto il mio specchio… non mi sveglio finché non mi vedo bella»')}
 async function wakeDoll(){animating=true;AU.sfx('whoosh');
-  const t=throwItem('sapone',[{x:572,y:199,s:1.1,r:-20,t:.5},{x:491,y:319,s:1,r:10,t:.7},{x:529,y:318,s:1,r:-10,t:.85},{x:491,y:319,s:.9,r:0,o:0,t:1}],1600);
-  take('sapone');await t;AU.sfx('whoosh');await wait(400);S.f.sveglia=true;build(cur);animating=false;
-  say('Le passi la saponetta sotto il naso. L\'odore di pulito la sveglia di colpo, disgustata. Starnutisce cenere e apre un occhio solo: «Chi ti manda? Mio fratello, l\'oste?» — Fine della demo —',7500);$('endbtn').style.display='block'}
+  const t=throwItem('specchio',[{x:572,y:199,s:1.1,r:-10,t:.55},{x:470,y:330,s:1.05,r:0,t:.8},{x:470,y:330,s:.9,r:0,o:0,t:1}],1500);
+  take('specchio');await t;AU.sfx('coin',.4);
+  $('fade').classList.remove('off');await wait(600);S.f.sveglia=true;build(cur);$('fade').classList.add('off');await wait(500);animating=false;
+  say('Si specchia, si sistema un ricciolo e apre gli occhi: «Finalmente un po\' di gentilezza in questa città. Siediti, straccetto: parliamo del mio becchino.»',6000)}
+function rosaTalk(){
+  openPop(lastEvt,`<div class="talk dolltalk"><div class="face" style="${crop('stanza',300,215,330,250)}aspect-ratio:330/250"></div><div class="qs">${ROSA.map((q,i)=>`<button class="fbtn${rosaAsked.has(i)?' done':''}" data-rq="${i}">${q[0]}</button>`).join('')}</div></div>`,'La Rosa accende una sigaretta con un\'altra sigaretta.')}
+$('content').addEventListener('click',e=>{const b=e.target.closest('[data-rq]');if(!b)return;const i=+b.dataset.rq;rosaAsked.add(i);b.classList.add('done');setCaption(ROSA[i][1]);
+  if(i===3&&!S.f.lampada){S.f.lampada=true;setTimeout(()=>{give('lampada',b);popOnClose=()=>{build(cur);say('La lampada a olio del becchino. Il sentiero per il cimitero comincia nel bosco: la tua avventura parte da qui. — Fine della demo —',7000);$('endbtn').style.display='block'}},900)}});
 /* puzzle: lo specchio rotto, tessere scorrevoli 3x3 */
 let board=[],moves=0;const N=3,EMPTY=N*N-1;
 function placeTiles(){const m=$('content').querySelector('.mirror');if(!m)return;
@@ -486,14 +504,26 @@ function chest(){
   code=[0,0,0];
   openPop(lastEvt,`<div class="lock">${code.map((d,i)=>`<button class="dial" data-d="${i}">${d}</button>`).join('')}</div>`,'Un lucchetto a tre rotelle. Tocca le rotelle per cambiare i numeri.')}
 $('content').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||S.f.baule)return;const i=+b.dataset.d;code[i]=(code[i]+1)%10;b.textContent=code[i];AU.sfx('coin',.2);
-  if(code.join('')==='317'){S.f.baule=true;AU.creak();setCaption('Clac! Il lucchetto cede. Dentro, avvolta in un fazzoletto come un gioiello, c\'è una saponetta. In questa casa è il tesoro più raro.');
-    setTimeout(()=>{give('sapone',b);setTimeout(()=>{closePop();build(cur)},1000)},700)}});
+  if(code.join('')==='317'){S.f.baule=true;AU.creak();setCaption('Clac! Il lucchetto cede. Dentro, avvolto in un boa di piume, c\'è uno specchio nuovo di zecca. Mai usato: lei aspettava un\'occasione.');
+    setTimeout(()=>{give('specchio',b);setTimeout(()=>{closePop();build(cur)},1000)},700)}});
 const SHELF=['Bottiglie con due X: “velenoso”. Con tre X: “velenoso ma buono”.','Una bottiglia rossa respira. Lentamente, ma respira.','In una bottiglia c\'è un occhio di vetro. Ti segue mentre ti muovi.','Su un\'etichetta, scritto a mano: “Per il polpo. Non toccare. Lui lo sa.”'];let shelfI=0;
 function shelf(){if(S.sel){nope();return}say(SHELF[shelfI++%SHELF.length])}
+const POLPO=[
+ ['Conoscevi il becchino?','«Ogni giovedì, a carte. Barava peggio di me, e io ho otto braccia. Era l\'unico in città che non perdeva mai pezzi.»'],
+ ['Di cosa parlava, ultimamente?','«Di un pirata morto: Capitan Blackstitch. E di un cuore… di pezza. Diceva che qualcuno lo stava cercando. Poi ha smesso di parlare. Per sempre.»'],
+ ['Chi può dirmi di più?','«La Rosa, nella casa del bosco. Lei e il vecchio erano… intimi. Il capitano ti fa passare, se gli bagni la gola.»']];
+let polpoAsked=new Set();
+function polpoTalk(){
+  openPop(lastEvt,`<div class="talk polpotalk"><div class="face" style="${crop('porto',395,300,250,200)}aspect-ratio:250/200"></div><div class="qs">${POLPO.map((q,i)=>`<button class="fbtn${polpoAsked.has(i)?' done':''}" data-pq="${i}">${q[0]}</button>`).join('')}</div></div>`,'Il polpo guarda il manifesto con l\'unico occhio. Poi si tira giù la benda, per rispetto.');
+  popOnClose=()=>{if(polpoAsked.has(2)){S.f.rosa=true;build(cur);say('La Rosa, nella casa del bosco. Prima però serve il timbro del capitano.')}}}
+$('content').addEventListener('click',e=>{const b=e.target.closest('[data-pq]');if(!b)return;const i=+b.dataset.pq;polpoAsked.add(i);b.classList.add('done');setCaption(POLPO[i][1])});
 async function polpo(){
+  if(S.f.polpo){if(S.sel)return nope();return polpoTalk()}
+  if(S.sel==='manifesto'){S.f.polpo=true;AU.sfx('whoosh');
+    const t=throwItem('manifesto',[{x:560,y:300,s:1.1,r:-10,t:.6},{x:515,y:400,s:.6,r:5,o:0,t:1}],1000);take('manifesto');await t;return polpoTalk()}
   if(S.sel==='carte'){S.sel=null;renderBag();return say('Il polpo allunga otto braccia verso il mazzo. Lo stringi al petto: quello ti serve per altro.')}
   if(S.sel)return nope();
-  say('Il polpo bendato tamburella sul tavolo con otto braccia. Bara a carte con tutti, anche con se stesso, e perde lo stesso.')}
+  say('Il polpo ti squadra con l\'unico occhio: «Non parlo con gli sconosciuti. Chi sei? Mostrami qualcosa che ti riguardi.»')}
 let owlBusy=false;
 async function owlTurn(){const o=$('owl');if(!o||owlBusy)return;owlBusy=true;
   for(const f of [1,2,3,4,0]){o.style.backgroundPosition=`${f*25}% 0`;await wait(f===2?380:150)}owlBusy=false}
@@ -668,7 +698,7 @@ let pv=performance.now();function tl(now){if(!on)return;const dt=Math.min(.05,(n
 fimg.onload=()=>{if(RM){drawFlag(0);for(let i=0;i<120;i++)drawSmoke(i*.07,.07)}};requestAnimationFrame(tl);
 $('enter').addEventListener('click',e=>{e.stopPropagation();if(!on)return;on=false;started=true;AU.start();AU.scene(cur||'bar');$('start').classList.add('gone');
   setTimeout(()=>{$('start').remove()},900);
-  setTimeout(()=>say('Il “Boccale Marcio”. Odore di birra, cera e cattive decisioni. L\'oste ti guarda come si guarda un debito.',4800),900)});
+  setTimeout(()=>say('Rotten City. In tasca solo un annuncio: «Cercasi aiutante per il cimitero. Vitto, alloggio e paga settimanale.» Prima, però, il “Boccale Marcio”.',6500),900)});
 }
 
 
