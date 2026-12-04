@@ -1179,8 +1179,10 @@ const bgm=$('bgm');bgm.volume=.9;
 const bgmPlay=()=>{const p=bgm.play();if(p)p.catch(()=>{const go=()=>{bgm.play().catch(()=>{});removeEventListener('pointerdown',go,true)};addEventListener('pointerdown',go,true)})};
 window.bgmFade=(to,ms,stop)=>{const from=bgm.volume,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms);bgm.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(f);else if(stop){bgm.pause()}};requestAnimationFrame(f)};
 bgmPlay();
-const endIntro=()=>{if(iend)return;iend=true;bgm.pause();bgm.loop=true;bgm.currentTime=0;bgm.volume=0;bgmPlay();bgmFade(.3,1500);io.classList.add('gone');setTimeout(()=>{iv.pause();iv.removeAttribute('src');iv.load();io.remove()},800)};
-iv.addEventListener('ended',endIntro);iv.addEventListener('timeupdate',()=>{if(iv.duration&&iv.currentTime>=iv.duration-.2)endIntro()});iv.addEventListener('playing',()=>{if(iv.duration&&!iv._t){iv._t=setTimeout(endIntro,(iv.duration-iv.currentTime)*1000+2500)}});iv.addEventListener('error',endIntro);$('skipi').addEventListener('click',e=>{e.stopPropagation();endIntro()});
+const endIntro=()=>{if(iend)return;iend=true;bgm.pause();bgm.playbackRate=1;bgm.loop=true;bgm.currentTime=0;bgm.volume=0;bgmPlay();bgmFade(.3,1500);io.classList.add('gone');setTimeout(()=>{iv.pause();iv.removeAttribute('src');iv.load();io.remove()},800)};
+iv.addEventListener('ended',endIntro);iv.addEventListener('timeupdate',()=>{if(iv.duration&&iv.currentTime>=iv.duration-.2)return endIntro();
+  if(iend||bgm.paused||!bgm.duration||!iv.duration||iv.currentTime<.3)return;const vr=iv.duration-iv.currentTime,mr=bgm.duration-bgm.currentTime;
+  if(vr>1){const r=Math.max(.8,Math.min(1.15,mr/vr));if(Math.abs(r-bgm.playbackRate)>.01){bgm.preservesPitch=true;bgm.playbackRate=r}}});iv.addEventListener('playing',()=>{if(iv.duration&&!iv._t){iv._t=setTimeout(endIntro,(iv.duration-iv.currentTime)*1000+2500)}});iv.addEventListener('error',endIntro);$('skipi').addEventListener('click',e=>{e.stopPropagation();endIntro()});
 const out=()=>{if(done)return;done=true;if(bgm.paused)bgmPlay();const pl=iv.play();if(pl)pl.catch(()=>{iv.muted=true;iv.play().catch(endIntro)});sp.classList.add('gone');setTimeout(()=>sp.remove(),600)};
 setTimeout(out,4200);sp.addEventListener('click',out);
 }
