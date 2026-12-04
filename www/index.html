@@ -226,6 +226,7 @@ body.skon #msg{left:10.5%;top:16%;max-width:19%;font-size:clamp(14px,1.8cqi,22px
 </style>
 </head>
 <body>
+<audio id="bgm" src="mus_intro.mp3" loop preload="auto"></audio>
 <div id="intro"><video id="introv" src="intro.mp4" playsinline preload="auto"></video><button id="skipi">Salta »</button></div>
 <div id="splash" aria-label="SMGAME"><div id="logo"><img src="splash_base.png" alt="SMGAME" style="inset:0;width:100%;height:100%"><img id="balloon" src="splash_mongolfiera.png" alt=""><canvas id="sflag"></canvas></div></div>
 <div id="stage">
@@ -1151,7 +1152,7 @@ const AU=(()=>{let C,M,NB,REV,bus=null,timers=[],alive=0;
     creak(){if(!C||!bus)return;const t=C.currentTime,o=C.createOscillator(),bp=C.createBiquadFilter(),g=C.createGain();o.type='sawtooth';o.frequency.setValueAtTime(60,t);o.frequency.linearRampToValueAtTime(140,t+1.6);
       bp.type='bandpass';bp.frequency.value=700;bp.Q.value=8;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.3);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);o.connect(bp).connect(g).connect(bus);o.start(t);o.stop(t+2)}}})();
 let started=false,muted=false;
-$('snd').addEventListener('click',()=>{muted=!muted;AU.start();AU.mute(muted);const b=$('snd');b.classList.toggle('off',muted);b.setAttribute('aria-pressed',!muted);b.setAttribute('aria-label',muted?'Audio spento':'Audio acceso')});
+$('snd').addEventListener('click',()=>{muted=!muted;$('bgm').muted=muted;AU.start();AU.mute(muted);const b=$('snd');b.classList.toggle('off',muted);b.setAttribute('aria-pressed',!muted);b.setAttribute('aria-label',muted?'Audio spento':'Audio acceso')});
 document.addEventListener('visibilitychange',()=>AU.mute(document.hidden||muted));
 
 
@@ -1167,9 +1168,13 @@ function draw(now){if(done)return;const r=c.getBoundingClientRect(),d=devicePixe
   requestAnimationFrame(draw)}
 requestAnimationFrame(draw);
 const iv=$('introv'),io=$('intro');let iend=false;
-const endIntro=()=>{if(iend)return;iend=true;io.classList.add('gone');setTimeout(()=>{iv.pause();iv.removeAttribute('src');iv.load();io.remove()},800)};
+const bgm=$('bgm');bgm.volume=.9;
+const bgmPlay=()=>{const p=bgm.play();if(p)p.catch(()=>{const go=()=>{bgm.play().catch(()=>{});removeEventListener('pointerdown',go,true)};addEventListener('pointerdown',go,true)})};
+window.bgmFade=(to,ms,stop)=>{const from=bgm.volume,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms);bgm.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(f);else if(stop){bgm.pause()}};requestAnimationFrame(f)};
+bgmPlay();
+const endIntro=()=>{if(iend)return;iend=true;bgmFade(.3,1500);io.classList.add('gone');setTimeout(()=>{iv.pause();iv.removeAttribute('src');iv.load();io.remove()},800)};
 iv.addEventListener('ended',endIntro);iv.addEventListener('error',endIntro);$('skipi').addEventListener('click',e=>{e.stopPropagation();endIntro()});
-const out=()=>{if(done)return;done=true;const pl=iv.play();if(pl)pl.catch(()=>{iv.muted=true;iv.play().catch(endIntro)});sp.classList.add('gone');setTimeout(()=>sp.remove(),600)};
+const out=()=>{if(done)return;done=true;if(bgm.paused)bgmPlay();const pl=iv.play();if(pl)pl.catch(()=>{iv.muted=true;iv.play().catch(endIntro)});sp.classList.add('gone');setTimeout(()=>sp.remove(),600)};
 setTimeout(out,4200);sp.addEventListener('click',out);
 }
 /* ---------- schermata del titolo ---------- */
@@ -1202,7 +1207,7 @@ function drawSmoke(t,dt){if(t-last>.07){last=t;puffs.push({age:0,life:5+Math.ran
     const g=sx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(225,222,216,${a})`);g.addColorStop(1,'rgba(225,222,216,0)');sx.fillStyle=g;sx.beginPath();sx.arc(x,y,r,0,6.283);sx.fill()}}
 let pv=performance.now();function tl(now){if(!on)return;const dt=Math.min(.05,(now-pv)/1000);pv=now;drawFlag(now/1000);drawSmoke(now/1000,dt);requestAnimationFrame(tl)}
 fimg.onload=()=>{if(RM){drawFlag(0);for(let i=0;i<120;i++)drawSmoke(i*.07,.07)}};requestAnimationFrame(tl);
-$('enter').addEventListener('click',e=>{e.stopPropagation();if(!on)return;on=false;started=true;AU.start();AU.scene(cur||'bar');$('start').classList.add('gone');
+$('enter').addEventListener('click',e=>{e.stopPropagation();if(!on)return;on=false;started=true;if(window.bgmFade)bgmFade(0,2000,true);AU.start();AU.scene(cur||'bar');$('start').classList.add('gone');
   setTimeout(()=>{$('start').remove()},900);
   setTimeout(()=>say('Rotten City. In tasca solo un annuncio: «Cercasi aiutante per il cimitero. Vitto, alloggio e paga settimanale.» Prima, però, il “Boccale Marcio”.',6500),900)});
 }
