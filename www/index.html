@@ -34,7 +34,8 @@ canvas.fx{pointer-events:none}
 #fade.off{opacity:0}
 #msg{position:absolute;left:50%;top:3%;transform:translate(-50%,-8px);max-width:70%;z-index:15;color:var(--ink);background:#3a1f16f5;font-size:clamp(17px,2.3cqi,30px);line-height:1.22;text-align:center;padding:.45em 1.1em .4em;border-radius:14px;box-shadow:0 5px 16px #000b;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
 #msg::before{content:"";position:absolute;inset:4px;border:2px dashed #d9a35c99;border-radius:10px}
-#msg.show{opacity:1;transform:translate(-50%,0)}
+#msg.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}
+#caption{transition:opacity .25s}#caption.hid{opacity:0}
 #bag{position:absolute;left:50%;bottom:.3%;width:min(50cqw,92cqh);transform:translateX(-50%);z-index:12;aspect-ratio:1400/450}
 #bag>img{width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 4px 8px #000c)}
 .slot{position:absolute;width:12%;height:37.3%;top:40.9%;border:0;padding:0;background:transparent;cursor:pointer;border-radius:16%;display:grid;place-items:center}
@@ -638,8 +639,8 @@ function paginate(t,max){const parts=t.split(/(?<=[.!?…»:])\s+/),out=[];let c
 function showPaged(el,pages,i){el.textContent=pages[i];const more=i<pages.length-1;el.classList.toggle('more',more);if(more){const n=document.createElement('span');n.className='next';n.textContent='»';el.appendChild(n)}el._pg={pages,i}}
 function fitPages(el,t,start){for(let mx=start;mx>=40;mx-=12){const pg=paginate(t,mx);let ok=true;
     for(const p of pg){el.textContent=p+' »';if(el.scrollHeight>el.clientHeight+2){ok=false;break}}if(ok)return pg}return paginate(t,40)}
-const setCaption=t=>{const c=$('caption');showPaged(c,fitPages(c,t,110),0)};
-$('caption').addEventListener('click',e=>{const c=$('caption'),p=c._pg;if(!p||p.i>=p.pages.length-1)return;e.stopPropagation();showPaged(c,p.pages,p.i+1)});
+const setCaption=t=>{const c=$('caption');c.classList.remove('hid');showPaged(c,fitPages(c,t,110),0)};
+$('caption').addEventListener('click',e=>{const c=$('caption'),p=c._pg;if(!p||!c.textContent)return;e.stopPropagation();if(p.i>=p.pages.length-1){c.classList.add('hid');return}showPaged(c,p.pages,p.i+1)});
 
 /* ---------- enigma: gioco delle tre carte ---------- */
 let game=null;
