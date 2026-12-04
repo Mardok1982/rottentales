@@ -923,20 +923,22 @@ $('content').addEventListener('click',e=>{if(!ana)return;const t=e.target.closes
     else{setCaption(`«${w}»? Il lucchetto non è d'accordo. Togli qualche lettera e riprova.`);$('content').querySelector('.slots').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260})}}});
 /* --- cabina: il lucchetto del forziere (porta il teschio all'uscita) --- */
 const SKX=[362,505,650,798,945,1095],SKY=[112,268,420,568,715,868],SKW=1448,SKH=1086;
-const SKINIT=[["skull","h",1,2,0],["b1","v",1,0,4],["c2","h",2,0,1],["b2","v",2,2,2],["b1","v",1,3,3],["c1","h",1,4,3],["b2","v",2,0,3],["b1","v",1,2,3],["b1","v",1,1,4],["b1","v",1,0,0],["b1","v",1,1,0],["c2","h",2,1,1],["b1","v",1,2,1],["c1","h",1,3,1],["b1","v",1,2,4],["b1","v",1,4,2],["b1","v",1,4,1],["b1","v",1,3,4]];
+const SKINIT=[["skull", 2, 0], ["b2", 3, 4], ["c2", 3, 0], ["c2", 2, 1], ["c2", 4, 2], ["b2", 1, 4], ["b2", 0, 3], ["b2", 0, 2], ["c2", 1, 0], ["c2", 4, 0], ["b2", 2, 3], ["b1", 0, 4], ["c1", 3, 2]];
+const SKSZ={skull:[1,1],b1:[1,1],c1:[1,1],b2:[2,1],c2:[1,2]},SKT={skull:'S',b1:'O',c1:'O',b2:'V',c2:'H'};
 const SKIMG={skull:'sk_skull.png',b1:'sk_b1.png',b2:'sk_b2.png',c1:'sk_chest.png',c2:'sk_chest2.png'};
 let sk=null;
-function skCells(p,r=p[3],c=p[4]){const o=[];for(let j=0;j<p[2];j++)o.push(p[1]==='h'?[r,c+j]:[r+j,c]);return o}
+function skCells(p,r=p[1],c=p[2]){const[h,w]=SKSZ[p[0]],o=[];for(let i=0;i<h;i++)for(let j=0;j<w;j++)o.push([r+i,c+j]);return o}
 function skOcc(ps,skip){const g=new Set();ps.forEach((p,i)=>{if(i!==skip)skCells(p).forEach(([r,c])=>g.add(r*5+c))});return g}
-function skRange(ps,i){const p=ps[i],g=skOcc(ps,i);let lo=0,hi=0;const ok=d=>skCells(p,p[1]==='v'?p[3]+d:p[3],p[1]==='h'?p[4]+d:p[4]).every(([r,c])=>r>=0&&r<5&&c>=0&&c<5&&!g.has(r*5+c));
+function skRange(ps,i,ax){const p=ps[i],g=skOcc(ps,i);let lo=0,hi=0;const ok=d=>skCells(p,ax==='v'?p[1]+d:p[1],ax==='h'?p[2]+d:p[2]).every(([r,c])=>r>=0&&r<5&&c>=0&&c<5&&!g.has(r*5+c));
   while(ok(lo-1))lo--;while(ok(hi+1))hi++;return[lo,hi]}
-function skKey(ps){return ps.map(p=>p[3]*5+p[4]).join(',')}
+function skKey(ps){const m={};ps.forEach(p=>{(m[SKT[p[0]]]=m[SKT[p[0]]]||[]).push(p[1]*5+p[2])});return Object.keys(m).sort().map(k=>k+m[k].sort((a,b)=>a-b).join('.')).join('|')}
+function skWon(ps){return ps[0][1]===2&&ps[0][2]===4}
 function skSolve(ps){const st=ps.map(p=>[...p]),seen=new Map([[skKey(st),null]]),q=[st];
-  for(let h=0;h<q.length;h++){const cur=q[h];if(cur[0][4]===4){let k=skKey(cur),path=[];while(seen.get(k)){const v=seen.get(k);path.unshift(v.m);k=v.prev}return path}
-    for(let i=0;i<cur.length;i++){const[lo,hi]=skRange(cur,i);for(let d=lo;d<=hi;d++){if(!d)continue;const n=cur.map(p=>[...p]);if(n[i][1]==='h')n[i][4]+=d;else n[i][3]+=d;const k=skKey(n);if(!seen.has(k)){seen.set(k,{prev:skKey(cur),m:[i,d]});q.push(n)}}}}
+  for(let h=0;h<q.length&&q.length<300000;h++){const cur=q[h];if(skWon(cur)){let k=skKey(cur),path=[];while(seen.get(k)){const v=seen.get(k);path.unshift(v.m);k=v.prev}return path}
+    for(let i=0;i<cur.length;i++)for(const ax of['h','v']){const[lo,hi]=skRange(cur,i,ax);for(let d=lo;d<=hi;d++){if(!d)continue;const n=cur.map(p=>[...p]);if(ax==='h')n[i][2]+=d;else n[i][1]+=d;const k=skKey(n);if(!seen.has(k)){seen.set(k,{prev:skKey(cur),m:[i,ax,d]});q.push(n)}}}}
   return null}
-function skPos(el,p){const r=p[3],c=p[4],r2=p[1]==='v'?r+p[2]:r+1,c2=p[1]==='h'?c+p[2]:c+1,pad=p[0][0]==='c'?.05:.02;
-  const x0=SKX[c],x1=SKX[c2],y0=SKY[r],y1=SKY[r2],dx=(x1-x0)*pad,dy=(y1-y0)*pad;
+function skPos(el,p){const[h,w]=SKSZ[p[0]],r=p[1],c=p[2],pad=p[0][0]==='c'?.05:.02;
+  const x0=SKX[c],x1=SKX[c+w],y0=SKY[r],y1=SKY[r+h],dx=(x1-x0)*pad,dy=(y1-y0)*pad;
   Object.assign(el.style,{left:(x0+dx)/SKW*100+'%',top:(y0+dy)/SKH*100+'%',width:(x1-x0-2*dx)/SKW*100+'%',height:(y1-y0-2*dy)/SKH*100+'%',transform:''})}
 function skRender(){const b=$('skb');b.querySelectorAll('.skpc').forEach(e=>e.remove());
   sk.p.forEach((p,i)=>{const e=document.createElement('div');e.className='skpc';e.dataset.k=i;e.style.backgroundImage=`url(${SKIMG[p[0]]})`;skPos(e,p);b.appendChild(e)});
@@ -948,21 +950,25 @@ function openSkull(){
     o.innerHTML=`<div id="skb">${bt('undo',40,910,170,1045,'annulla mossa')}${bt('reset',190,910,320,1045,'ricomincia')}${bt('help',1255,915,1395,1045,'aiuto')}</div><div id="skmoves"></div><button id="skclose" aria-label="chiudi"></button>`;
     stage.appendChild(o);skBind(o)}
   closePop();sk={p:SKINIT.map(a=>[...a]),hist:[],moves:0,done:false};skRender();o.classList.add('on');document.body.classList.add('skon');requestAnimationFrame(()=>o.classList.add('vis'));AU.creak();
-  say('Porta il teschio fino alla freccia. Trascina barili e bauli: i barili vanno su e giù, i bauli a destra e a sinistra.',6000)}
+  say('Porta il teschio fino alla freccia gialla. Barili e bauli si spostano in tutte le direzioni. Se ti serve, tocca il punto interrogativo.',6000)}
 function closeSkull(){const o=$('skp');o.classList.remove('vis');document.body.classList.remove('skon');setTimeout(()=>o.classList.remove('on'),450)}
 function skBind(o){let dr=null;
   o.addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(e.target.id==='skclose'){closeSkull();return}if(!b||!sk||sk.done)return;const a=b.dataset.sk;
     if(a==='undo'){if(!sk.hist.length)return say('Non c\'è niente da annullare.',2000);sk.p=sk.hist.pop();sk.moves++;AU.note(330);skRender()}
     else if(a==='reset'){sk.hist=[];sk.p=SKINIT.map(x=>[...x]);sk.moves=0;AU.sfx('shuffle');skRender()}
-    else if(a==='help'){const path=skSolve(sk.p);if(!path)return;const[i]=path[0];const el=$('skb').querySelector(`[data-k="${i}"]`);el.classList.remove('hint');void el.offsetWidth;el.classList.add('hint');
+    else if(a==='help'){const now=performance.now();
+      if(!sk.rules||now-sk.rules>9000){sk.rules=now;return say('Come si gioca: porta il teschio fino alla freccia gialla, a destra. Trascina barili e bauli in alto, in basso, a destra o a sinistra: scivolano finché trovano spazio, ma non si sovrappongono e non escono dalla griglia. Ogni scivolata è una mossa. La freccia storta annulla l\'ultima mossa, quella tonda ricomincia da capo. Tocca di nuovo il punto interrogativo per un suggerimento.',14000)}
+      sk.rules=0;const path=skSolve(sk.p);if(!path)return;const[i]=path[0];const el=$('skb').querySelector(`[data-k="${i}"]`);el.classList.remove('hint');void el.offsetWidth;el.classList.add('hint');
       say(`Il pappagallo, da lontano: «Cra! Quello! Quello!» Mancano almeno ${path.length} mosse.`,3500)}});
   o.addEventListener('pointerdown',e=>{const el=e.target.closest('.skpc');if(!el||!sk||sk.done)return;const i=+el.dataset.k,p=sk.p[i],br=$('skb').getBoundingClientRect();
-    const cell=p[1]==='h'?br.width*(SKX[5]-SKX[0])/5/SKW:br.height*(SKY[5]-SKY[0])/5/SKH;dr={el,i,p,cell,x:e.clientX,y:e.clientY,rg:skRange(sk.p,i),d:0};el.classList.add('drag');el.setPointerCapture(e.pointerId)});
-  o.addEventListener('pointermove',e=>{if(!dr)return;const raw=(dr.p[1]==='h'?e.clientX-dr.x:e.clientY-dr.y)/dr.cell;dr.d=Math.max(dr.rg[0],Math.min(dr.rg[1],raw));
-    dr.el.style.transform=dr.p[1]==='h'?`translateX(${dr.d*dr.cell}px)`:`translateY(${dr.d*dr.cell}px)`});
-  const up=()=>{if(!dr)return;const{el,i,p}=dr,k=Math.round(dr.d);el.classList.remove('drag');dr=null;
-    if(k){sk.hist.push(sk.p.map(x=>[...x]));if(p[1]==='h')sk.p[i][4]+=k;else sk.p[i][3]+=k;sk.moves++;AU.note(p[0]==='skull'?520:260+Math.random()*60)}
-    skPos(el,sk.p[i]);$('skmoves').textContent='Mosse: '+sk.moves;if(sk.p[0][4]===4)skWin()};
+    dr={el,i,p,cw:br.width*(SKX[5]-SKX[0])/5/SKW,ch:br.height*(SKY[5]-SKY[0])/5/SKH,x:e.clientX,y:e.clientY,ax:null,d:0};el.classList.add('drag');el.setPointerCapture(e.pointerId)});
+  o.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;
+    if(!dr.ax){if(Math.hypot(dx,dy)<8)return;dr.ax=Math.abs(dx)>=Math.abs(dy)?'h':'v';dr.rg=skRange(sk.p,dr.i,dr.ax);dr.cell=dr.ax==='h'?dr.cw:dr.ch}
+    const raw=(dr.ax==='h'?dx:dy)/dr.cell;dr.d=Math.max(dr.rg[0],Math.min(dr.rg[1],raw));
+    dr.el.style.transform=dr.ax==='h'?`translateX(${dr.d*dr.cell}px)`:`translateY(${dr.d*dr.cell}px)`});
+  const up=()=>{if(!dr)return;const{el,i,p}=dr,k=Math.round(dr.d),dax=dr.ax;el.classList.remove('drag');dr=null;
+    const ax=dax;if(k&&ax){sk.hist.push(sk.p.map(x=>[...x]));if(ax==='h')sk.p[i][2]+=k;else sk.p[i][1]+=k;sk.moves++;AU.note(p[0]==='skull'?520:260+Math.random()*60)}
+    skPos(el,sk.p[i]);$('skmoves').textContent='Mosse: '+sk.moves;if(skWon(sk.p))skWin()};
   o.addEventListener('pointerup',up);o.addEventListener('pointercancel',up)}
 async function skWin(){sk.done=true;const el=$('skb').querySelector('[data-k="0"]');AU.sfx('coin');
   await el.animate([{transform:'translateX(0)'},{transform:'translateX(120%) rotate(15deg)',opacity:.9}],{duration:RM?100:900,easing:'ease-in',fill:'forwards'}).finished;
