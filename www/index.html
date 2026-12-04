@@ -44,7 +44,7 @@ canvas.fx{pointer-events:none}
 .slot.sel{background:radial-gradient(circle,#ffd27a66,#ffd27a00 70%)}
 .slot.sel img{transform:scale(1.18) translateY(-6%)}
 .slot.new img{animation:pop .5s}
-@keyframes pop{40%{transform:scale(1.35)}}
+@keyframes pop{40%{transform:scale(1.15)}}
 #back{position:absolute;right:1.2%;bottom:1.8%;width:min(10cqw,18cqh);aspect-ratio:360/367;z-index:12;border:0;padding:0;background:url(back.png) center/contain no-repeat;cursor:pointer;filter:drop-shadow(0 4px 8px #000c);transition:transform .15s}
 #back:active{transform:scale(.92)}
 #map{position:absolute;right:calc(2.2cqw + min(10cqw,18cqh));bottom:1.8%;width:min(10cqw,18cqh);aspect-ratio:360/370;z-index:12;border:0;padding:0;background:url(map.png) center/contain no-repeat;cursor:pointer;filter:drop-shadow(0 4px 8px #000c);transition:transform .15s}
@@ -199,6 +199,26 @@ body.popbag #bag{z-index:17;transform:translateX(-50%) scale(.72);transform-orig
 .halves{display:flex;gap:4%;align-items:center;justify-content:center;width:100%;height:100%}
 .halves>*{max-height:95%;max-width:48%;border-radius:8px;object-fit:contain}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#skp{position:absolute;inset:0;z-index:14;background:#120905 url(burlap.jpg) center/cover;background-blend-mode:multiply;display:none;opacity:0;transition:opacity .45s}
+#skp.on{display:block}
+body.skon #msg{left:10.5%;top:16%;max-width:19%;font-size:clamp(14px,1.8cqi,22px)}#skp.vis{opacity:1}
+#skb{position:absolute;left:50%;top:50%;height:100%;aspect-ratio:1448/1086;max-width:100%;transform:translate(-50%,-50%);background:url(sk_board.jpg) center/100% 100% no-repeat;touch-action:none}
+@supports not (aspect-ratio:1){#skb{width:133cqh}}
+.skpc{position:absolute;background:center/contain no-repeat;filter:drop-shadow(0 .5cqh .6cqh #000c);touch-action:none;cursor:grab;transition:filter .2s}
+.skpc.drag{filter:drop-shadow(0 1.2cqh 1.2cqh #000e) brightness(1.08);z-index:3;cursor:grabbing}
+.skpc.hint{animation:skhint 1s ease-in-out 3}
+@keyframes skhint{50%{filter:drop-shadow(0 0 2cqh #ffd27a) drop-shadow(0 0 1cqh #ffb84a) brightness(1.25)}}
+.skbtn{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:18%}
+.skbtn:active{background:#ffd27a33}
+#skmoves{position:absolute;left:1.5%;top:3%;color:var(--ink);background:#3a1f16f0;border-radius:12px;padding:.3em .8em;font-size:clamp(15px,2cqi,24px);box-shadow:0 4px 12px #000a;z-index:2}
+#skclose{position:absolute;right:1.2%;top:2%;width:min(9cqw,16cqh);aspect-ratio:360/367;border:0;padding:0;background:url(back.png) center/contain no-repeat;filter:drop-shadow(0 4px 8px #000c);cursor:pointer;z-index:2}
+.trail{position:relative;height:100%;aspect-ratio:2.2;max-width:100%;border-radius:14px;background:#d7ae6e url(burlap.jpg) center/cover;background-blend-mode:multiply;box-shadow:inset 0 0 0 4px #e9c98f,inset 0 0 0 6px #5a2a12,inset 0 0 40px #5a2a12aa}
+.trail svg{position:absolute;inset:0;width:100%;height:100%}
+.trail .tn{position:absolute;width:9.2%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:3px dashed #4a2410;box-shadow:0 3px 6px #0008;padding:0;cursor:pointer;background-color:#3a1f16}
+.trail .tn.at{border-color:#ffd27a;box-shadow:0 0 12px #ffd27a}
+.trail .tn.ok{border-color:#b0201a;border-style:solid}
+.trail .tk{position:absolute;width:5.4%;aspect-ratio:1;transform:translate(-50%,-90%);pointer-events:none;filter:drop-shadow(0 3px 3px #000b);z-index:3}
 </style>
 </head>
 <body>
@@ -234,6 +254,7 @@ body.popbag #bag{z-index:17;transform:translateX(-50%) scale(.72);transform-orig
 {
 const $=id=>document.getElementById(id),stage=$('stage'),sceneEl=$('scene');
 const ITEMS={carte:{img:'it_carte.png',name:'il mazzo del banco'},moneta:{img:'it_moneta.png',name:'una moneta appiccicosa'},boccale:{img:'it_boccale.png',name:'un boccale di birra tiepida'},rum:{img:'it_rum.png',name:'una bottiglia di rum del polpo'},bottone:{img:'it_bottone.png',name:'il bottone del gufo'},grappa:{img:'it_sali.png',name:'la grappa tripla X'},sapone:{img:'it_sapone.png',name:'una saponetta mai usata'},manifesto:{img:'it_manifesto.png',name:'il manifesto della veglia'},fungo:{img:'it_cappello.png',name:'il cappello di un fungo a pois'},specchio:{img:'it_specchio.png',name:'uno specchio nuovo di zecca'},lampada:{img:'it_lampada.png',name:'la lampada a olio del becchino'},bussola:{img:'it_bussola.png',name:'la bussola del becchino'},forbici:{img:'it_forbici.png',name:'le forbici del becchino'},pergamena:{img:'it_pergamena.png',name:'mezza mappa'},corda:{img:'it_corda.png',name:'una corda robusta'},olio:{img:'it_olio.png',name:'l\'olio per lanterne'},
+ teschio:{img:'it_teschio.png',name:'il teschio-chiave di Blackstitch'},
  taccuino:{img:'it_taccuino.png',name:'il taccuino del becchino',read:'Dal taccuino del becchino: «Blackstitch: la benda è cucita stretta, ci vogliono le mie forbici. Le ho lasciate al faro.» E più sotto: «La Carcassa custodisce l\'altra metà. Non dirlo a nessuno, vecchio mio.»'}};
 const PLACES=[['bar','Il Boccale Marcio'],['porto','Il porto'],['foresta','La foresta'],['stanza','Casa della Rosa'],['bagno','Il bagno'],['bosco','Il bosco'],['cancello','Il cancello'],['cimitero','Il cimitero'],['tomba','La cripta'],['sentiero','Il sentiero'],['faro','Il faro'],['spiaggia','La spiaggia'],['ponte','La Carcassa'],['cabina','La cabina']];
 const SLOT_X=[21.07-6,35.86-6,50.57-6,65.21-6,80-6];
@@ -360,7 +381,7 @@ const SC={
    {r:[1560,400,1830,700],say:'«Qui giace Gennaro Tibia. Prestava soldi a strozzo. Ora presta le ossa.»'},
    {r:[1640,270,1830,400],say:'Un altro corvo. Questo non parla: prende appunti.'},
    {r:[580,560,960,700],say:'Una fossa appena richiusa. Sulla croce, cucito di fresco: «Il becchino». Chi ha seppellito il becchino, se il becchino era lui?'},
-   {r:[20,60,540,560],act:Z(angel,()=>!S.f.mappa||S.f.fine)},
+   {r:[20,60,540,560],act:Z(angel,()=>!S.f.mappa||S.f.fine,{pick:true,cap:'Sotto l\'angelo che dorme, la tomba ha un teschio scolpito. Al posto di un occhio… un incavo vuoto.'})},
    {r:[1290,320,1420,530],act:Z(chapel,()=>!S.f.cappella||S.f.discesa)}
   ]},
  tomba:{img:'tomba.jpg',W:1870,H:841,
@@ -449,7 +470,8 @@ const SC={
    {r:[940,100,1150,360],say:'La Carcassa, dipinta in tempi migliori. Aveva ancora tutte le vele.'},
    {r:[1230,60,1820,260],say:'Dalla finestra si vede il porto. E più in là, il cimitero.'},
    {r:[1490,260,1780,430],say:'Un cannocchiale puntato sul cimitero. Strano, per un pirata.'},
-   {r:[1270,490,1520,670],say:'Il forziere personale del capitano. Sul fondo, inciso: «Il cuore non viaggia: riposa».'},
+   {r:[1270,490,1520,670],act:Z(openSkull,null,{pick:true,cap:'Il forziere personale del capitano. Il lucchetto è un rompicapo: un teschio chiuso tra barili e bauli. Tocca il lucchetto per provarci.'}),when:()=>!S.f.forziere},
+   {r:[1270,490,1520,670],say:'Il forziere aperto. Sul fondo, inciso: «Il cuore non viaggia: riposa».',when:()=>S.f.forziere},
    {r:[870,390,1140,520],say:'Pergamene sigillate con la cera rossa. Sono tutte bollette non pagate.'},
    {r:[345,478,495,548],say:'Il diario di bordo. Le ultime pagine sono state strappate… e ricucite al contrario.'},
    {r:[620,465,930,545],act:openMap}
@@ -529,13 +551,13 @@ $('bag').addEventListener('click',e=>{if(animating)return;const nv=e.target.clos
   S.sel=S.sel===it?null:it;renderBag();if(S.sel)say(ITEMS[it].read||`In mano: ${ITEMS[it].name}. Toccalo dove vuoi usarlo.`,ITEMS[it].read?8000:2400)});
 function give(item,fromEl){
   if(S.inv.includes(item))return;S.inv.push(item);
-  const st=stage.getBoundingClientRect(),r=fromEl.getBoundingClientRect(),big=st.width*.15;
+  const st=stage.getBoundingClientRect(),r=fromEl.getBoundingClientRect(),big=Math.min(st.width*.1,330/(devicePixelRatio||1));
   const x0=r.left-st.left+r.width/2,y0=r.top-st.top+r.height/2,cx=st.width/2,cy=st.height*.4;
   const f=document.createElement('img');f.className='pick';f.src=ITEMS[item].img;f.alt='';f.style.width=big+'px';stage.appendChild(f);
   const T=(x,y,sc,rot)=>`translate(${x-big/2}px,${y-big/2}px) scale(${sc}) rotate(${rot}deg)`;AU.sfx('coin',.35);
-  f.animate([{transform:T(x0,y0,.25,0),opacity:0},{transform:T(cx,cy,1.2,-10),opacity:1,offset:.45},{transform:T(cx,cy,1,8),offset:.72},{transform:T(cx,cy,1.08,0)}],{duration:RM?120:950,easing:'ease-out',fill:'forwards'}).onfinish=()=>{
+  f.animate([{transform:T(x0,y0,.25,0),opacity:0},{transform:T(cx,cy,1,-8),opacity:1,offset:.45},{transform:T(cx,cy,.94,6),offset:.72},{transform:T(cx,cy,1,0)}],{duration:RM?120:950,easing:'ease-out',fill:'forwards'}).onfinish=()=>{
     const se=slotOf(item),si=se.querySelector('img');if(si)si.style.visibility='hidden';const sl=se.getBoundingClientRect(),sx=sl.left-st.left+sl.width/2,sy=sl.top-st.top+sl.height/2,ss=sl.width*.9/big;
-    f.animate([{transform:T(cx,cy,1.08,0)},{transform:T(sx,sy,ss,0)}],{duration:RM?120:700,easing:'cubic-bezier(.5,-.3,.6,1)',fill:'forwards'}).onfinish=()=>{f.remove();renderBag();slotOf(item)?.classList.add('new')}}}
+    f.animate([{transform:T(cx,cy,1,0)},{transform:T(sx,sy,ss,0)}],{duration:RM?120:700,easing:'cubic-bezier(.5,-.3,.6,1)',fill:'forwards'}).onfinish=()=>{f.remove();renderBag();slotOf(item)?.classList.add('new')}}}
 function take(item){S.inv=S.inv.filter(i=>i!==item);S.sel=null;renderBag()}
 /* ---------- animazioni d'uso degli oggetti ---------- */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -799,9 +821,12 @@ $('content').addEventListener('click',e=>{const b=e.target.closest('[data-mc]');
       setTimeout(()=>give('taccuino',b),900);popOnClose=()=>{build(cur);say(ITEMS.taccuino.read,9000)}}
     return}
   memo.lock=true;const m=memo;setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');if(memo===m)m.lock=false},850)});
-function angel(){
-  if(S.f.mappa){if(S.f.fine)return say('Una nicchia vuota e un filo rosso. Qualcuno è arrivato prima di te.');S.f.fine=true;AU.creak();
-    say('Sotto l\'angelo che dorme c\'è una nicchia cucita nella pietra… vuota. Dentro, solo un filo rosso, ancora caldo. Qualcuno è arrivato prima di te. — Fine del capitolo 1 —',10000);
+async function angel(){
+  if(S.f.mappa){if(S.f.fine)return say('Una nicchia vuota e un filo rosso. Qualcuno è arrivato prima di te.');
+    if(S.sel!=='teschio'){if(S.sel)return nope();return say(S.inv.includes('teschio')?'Il teschio scolpito ha un incavo della forma giusta… quella del teschio-chiave nella bisaccia.':'Il teschio scolpito ha un incavo vuoto. Qualcosa ci va incastrato, qualcosa che Blackstitch teneva sotto chiave.')}
+    animating=true;AU.sfx('whoosh');const t=throwItem('teschio',[{x:300,y:420,s:1,r:-15,t:.6},{x:215,y:450,s:.6,r:0,t:.85},{x:215,y:450,s:.5,o:0,t:1}],1200);take('teschio');await t;animating=false;
+    S.f.fine=true;AU.creak();
+    say('Il teschio-chiave si incastra con un clic. La lastra scivola: sotto l\'angelo c\'è una nicchia cucita nella pietra… vuota. Dentro, solo un filo rosso, ancora caldo. Qualcuno è arrivato prima di te. — Fine del capitolo 1 —',10000);
     $('endbtn').style.display='block';return}
   if(S.sel)return nope();
   say('Un angelo di pietra dorme abbracciato a una tomba. Ha una toppa rossa sulla spalla, come una ferita ricucita.')}
@@ -835,18 +860,42 @@ $('content').addEventListener('click',e=>{const b=e.target.closest('[data-lo]');
     setCaption('La lanterna si accende! Il fascio spazza la stanza… e sul tavolo luccica qualcosa che prima era nel buio.');popOnClose=()=>{build(cur);say('Il faro è di nuovo acceso. Ora sul tavolo si vede tutto.')}}});
 function faroTable(){if(S.sel)return nope();say(S.f.luceFaro?'Mappe, una bussola, libri di bordo. Il becchino veniva qui a studiare, non a guardare il mare.':'Troppo buio per frugare sul tavolo: la lanterna del faro è spenta.')}
 function faroMap(){if(S.sel)return nope();say(S.f.luceFaro?'Alla luce del faro, sulla mappa compaiono segni a matita: la Carcassa, una croce sul cimitero e la scritta «metà e metà».':'Una mappa. Al buio sembra solo una macchia.')}
-/* --- spiaggia: messaggio nella bottiglia (cifrario) --- */
-const PLAIN='LA MIA CABINA SI APRE COL NOME DELLA MIA NAVE',SHIFT=3;let ci=null;
-const rot=(t,k)=>t.replace(/[A-Z]/g,c=>String.fromCharCode((c.charCodeAt(0)-65+k+26*4)%26+65));
+/* --- spiaggia: messaggio nella bottiglia (la strada di Blackstitch) --- */
+const TN={palma:['spiaggia',0,0,420,7,72],forziere:['spiaggia',190,420,330,9,24],stella:['spiaggia',770,640,200,24,82],granchio:['spiaggia',935,540,140,23,47],
+ barile:['spiaggia',800,440,240,38,20],gabbiano:['sentiero',1600,190,170,40,68],croce:['cimitero',690,340,210,55,45],teschio:['cimitero',1560,420,260,56,14],
+ cappella:['cimitero',1180,100,420,57,83],corvo:['cimitero',1630,270,180,72,24],angelo:['cimitero',20,30,520,73,69],faro:['spiaggia',1640,100,200,90,17],nave:['spiaggia',1140,10,380,91,66]};
+const TE=[['palma','granchio'],['palma','stella'],['palma','forziere'],['granchio','barile'],['granchio','gabbiano'],['granchio','forziere'],['stella','gabbiano'],['forziere','barile'],
+ ['barile','teschio'],['barile','croce'],['gabbiano','croce'],['gabbiano','cappella'],['stella','cappella'],['croce','corvo'],['croce','angelo'],['teschio','corvo'],['cappella','angelo'],
+ ['corvo','faro'],['corvo','nave'],['angelo','nave'],['faro','nave'],['teschio','faro']];
+const TROUTE=['palma','granchio','barile','croce','corvo','faro','nave'];
+const TPOEM='«Dalla palma, segui chi cammina di traverso. Poi chi ha bevuto troppo e dorme sdraiato. Inchinati dove si prega, non dove si dorme. Chiedi la strada a chi è nero e parla. Saluta l\'occhio che non dorme mai, e solo allora torna a casa.» — C.B.';
+const TFAIL=['Il sentiero si scuce sotto i piedi: torni alla palma.','Sbagliato! Un’onda di sabbia ti riporta alla palma.','No. Blackstitch non sarebbe passato di lì. Di nuovo alla palma.'];
+let tr=null;
 function bottle(){
   if(S.f.msg)return say('«La mia cabina si apre col nome della mia nave.» — Capitan Blackstitch');
   if(S.sel)return nope();
-  ci={k:0};const enc=rot(PLAIN,SHIFT);
-  openPop(lastEvt,`<div class="cipher"><p class="ctext" id="ctext">${enc}</p><div class="wheel"><button class="fbtn" data-sh="-1" aria-label="ruota indietro">&lt;</button><b id="shv">0</b><button class="fbtn" data-sh="1" aria-label="ruota avanti">&gt;</button></div></div>`,
-    'Un messaggio cifrato, firmato Blackstitch. Sul tappo, inciso: «XXX». Gira la ruota delle lettere per decifrarlo.')}
-$('content').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(!b||!ci)return;ci.k=(ci.k+ +b.dataset.sh+26)%26;$('shv').textContent=ci.k;AU.note(440+ci.k*12);
-  $('ctext').textContent=rot(rot(PLAIN,SHIFT),-ci.k);
-  if(ci.k===SHIFT){ci=null;S.f.msg=true;AU.sfx('coin');setCaption('Decifrato! Tre croci, tre lettere indietro. «La mia cabina si apre col nome della mia nave.»');popOnClose=()=>say('Il nome della nave… l\'hai già sentito, al porto e su questa spiaggia.',5000)}});
+  tr={step:0,fails:0,busy:false};
+  const ln=TE.map(([a,b])=>`<line data-e="${a}-${b}" x1="${TN[a][4]}" y1="${TN[a][5]}" x2="${TN[b][4]}" y2="${TN[b][5]}"/>`).join('');
+  const nodes=Object.entries(TN).map(([k,[sc,x,y,w,px,py]])=>`<button class="tn" data-tn="${k}" aria-label="${k}" style="left:${px}%;top:${py}%;${crop(sc,x,y,w,w)}"></button>`).join('');
+  openPop(lastEvt,`<div class="trail" id="trail"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke="#5a2a12" stroke-width=".7" stroke-dasharray="1.6 1.2" vector-effect="non-scaling-stroke" style="stroke-width:3px">${ln}</g><g id="tok" fill="none" stroke="#b0201a" stroke-dasharray="3 1.5" vector-effect="non-scaling-stroke" style="stroke-width:5px"></g></svg>${nodes}<img class="tk" id="tk" src="it_bottone.png" alt="" style="left:${TN.palma[4]}%;top:${TN.palma[5]}%"></div>`,
+    'Dentro la bottiglia, una mappa e un messaggio di Blackstitch. Parti dalla palma e tocca le tappe una alla volta. '+TPOEM);
+  trMark()}
+function trMark(){$('content').querySelectorAll('.tn').forEach(b=>{b.classList.toggle('at',b.dataset.tn===TROUTE[tr.step]);b.classList.toggle('ok',TROUTE.indexOf(b.dataset.tn)>-1&&TROUTE.indexOf(b.dataset.tn)<tr.step)})}
+function trEdge(a,b){return TE.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a))}
+async function trWalk(to,ms){const tk=$('tk');const a=tk.animate([{left:tk.style.left,top:tk.style.top},{left:TN[to][4]+'%',top:TN[to][5]+'%'}],{duration:RM?80:ms,easing:'ease-in-out',fill:'forwards'});await a.finished;tk.style.left=TN[to][4]+'%';tk.style.top=TN[to][5]+'%';a.cancel()}
+$('content').addEventListener('click',async e=>{const b=e.target.closest('[data-tn]');if(!b||!tr||tr.busy)return;const to=b.dataset.tn,at=TROUTE[tr.step];
+  if(to===at)return;
+  if(!trEdge(at,to)){AU.note(220);return setCaption('Da qui non c\'è una strada che porti lì. Scegli una tappa collegata dal sentiero cucito.')}
+  tr.busy=true;AU.note(380+tr.step*40);await trWalk(to,650);
+  if(TROUTE[tr.step+1]===to){
+    const l=document.createElementNS('http://www.w3.org/2000/svg','line');[['x1',TN[at][4]],['y1',TN[at][5]],['x2',TN[to][4]],['y2',TN[to][5]]].forEach(([k,v])=>l.setAttribute(k,v));$('tok').appendChild(l);
+    tr.step++;trMark();
+    if(to==='nave'){tr=null;S.f.msg=true;AU.sfx('coin');setCaption('Sei arrivato alla nave! Sul retro della mappa, di pugno di Blackstitch: «La mia cabina si apre col nome della mia nave.»');popOnClose=()=>say('Il nome della nave… l\'hai già sentito, al porto e su questa spiaggia.',5000);return}
+    const T=['Il granchio ti guarda storto, ma ti lascia passare.','Il barile russa. Sei sulla strada giusta.','Ti inchini alla croce. Il sentiero continua.','Il corvo gracchia: «Più in alto! Più in alto!»','L\'occhio del faro ti saluta. Adesso, a casa.'];
+    setCaption(T[tr.step-1]||'Giusto!');tr.busy=false;return}
+  tr.fails++;AU.sfx('whoosh');$('trail').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:300});
+  await wait(350);$('tok').innerHTML='';tr.step=0;await trWalk('palma',800);trMark();tr.busy=false;
+  setCaption(TFAIL[tr.fails%TFAIL.length]+' Rileggi il messaggio: '+TPOEM)});
 /* --- Carcassa: pappagallo e boccaporto (anagramma) --- */
 const PAPP=['«Cra! Carcassa! Carcassa!»','«Cra! Il vecchio! Il vecchio portava i biscotti!»','«Cra! Metà e metà! Metà e metà!»','«Cra! Non dire niente! Non dire niente!»'];let pappI=0;
 function parrot(){if(S.sel)return nope();say(PAPP[pappI++%PAPP.length])}
@@ -865,6 +914,54 @@ $('content').addEventListener('click',e=>{if(!ana)return;const t=e.target.closes
   if(ana.fill.length===WORD.length){const w=ana.fill.map(i=>ana.letters[i]).join('');
     if(w===WORD){ana=null;S.f.botola=true;AU.creak();setCaption('CARCASSA. Il lucchetto scatta e il boccaporto si spalanca: la scala porta alla cabina del capitano.');popOnClose=()=>build(cur)}
     else{setCaption(`«${w}»? Il lucchetto non è d'accordo. Togli qualche lettera e riprova.`);$('content').querySelector('.slots').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260})}}});
+/* --- cabina: il lucchetto del forziere (porta il teschio all'uscita) --- */
+const SKX=[362,505,650,798,945,1095],SKY=[112,268,420,568,715,868],SKW=1448,SKH=1086;
+const SKINIT=[["skull","h",1,2,0],["b1","v",1,0,4],["c2","h",2,0,1],["b2","v",2,2,2],["b1","v",1,3,3],["c1","h",1,4,3],["b2","v",2,0,3],["b1","v",1,2,3],["b1","v",1,1,4],["b1","v",1,0,0],["b1","v",1,1,0],["c2","h",2,1,1],["b1","v",1,2,1],["c1","h",1,3,1],["b1","v",1,2,4],["b1","v",1,4,2],["b1","v",1,4,1],["b1","v",1,3,4]];
+const SKIMG={skull:'sk_skull.png',b1:'sk_b1.png',b2:'sk_b2.png',c1:'sk_chest.png',c2:'sk_chest2.png'};
+let sk=null;
+function skCells(p,r=p[3],c=p[4]){const o=[];for(let j=0;j<p[2];j++)o.push(p[1]==='h'?[r,c+j]:[r+j,c]);return o}
+function skOcc(ps,skip){const g=new Set();ps.forEach((p,i)=>{if(i!==skip)skCells(p).forEach(([r,c])=>g.add(r*5+c))});return g}
+function skRange(ps,i){const p=ps[i],g=skOcc(ps,i);let lo=0,hi=0;const ok=d=>skCells(p,p[1]==='v'?p[3]+d:p[3],p[1]==='h'?p[4]+d:p[4]).every(([r,c])=>r>=0&&r<5&&c>=0&&c<5&&!g.has(r*5+c));
+  while(ok(lo-1))lo--;while(ok(hi+1))hi++;return[lo,hi]}
+function skKey(ps){return ps.map(p=>p[3]*5+p[4]).join(',')}
+function skSolve(ps){const st=ps.map(p=>[...p]),seen=new Map([[skKey(st),null]]),q=[st];
+  for(let h=0;h<q.length;h++){const cur=q[h];if(cur[0][4]===4){let k=skKey(cur),path=[];while(seen.get(k)){const v=seen.get(k);path.unshift(v.m);k=v.prev}return path}
+    for(let i=0;i<cur.length;i++){const[lo,hi]=skRange(cur,i);for(let d=lo;d<=hi;d++){if(!d)continue;const n=cur.map(p=>[...p]);if(n[i][1]==='h')n[i][4]+=d;else n[i][3]+=d;const k=skKey(n);if(!seen.has(k)){seen.set(k,{prev:skKey(cur),m:[i,d]});q.push(n)}}}}
+  return null}
+function skPos(el,p){const r=p[3],c=p[4],r2=p[1]==='v'?r+p[2]:r+1,c2=p[1]==='h'?c+p[2]:c+1,pad=p[0][0]==='c'?.05:.02;
+  const x0=SKX[c],x1=SKX[c2],y0=SKY[r],y1=SKY[r2],dx=(x1-x0)*pad,dy=(y1-y0)*pad;
+  Object.assign(el.style,{left:(x0+dx)/SKW*100+'%',top:(y0+dy)/SKH*100+'%',width:(x1-x0-2*dx)/SKW*100+'%',height:(y1-y0-2*dy)/SKH*100+'%',transform:''})}
+function skRender(){const b=$('skb');b.querySelectorAll('.skpc').forEach(e=>e.remove());
+  sk.p.forEach((p,i)=>{const e=document.createElement('div');e.className='skpc';e.dataset.k=i;e.style.backgroundImage=`url(${SKIMG[p[0]]})`;skPos(e,p);b.appendChild(e)});
+  $('skmoves').textContent='Mosse: '+sk.moves}
+function openSkull(){
+  if(S.sel)return nope();
+  let o=$('skp');if(!o){o=document.createElement('div');o.id='skp';
+    const bt=(cls,x0,y0,x1,y1,lab)=>`<button class="skbtn" data-sk="${cls}" aria-label="${lab}" style="left:${x0/SKW*100}%;top:${y0/SKH*100}%;width:${(x1-x0)/SKW*100}%;height:${(y1-y0)/SKH*100}%"></button>`;
+    o.innerHTML=`<div id="skb">${bt('undo',40,910,170,1045,'annulla mossa')}${bt('reset',190,910,320,1045,'ricomincia')}${bt('help',1255,915,1395,1045,'aiuto')}</div><div id="skmoves"></div><button id="skclose" aria-label="chiudi"></button>`;
+    stage.appendChild(o);skBind(o)}
+  closePop();sk={p:SKINIT.map(a=>[...a]),hist:[],moves:0,done:false};skRender();o.classList.add('on');document.body.classList.add('skon');requestAnimationFrame(()=>o.classList.add('vis'));AU.creak();
+  say('Porta il teschio fino alla freccia. Trascina barili e bauli: i barili vanno su e giù, i bauli a destra e a sinistra.',6000)}
+function closeSkull(){const o=$('skp');o.classList.remove('vis');document.body.classList.remove('skon');setTimeout(()=>o.classList.remove('on'),450)}
+function skBind(o){let dr=null;
+  o.addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(e.target.id==='skclose'){closeSkull();return}if(!b||!sk||sk.done)return;const a=b.dataset.sk;
+    if(a==='undo'){if(!sk.hist.length)return say('Non c\'è niente da annullare.',2000);sk.p=sk.hist.pop();sk.moves++;AU.note(330);skRender()}
+    else if(a==='reset'){sk.hist=[];sk.p=SKINIT.map(x=>[...x]);sk.moves=0;AU.sfx('shuffle');skRender()}
+    else if(a==='help'){const path=skSolve(sk.p);if(!path)return;const[i]=path[0];const el=$('skb').querySelector(`[data-k="${i}"]`);el.classList.remove('hint');void el.offsetWidth;el.classList.add('hint');
+      say(`Il pappagallo, da lontano: «Cra! Quello! Quello!» Mancano almeno ${path.length} mosse.`,3500)}});
+  o.addEventListener('pointerdown',e=>{const el=e.target.closest('.skpc');if(!el||!sk||sk.done)return;const i=+el.dataset.k,p=sk.p[i],br=$('skb').getBoundingClientRect();
+    const cell=p[1]==='h'?br.width*(SKX[5]-SKX[0])/5/SKW:br.height*(SKY[5]-SKY[0])/5/SKH;dr={el,i,p,cell,x:e.clientX,y:e.clientY,rg:skRange(sk.p,i),d:0};el.classList.add('drag');el.setPointerCapture(e.pointerId)});
+  o.addEventListener('pointermove',e=>{if(!dr)return;const raw=(dr.p[1]==='h'?e.clientX-dr.x:e.clientY-dr.y)/dr.cell;dr.d=Math.max(dr.rg[0],Math.min(dr.rg[1],raw));
+    dr.el.style.transform=dr.p[1]==='h'?`translateX(${dr.d*dr.cell}px)`:`translateY(${dr.d*dr.cell}px)`});
+  const up=()=>{if(!dr)return;const{el,i,p}=dr,k=Math.round(dr.d);el.classList.remove('drag');dr=null;
+    if(k){sk.hist.push(sk.p.map(x=>[...x]));if(p[1]==='h')sk.p[i][4]+=k;else sk.p[i][3]+=k;sk.moves++;AU.note(p[0]==='skull'?520:260+Math.random()*60)}
+    skPos(el,sk.p[i]);$('skmoves').textContent='Mosse: '+sk.moves;if(sk.p[0][4]===4)skWin()};
+  o.addEventListener('pointerup',up);o.addEventListener('pointercancel',up)}
+async function skWin(){sk.done=true;const el=$('skb').querySelector('[data-k="0"]');AU.sfx('coin');
+  await el.animate([{transform:'translateX(0)'},{transform:'translateX(120%) rotate(15deg)',opacity:.9}],{duration:RM?100:900,easing:'ease-in',fill:'forwards'}).finished;
+  say(`Il teschio esce dalla freccia in ${sk.moves} mosse: clic! Il lucchetto si apre.`,3000);await wait(RM?200:1600);closeSkull();await wait(500);
+  S.f.forziere=true;build(cur);giveAt('teschio',1395,580);AU.creak();
+  setTimeout(()=>say('Nel forziere, su un cuscino di velluto: il teschio del lucchetto. È una chiave! Sul retro, ricamato: «Mettimi dove dorme l\'angelo».',7000),1500)}
 /* --- cabina: le due metà della mappa --- */
 function deskMap(){
   if(S.f.mappa)return say('La mappa ricomposta: una croce rossa sotto l\'angelo che dorme, al cimitero.');
@@ -900,8 +997,8 @@ $('content').addEventListener('click',async e=>{const b=e.target.closest('#mslot
   animating=true;const st=stage.getBoundingClientRect(),br=b.getBoundingClientRect(),sl=slotOf('pergamena').getBoundingClientRect();
   const f=document.createElement('img');f.className='pick';f.src=ITEMS.pergamena.img;const w=st.width*.1;f.style.width=w+'px';stage.appendChild(f);take('pergamena');AU.sfx('whoosh');
   const P=(x,y,s)=>`translate(${x-w/2}px,${y-w/2}px) scale(${s})`;
-  await f.animate([{transform:P(sl.left-st.left+sl.width/2,sl.top-st.top+sl.height/2,.7)},{transform:P(br.left-st.left+br.width/2,br.top-st.top+br.height/2,1.6)}],{duration:RM?100:700,easing:'ease-out',fill:'forwards'}).finished;
-  await f.animate([{opacity:1,transform:P(br.left-st.left+br.width/2,br.top-st.top+br.height/2,1.6)},{opacity:0,transform:P(br.left-st.left+br.width/2,br.top-st.top+br.height/2,2.4)}],{duration:RM?100:400,fill:'forwards'}).finished;
+  await f.animate([{transform:P(sl.left-st.left+sl.width/2,sl.top-st.top+sl.height/2,.7)},{transform:P(br.left-st.left+br.width/2,br.top-st.top+br.height/2,1)}],{duration:RM?100:700,easing:'ease-out',fill:'forwards'}).finished;
+  await f.animate([{opacity:1,transform:P(br.left-st.left+br.width/2,br.top-st.top+br.height/2,1)},{opacity:0,transform:P(br.left-st.left+br.width/2,br.top-st.top+br.height/2,1.2)}],{duration:RM?100:400,fill:'forwards'}).finished;
   f.remove();S.f.mappa=true;$('mapz').classList.add('joined');AU.sfx('shuffle');animating=false;
   setCaption('Le due metà combaciano: è il cimitero! Una croce rossa sotto l\'angelo che dorme e, di pugno di Blackstitch: «Qui riposa il mio cuore. E quello della città.»');
   popOnClose=()=>say('Il Cuore di Pezza… sotto l\'angelo del cimitero!',5000)});
