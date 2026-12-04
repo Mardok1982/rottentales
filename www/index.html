@@ -226,7 +226,7 @@ body.skon #msg{left:10.5%;top:16%;max-width:19%;font-size:clamp(14px,1.8cqi,22px
 </style>
 </head>
 <body>
-<audio id="bgm" src="mus_intro.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="mus_intro.mp3" preload="auto"></audio>
 <div id="intro"><video id="introv" src="intro.mp4" playsinline preload="auto"></video><button id="skipi">Salta »</button></div>
 <div id="splash" aria-label="SMGAME"><div id="logo"><img src="splash_base.png" alt="SMGAME" style="inset:0;width:100%;height:100%"><img id="balloon" src="splash_mongolfiera.png" alt=""><canvas id="sflag"></canvas></div></div>
 <div id="stage">
@@ -1172,8 +1172,8 @@ const bgm=$('bgm');bgm.volume=.9;
 const bgmPlay=()=>{const p=bgm.play();if(p)p.catch(()=>{const go=()=>{bgm.play().catch(()=>{});removeEventListener('pointerdown',go,true)};addEventListener('pointerdown',go,true)})};
 window.bgmFade=(to,ms,stop)=>{const from=bgm.volume,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms);bgm.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(f);else if(stop){bgm.pause()}};requestAnimationFrame(f)};
 bgmPlay();
-const endIntro=()=>{if(iend)return;iend=true;bgmFade(.3,1500);io.classList.add('gone');setTimeout(()=>{iv.pause();iv.removeAttribute('src');iv.load();io.remove()},800)};
-iv.addEventListener('ended',endIntro);iv.addEventListener('error',endIntro);$('skipi').addEventListener('click',e=>{e.stopPropagation();endIntro()});
+const endIntro=()=>{if(iend)return;iend=true;bgm.pause();bgm.loop=true;bgm.currentTime=0;bgm.volume=0;bgmPlay();bgmFade(.3,1500);io.classList.add('gone');setTimeout(()=>{iv.pause();iv.removeAttribute('src');iv.load();io.remove()},800)};
+iv.addEventListener('ended',endIntro);iv.addEventListener('timeupdate',()=>{if(iv.duration&&iv.currentTime>=iv.duration-.2)endIntro()});iv.addEventListener('playing',()=>{if(iv.duration&&!iv._t){iv._t=setTimeout(endIntro,(iv.duration-iv.currentTime)*1000+2500)}});iv.addEventListener('error',endIntro);$('skipi').addEventListener('click',e=>{e.stopPropagation();endIntro()});
 const out=()=>{if(done)return;done=true;if(bgm.paused)bgmPlay();const pl=iv.play();if(pl)pl.catch(()=>{iv.muted=true;iv.play().catch(endIntro)});sp.classList.add('gone');setTimeout(()=>sp.remove(),600)};
 setTimeout(out,4200);sp.addEventListener('click',out);
 }
