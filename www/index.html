@@ -164,6 +164,10 @@ body.popbag #bag{z-index:17;transform:translateX(-50%) scale(.72);transform-orig
 
 #splash{position:fixed;inset:0;z-index:100;background:#04162A;display:grid;place-items:center;transition:opacity .5s}
 #splash.gone{opacity:0;pointer-events:none}
+#intro{position:fixed;inset:0;z-index:99;background:#000;transition:opacity .7s}
+#intro.gone{opacity:0;pointer-events:none}
+#intro video{width:100%;height:100%;object-fit:cover;display:block}
+#skipi{position:absolute;right:2.5%;bottom:5%;border:0;cursor:pointer;color:var(--ink);background:#3a1f16e8;border-radius:14px;padding:.35em .9em;font:inherit;font-size:clamp(16px,2.2cqi,26px);box-shadow:0 0 0 2px #2a140c,0 0 0 4px #c9925a55,0 4px 12px #000a;opacity:.85}
 #logo{position:relative;width:min(90vw,560px,calc(80dvh*1260/770));aspect-ratio:1260/770;animation:logoin 4.2s ease forwards}
 #logo img{position:absolute;display:block}
 @keyframes logoin{0%{opacity:0;transform:scale(.94)}17%{opacity:1}25%{transform:scale(1)}86%{opacity:1}100%{opacity:0;transform:scale(1)}}
@@ -222,6 +226,7 @@ body.skon #msg{left:10.5%;top:16%;max-width:19%;font-size:clamp(14px,1.8cqi,22px
 </style>
 </head>
 <body>
+<div id="intro"><video id="introv" src="intro.mp4" playsinline preload="auto"></video><button id="skipi">Salta »</button></div>
 <div id="splash" aria-label="SMGAME"><div id="logo"><img src="splash_base.png" alt="SMGAME" style="inset:0;width:100%;height:100%"><img id="balloon" src="splash_mongolfiera.png" alt=""><canvas id="sflag"></canvas></div></div>
 <div id="stage">
   <div id="scene"></div>
@@ -1161,7 +1166,10 @@ function draw(now){if(done)return;const r=c.getBoundingClientRect(),d=devicePixe
     x.drawImage(im,sx,0,sw,im.height,dx,Math.sin(a-i*.55)*H*.22*(i/(n-1)),dw,H)}}
   requestAnimationFrame(draw)}
 requestAnimationFrame(draw);
-const out=()=>{if(done)return;done=true;sp.classList.add('gone');setTimeout(()=>sp.remove(),600)};
+const iv=$('introv'),io=$('intro');let iend=false;
+const endIntro=()=>{if(iend)return;iend=true;io.classList.add('gone');setTimeout(()=>{iv.pause();iv.removeAttribute('src');iv.load();io.remove()},800)};
+iv.addEventListener('ended',endIntro);iv.addEventListener('error',endIntro);$('skipi').addEventListener('click',e=>{e.stopPropagation();endIntro()});
+const out=()=>{if(done)return;done=true;const pl=iv.play();if(pl)pl.catch(()=>{iv.muted=true;iv.play().catch(endIntro)});sp.classList.add('gone');setTimeout(()=>sp.remove(),600)};
 setTimeout(out,4200);sp.addEventListener('click',out);
 }
 /* ---------- schermata del titolo ---------- */
