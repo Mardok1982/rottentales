@@ -76,4 +76,14 @@ for d in glob.glob(os.path.join(APP, 'res', 'drawable*')):
 open(os.path.join(APP, 'res', 'values', 'colors.xml'), 'w').write(
     f'<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="colorPrimary">{BLU}</color>\n'
     f'    <color name="colorPrimaryDark">{BLU}</color>\n    <color name="colorAccent">{BLU}</color>\n</resources>\n')
+# 5. SDK 35 per la libreria degli acquisti (Google Play Billing)
+vg = os.path.join(ROOT, 'android', 'variables.gradle')
+if os.path.exists(vg):
+    t = open(vg).read()
+    import re as _re
+    t = _re.sub(r'compileSdkVersion\s*=\s*\d+', 'compileSdkVersion = 35', t)
+    open(vg, 'w').write(t)
+gp = os.path.join(ROOT, 'android', 'gradle.properties')
+with open(gp, 'a') as f:
+    f.write('\nandroid.suppressUnsupportedCompileSdk=35\n')
 print('android sistemato:', pkg)
