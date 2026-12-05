@@ -250,6 +250,15 @@ body.skon #msg{left:10.5%;top:16%;max-width:19%;font-size:clamp(14px,1.8cqi,22px
 .skipg:active{transform:scale(.92)}
 .skipg span{position:absolute;right:-12%;top:-10%;min-width:52%;aspect-ratio:1;border-radius:50%;background:#a3241b;color:#fff3d6;font:clamp(12px,1.8cqi,22px)/1 "Caveat Brush",cursive;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #2c160c,0 2px 5px #000a}
 #skp .skipg{left:1.5%;top:auto;bottom:4%;width:min(9cqw,16cqh)}
+
+.cmb{position:relative;height:100%;display:flex;align-items:center;justify-content:center;gap:6%}
+.cmb .main{height:92%;aspect-ratio:1;background:center/contain no-repeat;filter:drop-shadow(0 6px 10px #000c);transition:filter 1s}
+.cmb .main.off{filter:drop-shadow(0 6px 10px #000c) brightness(.5) saturate(.5) sepia(.3)}
+.cmb .main.lit{filter:drop-shadow(0 0 22px #ffcf6a) drop-shadow(0 0 8px #ffb347) brightness(1.15)}
+.cmb .need{height:48%;aspect-ratio:1;border-radius:50%;border:3px dashed #e0b06c;background:#2c160ccc;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#e0b06c;font-size:clamp(22px,4cqi,46px);box-shadow:inset 0 0 18px #000;animation:needpulse 1.6s ease-in-out infinite}
+.cmb .need:active{transform:scale(.95)}
+@keyframes needpulse{50%{box-shadow:inset 0 0 18px #000,0 0 14px #e0b06c88}}
+.cmb .pourer{position:absolute;width:24%;aspect-ratio:1;background:center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 6px 8px #000b)}
 </style>
 </head>
 <body>
@@ -586,8 +595,10 @@ function renderBag(){const bag=$('bag');bag.querySelectorAll('.slot,.bnav').forE
   if(S.inv.length>5)[['l','<',-1],['r','>',1]].forEach(([c,t,d])=>{const n=document.createElement('button');n.className='bnav '+c;n.textContent=t;n.dataset.d=d;n.setAttribute('aria-label',d<0?'oggetti precedenti':'altri oggetti');bag.appendChild(n)})}
 function slotOf(item){const i=S.inv.indexOf(item);if(i<(S.off||0)||i>=(S.off||0)+5){S.off=Math.max(0,Math.min(i,S.inv.length-5));renderBag()}return $('bag').querySelector(`.slot[data-i="${i}"]`)}
 $('bag').addEventListener('click',e=>{if(animating)return;const nv=e.target.closest('.bnav');if(nv){S.off=(S.off||0)+ +nv.dataset.d;renderBag();return}const b=e.target.closest('.slot');if(!b)return;const it=S.inv[b.dataset.i];if(!it)return;
+  if(!popOpen&&NEEDS[it]&&NEEDS[it].when()){const auto=S.sel===NEEDS[it].need;S.sel=null;renderBag();return openCombo(it,auto)}
+  if(!popOpen&&S.sel&&NEEDS[S.sel]&&NEEDS[S.sel].need===it&&NEEDS[S.sel].when()){const m=S.sel;S.sel=null;renderBag();return openCombo(m,true)}
   if(S.sel&&S.sel!==it){const k=[S.sel,it].sort().join('+');if(COMBO[k]){say(COMBO[k]());return}say('Queste due cose insieme non fanno niente.');S.sel=null;renderBag();return}
-  S.sel=S.sel===it?null:it;renderBag();if(S.sel)say(ITEMS[it].read||`In mano: ${ITEMS[it].name}. Toccalo dove vuoi usarlo.`,ITEMS[it].read?8000:2400)});
+  S.sel=S.sel===it?null:it;renderBag();if(S.sel&&cmbItem)return setCaption(`In mano: ${ITEMS[it].name}. Ora tocca il cerchio.`);if(S.sel)say(ITEMS[it].read||`In mano: ${ITEMS[it].name}. Toccalo dove vuoi usarlo.`,ITEMS[it].read?8000:2400)});
 function give(item,fromEl){
   if(S.inv.includes(item))return;S.inv.push(item);
   const st=stage.getBoundingClientRect(),r=fromEl.getBoundingClientRect(),big=Math.min(st.width*.1,330/(devicePixelRatio||1));
@@ -634,7 +645,7 @@ function openPop(fromEvt,html,cap){popSeq++;
   document.querySelectorAll('#pop .skipg').forEach(x=>x.remove());zr=null;$('pop').classList.remove('withbag');document.body.classList.remove('popbag');$('content').innerHTML=html;setCaption(cap||'');
   $('veil').classList.add('on');p.classList.add('on');popOpen=true;$('msg').classList.remove('show')}
 let popOnClose=null;
-function closePop(quiet){document.querySelectorAll('#pop .skipg').forEach(x=>x.remove());$('pop').classList.remove('on');$('veil').classList.remove('on');popOpen=false;game=null;sim=null;memo=null;zr=null;$('pop').classList.remove('withbag');document.body.classList.remove('popbag');const f=popOnClose;popOnClose=null;if(f)f()}
+function closePop(quiet){cmbItem=null;document.querySelectorAll('#pop .skipg').forEach(x=>x.remove());$('pop').classList.remove('on');$('veil').classList.remove('on');popOpen=false;game=null;sim=null;memo=null;zr=null;$('pop').classList.remove('withbag');document.body.classList.remove('popbag');const f=popOnClose;popOnClose=null;if(f)f()}
 $('close').addEventListener('click',()=>closePop());$('veil').addEventListener('click',()=>closePop());
 let lastEvt=null;stage.addEventListener('pointerdown',e=>lastEvt=e,true);
 
@@ -1287,6 +1298,30 @@ let prev=performance.now();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;smokes.forEach(s=>smoke(s,now/1000,dt));drawFlies(now/1000,dt);if(!reduce)requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+/* --- oggetti che hanno bisogno di un altro oggetto: si apre il popup --- */
+const NEEDS={lampada:{need:'olio',when:()=>!S.f.olio,
+  cap:()=>S.inv.includes('olio')?'La lampada del becchino è vuota. Prendi l\'olio dalla bisaccia e mettilo nel cerchio.':'La lampada del becchino è vuota: lo stoppino è secco. Senza olio non farà mai luce. Chissà dove se ne trova…',
+  done:'Versi l\'olio nella lampada del becchino. Lo stoppino si imbeve e prende vita: ora può fare luce.'}};
+let cmbItem=null;
+function openCombo(it,auto){const n=NEEDS[it];cmbItem=it;
+  openPop(lastEvt,`<div class="cmb"><div class="main${it==='lampada'?' off':''}" id="cmbmain" style="background-image:url(${ITEMS[it].img})"></div><button class="need" id="cmbneed" aria-label="metti qui l'oggetto">+</button></div>`,n.cap());
+  $('pop').classList.add('withbag');document.body.classList.add('popbag');
+  if(auto)setTimeout(()=>{if(cmbItem===it&&popOpen)cmbInsert(n.need)},700)}
+async function cmbInsert(item){const it=cmbItem,n=NEEDS[it];if(!it||animating)return;
+  if(item!==n.need){AU.note(200);return setCaption('Non è quello che serve qui.')}
+  animating=true;cmbItem=null;S.sel=null;take(item);renderBag();
+  const box=$('content').querySelector('.cmb'),need=$('cmbneed'),main=$('cmbmain'),br=box.getBoundingClientRect(),nr=need.getBoundingClientRect(),mr=main.getBoundingClientRect();
+  const p=document.createElement('div');p.className='pourer';p.style.backgroundImage=`url(${ITEMS[item].img})`;box.appendChild(p);need.style.visibility='hidden';
+  const x0=nr.left-br.left+nr.width/2,y0=nr.top-br.top+nr.height/2,x1=mr.left-br.left+mr.width*.62,y1=mr.top-br.top+mr.height*.18,pw=p.getBoundingClientRect().width;
+  const T=(x,y,r,s=1)=>`translate(${x-pw/2}px,${y-pw/2}px) rotate(${r}deg) scale(${s})`;
+  await p.animate([{transform:T(x0,y0,0)},{transform:T(x1,y1-20,0),offset:.5},{transform:T(x1,y1,-75)}],{duration:RM?100:1100,easing:'ease-in-out',fill:'forwards'}).finished;
+  AU.sfx('pour');await wait(RM?100:1100);
+  await p.animate([{opacity:1},{opacity:0,transform:T(x1,y1-30,-20,.6)}],{duration:400,fill:'forwards'}).finished;p.remove();
+  if(it==='lampada'){S.f.olio=true;ITEMS.lampada.name='la lampada del becchino, piena d\'olio'}
+  main.classList.remove('off');main.classList.add('lit');AU.sfx('chime');animating=false;renderBag();saveGame();
+  setCaption(n.done);winClose(3000)}
+$('content').addEventListener('click',e=>{if(!e.target.closest('#cmbneed'))return;e.stopPropagation();if(!S.sel)return setCaption('Prima scegli un oggetto dalla bisaccia, poi tocca il cerchio.');cmbInsert(S.sel)});
+
 /* --- salvataggio --- */
 function saveGame(){if(!S||!cur)return;try{localStorage.setItem(SAVEK,JSON.stringify({inv:S.inv,f:S.f,v:S.v,h:S.h||{},cur,hist:hist.slice(-30),o:[...osteAsked],r:[...rosaAsked],p:[...polpoAsked],c:[...corvoAsked],g:[...gabAsked],t:Date.now()}))}catch(e){}}
 function loadGame(){let d;try{d=JSON.parse(localStorage.getItem(SAVEK)||'null')}catch(e){}if(!d||!d.cur||!SC[d.cur])return false;
@@ -1320,7 +1355,7 @@ const HINTS=[
  ['luceFaro',()=>!S.f.luceFaro,'La lampada è vuota. Al faro l\'olio non manca, ma lassù è tutto spento.','Dal porto sali al faro (in alto, verso il castello) e accendi tutte le luci della lente.'],
  ['forbici',()=>!S.f.forbici,'Con la luce accesa, nel faro si vede qualcosa di affilato.','Nel faro prendi le forbici sul tavolo.'],
  ['olioPreso',()=>!S.f.preso_olio,'Nel faro c\'è anche da bere… per le lanterne.','Nel faro prendi la bottiglia d\'olio nella rete.'],
- ['olio',()=>!S.f.olio,'Lampada e olio, nella bisaccia, vanno d\'accordo.','Seleziona la lampada nella bisaccia e poi tocca l\'olio: la riempi.'],
+ ['olio',()=>!S.f.olio,'La lampada è vuota: toccala nella bisaccia per vedere cosa le manca.','Tocca la lampada nella bisaccia: si apre. Poi scegli l\'olio e mettilo nel cerchio.'],
  ['fungo',()=>!S.f.fungo,'Nella foresta c\'è un fungo a pois che fa gola a qualcuno.','Tocca il fungo a pois nella foresta e taglialo con le forbici.'],
  ['luce',()=>!S.f.luce,'Il bosco oltre la foresta è troppo buio.','Dalla foresta entra nel bosco (a destra) e usa la lampada piena d\'olio.'],
  ['rospoPieno',()=>!S.f.rospoPieno,'Il rospo del bosco ha fame.','Dai il fungo a pois al rospo.'],
