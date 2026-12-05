@@ -59,15 +59,33 @@ public class MainActivity extends BridgeActivity {{
 # 3. icone
 icona = Image.open(os.path.join(ROOT, 'res', 'icona.png')).convert('RGB')
 for d, n in (('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)):
-    for nome in ('ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png'):
+    for nome in ('ic_launcher.png', 'ic_launcher_round.png'):
         p = os.path.join(APP, 'res', f'mipmap-{d}', nome)
         if os.path.exists(p) or nome != 'ic_launcher_foreground.png':
             os.makedirs(os.path.dirname(p), exist_ok=True)
             m = n if nome != 'ic_launcher_foreground.png' else int(n * 108 / 48)
             img = icona.resize((m, m), Image.LANCZOS)
             img.save(p)
-for p in glob.glob(os.path.join(APP, 'res', 'mipmap-anydpi-v26', '*.xml')):
-    os.remove(p)
+# icona adattiva: il logo davanti, lo stesso logo sfocato dietro (niente bianco nel cerchio)
+from PIL import ImageFilter, ImageEnhance
+for d, n in (('mdpi', 108), ('hdpi', 162), ('xhdpi', 216), ('xxhdpi', 324), ('xxxhdpi', 432)):
+    dd = os.path.join(APP, 'res', f'mipmap-{d}'); os.makedirs(dd, exist_ok=True)
+    bgi = icona.resize((n, n), Image.LANCZOS).filter(ImageFilter.GaussianBlur(n / 18))
+    bgi = ImageEnhance.Brightness(bgi).enhance(.75); bgi.save(os.path.join(dd, 'ic_launcher_background.png'))
+    fg = Image.new('RGBA', (n, n), (0, 0, 0, 0)); k = int(n * 76 / 108)
+    fg.paste(icona.resize((k, k), Image.LANCZOS), ((n - k) // 2, (n - k) // 2)); fg.save(os.path.join(dd, 'ic_launcher_foreground.png'))
+av = os.path.join(APP, 'res', 'mipmap-anydpi-v26'); os.makedirs(av, exist_ok=True)
+for nome in ('ic_launcher.xml', 'ic_launcher_round.xml'):
+    open(os.path.join(av, nome), 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@mipmap/ic_launcher_background"/>\n    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n</adaptive-icon>\n')
+for f in glob.glob(os.path.join(APP, 'res', 'drawable*', 'ic_launcher_background.xml')):
+    os.remove(f)
+# schermata d'avvio di Android 12+: sfondo blu, icona adattiva
+st = os.path.join(APP, 'res', 'values', 'styles.xml')
+if os.path.exists(st):
+    t = open(st).read()
+    if 'windowSplashScreenBackground' not in t:
+        t = t.replace('<style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">', '<style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">\n        <item name="windowSplashScreenBackground">@color/colorPrimary</item>\n        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>\n        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>')
+        open(st, 'w').write(t)
 
 # 4. fondo blu SMGAME all'avvio, niente lampo bianco
 for d in glob.glob(os.path.join(APP, 'res', 'drawable*')):
