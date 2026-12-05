@@ -224,6 +224,16 @@ body.skon #msg{left:10.5%;top:16%;max-width:19%;font-size:clamp(14px,1.8cqi,22px
 .trail .tn.at{border-color:#ffd27a;box-shadow:0 0 12px #ffd27a}
 .trail .tn.ok{border-color:#b0201a;border-style:solid}
 .trail .tk{position:absolute;width:5.4%;aspect-ratio:1;transform:translate(-50%,-90%);pointer-events:none;filter:drop-shadow(0 3px 3px #000b);z-index:3}
+
+#hint{position:absolute;left:1.2%;bottom:1.8%;width:min(10cqw,18cqh);aspect-ratio:360/341;z-index:12;border:0;padding:0;cursor:pointer;background:url(hint.png) center/contain no-repeat;filter:drop-shadow(0 4px 8px #000c);transition:transform .15s;font-size:0}
+#hint:active{transform:scale(.92)}
+#hintn{position:absolute;right:-4%;top:-4%;min-width:38%;aspect-ratio:1;border-radius:50%;background:#a3241b;color:#fff3d6;font-size:clamp(12px,1.9cqi,22px);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #2c160c,0 2px 5px #000a}
+.hbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6em;height:100%;text-align:center}
+.hbox .row{display:flex;gap:.7em;flex-wrap:wrap;justify-content:center}
+.hbox .pk{display:flex;flex-direction:column;align-items:center;gap:.15em;min-width:6.5em}
+.hbox .pk b{font-size:1.5em;color:#f3dcae}.hbox .pk small{opacity:.85}
+.hbox .cnt{color:#f3dcae;font-size:clamp(16px,2.2cqi,26px)}
+#newg{left:auto;right:3%;transform:none;font-size:clamp(14px,2cqi,24px);animation:none;opacity:.9;display:none}
 </style>
 </head>
 <body>
@@ -238,6 +248,7 @@ body.skon #msg{left:10.5%;top:16%;max-width:19%;font-size:clamp(14px,1.8cqi,22px
   <div id="pop" role="dialog" aria-label="Dettaglio"><img src="popup.png" alt=""><div id="content"></div><div id="caption"></div><button id="close" aria-label="Chiudi"></button></div>
   <div id="bag"><img src="bag.png" alt="Bisaccia"></div>
   <button id="back" aria-label="Torna indietro"></button>
+  <button id="hint" aria-label="Suggerimenti"><span id="hintn"></span></button>
   <button id="map" aria-label="Mappa dei luoghi"></button>
   <button id="snd" aria-label="Audio acceso" aria-pressed="true"></button>
   <img id="fly" alt="">
@@ -254,7 +265,7 @@ body.skon #msg{left:10.5%;top:16%;max-width:19%;font-size:clamp(14px,1.8cqi,22px
   <svg class="tlid" id="tlidR" data-box="330,348,53,38" viewBox="0 0 56 40"><defs><linearGradient id="tgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a05e72"/><stop offset="1" stop-color="#80465a"/></linearGradient></defs><polygon points="4,30 12,11 28,4 45,4 53,18 45,34 21,36" fill="url(#tgR)"/><g stroke="#2a1418" stroke-linecap="round" fill="none"><path d="M3 29 Q24 39 46 33 Q52 26 54 18" stroke-width="2.4"/><g stroke-width="1.3"><line x1="8" y1="32" x2="5" y2="36"/><line x1="15" y1="35" x2="13" y2="40"/><line x1="22" y1="37" x2="21" y2="42"/><line x1="29" y1="37" x2="29" y2="42"/><line x1="36" y1="36" x2="37" y2="40"/><line x1="43" y1="34" x2="45" y2="38"/></g></g></svg>
   <img class="tsp" id="tdrool" src="t_drool.png" alt="">
   <div class="tglow" id="tlight"></div>
-  </div><button class="tbtn" id="enter">ENTRA</button>
+  </div><button class="tbtn" id="enter">ENTRA</button><button class="tbtn" id="newg">Nuova partita</button>
 </div>
 </div>
 <script>
@@ -265,8 +276,8 @@ const ITEMS={carte:{img:'it_carte.png',name:'il mazzo del banco'},moneta:{img:'i
  taccuino:{img:'it_taccuino.png',name:'il taccuino del becchino',read:'Dal taccuino del becchino: «Blackstitch: la benda è cucita stretta, ci vogliono le mie forbici. Le ho lasciate al faro.» E più sotto: «La Carcassa custodisce l\'altra metà. Non dirlo a nessuno, vecchio mio.»'}};
 const PLACES=[['bar','Il Boccale Marcio'],['porto','Il porto'],['foresta','La foresta'],['stanza','Casa della Rosa'],['bagno','Il bagno'],['bosco','Il bosco'],['cancello','Il cancello'],['cimitero','Il cimitero'],['tomba','La cripta'],['sentiero','Il sentiero'],['faro','Il faro'],['spiaggia','La spiaggia'],['ponte','La Carcassa'],['cabina','La cabina']];
 const SLOT_X=[21.07-6,35.86-6,50.57-6,65.21-6,80-6];
-let S,cur,hist=[],popOpen=false;
-const reset=()=>{S={inv:[],sel:null,f:{},v:{}};osteAsked=new Set();hist=[];renderBag();$('endbtn').style.display='none';cur=null;go('bar',true)};
+let S,cur,hist=[],popOpen=false;const SAVEK='rt_save_v1';
+const reset=()=>{S={inv:[],sel:null,f:{},v:{},h:{}};osteAsked=new Set();rosaAsked=new Set();polpoAsked=new Set();corvoAsked.clear();gabAsked.clear();ITEMS.lampada.name='la lampada a olio del becchino';hist=[];try{localStorage.removeItem(SAVEK)}catch(e){};renderBag();$('endbtn').style.display='none';cur=null;go('bar',true)};
 
 /* ---------- scene ---------- */
 const SC={
@@ -536,7 +547,7 @@ function go(id,first){
   if(busy)return;busy=true;closePop(true);
   if(!first&&cur)hist.push(cur);
   $('fade').classList.remove('off');
-  setTimeout(()=>{cur=id;const fv=!S.v[id];S.v[id]=true;build(id);AU.scene(id);if(fv&&ARRIVE[id])setTimeout(()=>say(ARRIVE[id],5600),650);requestAnimationFrame(()=>$('fade').classList.add('off'));busy=false;
+  setTimeout(()=>{cur=id;const fv=!S.v[id];S.v[id]=true;build(id);saveGame();AU.scene(id);if(fv&&ARRIVE[id])setTimeout(()=>say(ARRIVE[id],5600),650);requestAnimationFrame(()=>$('fade').classList.add('off'));busy=false;
     if(first&&started)say('Il “Boccale Marcio”. Odore di birra, cera e cattive decisioni. Tocca ciò che ti incuriosisce.',4500)},first?150:520)}
 $('back').addEventListener('click',()=>{if(popOpen)return closePop();if(!hist.length)return say('Indietro? Qui al bar sei già arrivato in fondo.');
   const p=hist.pop();busy=true;$('fade').classList.remove('off');setTimeout(()=>{cur=p;build(p);AU.scene(p);requestAnimationFrame(()=>$('fade').classList.add('off'));busy=false},520)});
@@ -1238,7 +1249,90 @@ let prev=performance.now();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;smokes.forEach(s=>smoke(s,now/1000,dt));drawFlies(now/1000,dt);if(!reduce)requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-reset();
+/* --- salvataggio --- */
+function saveGame(){if(!S||!cur)return;try{localStorage.setItem(SAVEK,JSON.stringify({inv:S.inv,f:S.f,v:S.v,h:S.h||{},cur,hist:hist.slice(-30),o:[...osteAsked],r:[...rosaAsked],p:[...polpoAsked],c:[...corvoAsked],g:[...gabAsked],t:Date.now()}))}catch(e){}}
+function loadGame(){let d;try{d=JSON.parse(localStorage.getItem(SAVEK)||'null')}catch(e){}if(!d||!d.cur||!SC[d.cur])return false;
+  S={inv:d.inv||[],sel:null,f:d.f||{},v:d.v||{},h:d.h||{}};osteAsked=new Set(d.o||[]);rosaAsked=new Set(d.r||[]);polpoAsked=new Set(d.p||[]);(d.c||[]).forEach(x=>corvoAsked.add(x));(d.g||[]).forEach(x=>gabAsked.add(x));
+  if(S.f.olio)ITEMS.lampada.name='la lampada del becchino, piena d\'olio';hist=(d.hist||[]).filter(x=>SC[x]);renderBag();$('endbtn').style.display=S.f.fine?'block':'none';cur=null;go(d.cur,true);return true}
+setInterval(saveGame,4000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});addEventListener('pagehide',saveGame);addEventListener('beforeunload',saveGame);
+
+/* --- suggerimenti --- */
+const TEST_PURCHASES=true; // in prova: i pacchetti si aggiungono senza pagare. Mettere false prima di pubblicare sul Play Store.
+const HKEY='rt_hints',PACKS=[{id:'hint_5',n:5,price:'0,99 €'},{id:'hint_15',n:15,price:'1,99 €'},{id:'hint_40',n:40,price:'3,99 €'}];
+let hints=(()=>{try{const v=localStorage.getItem(HKEY);return v===null?3:Math.max(0,+v||0)}catch(e){return 3}})();
+function setHints(n){hints=n;try{localStorage.setItem(HKEY,String(n))}catch(e){}$('hintn').textContent=n}
+setHints(hints);
+const has=k=>S.inv.includes(k);
+const HINTS=[
+ ['manifesto',()=>!S.f.manifesto,'L\'oste del bar sa sempre tutto di tutti.','Tocca l\'oste al bancone e chiedigli del lavoro: ti darà il manifesto della veglia.'],
+ ['vinto',()=>!S.f.vinto,'Gorgo, al tavolo da gioco, non resiste a una scommessa.','Tocca il tavolo da gioco: segui l\'asso mentre Gorgo mescola e indicalo. Vinci una moneta e il mazzo.'],
+ ['birra',()=>!S.f.birra,'Quella moneta appiccicosa sembra fatta apposta per una fessura… del bar.','Seleziona la moneta nella bisaccia e usala sul barile del bar: ne uscirà un boccale.'],
+ ['polpo',()=>!S.f.polpo,'Al porto c\'è qualcuno che piange a ogni funerale.','Dall\'arco del bar vai al porto e dai il manifesto della veglia al polpo.'],
+ ['rosa',()=>!S.f.rosa,'Il polpo ha ancora qualcosa da raccontarti.','Parla di nuovo col polpo e chiedigli chi conosceva bene il becchino.'],
+ ['timbro',()=>!S.f.timbro,'Per la foresta serve un timbro. E chi timbra, al porto, ha sempre sete.','Dai il boccale di birra al capitano del porto: ti timbra il permesso per la foresta.'],
+ ['gufo',()=>!S.f.gufo,'Il gufo della foresta conta tutto quello che vede.','Nella foresta tocca il gufo sull\'albero e dagli il mazzo di carte: si metterà a contarle.'],
+ ['bottone',()=>!S.f.bottone,'Ora che il gufo è distratto, l\'albero ha qualcosa da darti.','Prendi il grosso bottone cucito sul tronco, sotto il gufo.'],
+ ['riddle',()=>!S.f.riddle,'La porta della casa nel bosco parla per indovinelli.','Tocca la porta e rispondi all\'indovinello: la risposta è «un bottone».'],
+ ['porta',()=>!S.f.porta,'La porta aspetta proprio quello che hai indovinato.','Usa il bottone sul battente della porta, poi entra.'],
+ ['specchio',()=>!S.f.specchio,'In bagno lo specchio è andato in pezzi.','Nel bagno della casa ricomponi lo specchio facendo scorrere le tessere: comparirà un numero.'],
+ ['baule',()=>!S.f.baule,'Quel numero apre qualcosa nella stanza di Rosa.','Apri il baule nella stanza col codice 3 1 7.'],
+ ['sveglia',()=>!S.f.sveglia,'Rosa dorme, ma è molto vanitosa.','Dai lo specchio nuovo a Rosa, nella stanza.'],
+ ['lampada',()=>!S.f.lampada,'Ora che Rosa è sveglia può aiutarti.','Parla con Rosa e chiedile come arrivare al cimitero: ti darà la lampada del becchino.'],
+ ['luceFaro',()=>!S.f.luceFaro,'La lampada è vuota. Al faro l\'olio non manca, ma lassù è tutto spento.','Dal porto sali al faro (in alto, verso il castello) e accendi tutte le luci della lente.'],
+ ['forbici',()=>!S.f.forbici,'Con la luce accesa, nel faro si vede qualcosa di affilato.','Nel faro prendi le forbici sul tavolo.'],
+ ['olioPreso',()=>!S.f.preso_olio,'Nel faro c\'è anche da bere… per le lanterne.','Nel faro prendi la bottiglia d\'olio nella rete.'],
+ ['olio',()=>!S.f.olio,'Lampada e olio, nella bisaccia, vanno d\'accordo.','Seleziona la lampada nella bisaccia e poi tocca l\'olio: la riempi.'],
+ ['fungo',()=>!S.f.fungo,'Nella foresta c\'è un fungo a pois che fa gola a qualcuno.','Tocca il fungo a pois nella foresta e taglialo con le forbici.'],
+ ['luce',()=>!S.f.luce,'Il bosco oltre la foresta è troppo buio.','Dalla foresta entra nel bosco (a destra) e usa la lampada piena d\'olio.'],
+ ['rospoPieno',()=>!S.f.rospoPieno,'Il rospo del bosco ha fame.','Dai il cappello del fungo al rospo.'],
+ ['rospo',()=>!S.f.rospo,'A pancia piena il rospo vuole cantare.','Tocca il rospo e ripeti le sue tre canzoni sui funghi: ti darà la bussola.'],
+ ['rotta',()=>!S.f.rotta,'Nel bosco le strade si confondono. Serve chi sa dov\'è l\'est.','Usa la bussola sul cartello del sentiero nel bosco.'],
+ ['cappella',()=>!S.f.cappella,'La cappella del cimitero mette alla prova la memoria.','Tocca la cappella e trova tutte e 6 le coppie di pietre.'],
+ ['corda',()=>!S.f.corda,'Per scendere nella cripta servirà qualcosa di robusto. Al porto ne avanzano.','Al porto prendi la corda avvolta sulla bitta.'],
+ ['discesa',()=>!S.f.discesa,'La cripta è giù, molto giù.','Usa la corda sulla cappella del cimitero per calarti nella cripta.'],
+ ['benda',()=>!S.f.benda,'Il pirata nella cripta nasconde qualcosa sotto la benda.','Usa le forbici sulla benda del pirata: troverai mezza mappa.'],
+ ['msg',()=>!S.f.msg,'Il mare ha portato un messaggio sulla spiaggia.','Dal porto prendi la barca per la spiaggia, apri la bottiglia e segui la strada indicata da Blackstitch.'],
+ ['botola',()=>!S.f.botola,'Il boccaporto della nave si apre con una parola.','Sul ponte della nave scrivi il nome della nave: CARCASSA.'],
+ ['forziere',()=>!S.f.forziere,'Nella cabina il forziere ha un lucchetto a rompicapo.','Tocca il forziere e porta il teschio alla freccia gialla. Il ? del gioco suggerisce le mosse.'],
+ ['mappa',()=>!S.f.mappa,'Sul tavolo della cabina c\'è l\'altra metà della mappa.','Tocca il tavolo della cabina e usa la mezza mappa.'],
+ ['fine',()=>!S.f.fine,'La mappa porta all\'angelo che dorme, al cimitero.','Al cimitero tocca l\'angelo e usa il teschio-chiave sul teschio scolpito.']];
+function curHint(){return HINTS.find(h=>h[1]())}
+function showHint(){
+  const h=curHint();S.h=S.h||{};
+  if(!h)return openPop(lastEvt,`<div class="hbox"><div class="cnt">Suggerimenti: ${hints}</div><div class="row"><button class="fbtn" data-hs="shop">Compra suggerimenti</button></div></div>`,'Hai finito il capitolo! Non ci sono altri suggerimenti per ora.');
+  const lv=S.h[h[0]]||0,txt=lv>=2?h[3]:lv===1?h[2]:'';
+  const btn=lv===0?'Dammi un indizio (1)':lv===1?'Dimmi cosa fare (1)':'';
+  openPop(lastEvt,`<div class="hbox"><div class="cnt">Suggerimenti rimasti: ${hints}</div><div class="row">${btn?`<button class="fbtn" data-hs="use">${btn}</button>`:''}<button class="fbtn" data-hs="shop">Compra suggerimenti</button></div></div>`,
+    txt||'Bloccato? Spendi un suggerimento: prima avrai un indizio, poi, se serve, la soluzione.')}
+function showShop(msg){
+  openPop(lastEvt,`<div class="hbox"><div class="cnt">Suggerimenti: ${hints}</div><div class="row">${PACKS.map(p=>`<button class="fbtn pk" data-buy="${p.id}"><b>${p.n}</b><small>suggerimenti</small><span>${IAP.price(p)}</span></button>`).join('')}</div><button class="fbtn" data-hs="back">« Torna al suggerimento</button></div>`,
+    msg||'Un pacchetto di suggerimenti per non restare mai bloccato a Rotten City.')}
+$('hint').addEventListener('click',e=>{e.stopPropagation();if(busy||animating||!started)return;if(popOpen)closePop(true);showHint()});
+$('content').addEventListener('click',e=>{const b=e.target.closest('[data-hs],[data-buy]');if(!b)return;e.stopPropagation();
+  if(b.dataset.buy){const p=PACKS.find(x=>x.id===b.dataset.buy);return IAP.buy(p)}
+  const a=b.dataset.hs;if(a==='shop')return showShop();if(a==='back')return showHint();
+  if(a==='use'){const h=curHint();if(!h)return;if(hints<1)return showShop('Hai finito i suggerimenti. Prendine un pacchetto:');setHints(hints-1);S.h[h[0]]=(S.h[h[0]]||0)+1;saveGame();AU.sfx('coin',.4);showHint()}});
+function grantPack(id){const p=PACKS.find(x=>x.id===id);if(!p)return;setHints(hints+p.n);AU.sfx('coin');if(popOpen&&$('content').querySelector('[data-buy]'))showShop(`Fatto! Hai ${p.n} suggerimenti in più.`);else say(`Fatto! Hai ${p.n} suggerimenti in più.`,3000)}
+const IAP={store:null,
+  price(p){const pr=this.store&&this.store.get(p.id);return (pr&&pr.pricing&&pr.pricing.price)||p.price},
+  init(){const C=window.CdvPurchase;if(!C)return;const{store,ProductType,Platform}=C;this.store=store;const pf=/iPhone|iPad|iPod/.test(navigator.userAgent)?Platform.APPLE_APPSTORE:Platform.GOOGLE_PLAY;
+    store.register(PACKS.map(p=>({id:p.id,type:ProductType.CONSUMABLE,platform:pf})));
+    store.when().approved(t=>{t.products.forEach(x=>grantPack(x.id));t.finish()});
+    store.initialize([pf]).catch(()=>{})},
+  buy(p){const pr=this.store&&this.store.get(p.id),o=pr&&pr.getOffer&&pr.getOffer();
+    if(o){o.order().then(r=>{if(r&&r.isError&&r.code!==window.CdvPurchase.ErrorCode.PAYMENT_CANCELLED)setCaption('Acquisto non riuscito. Riprova più tardi.')});return}
+    if(TEST_PURCHASES){grantPack(p.id);return}
+    setCaption('Il negozio non è disponibile in questo momento. Controlla la connessione e riprova.')}};
+document.addEventListener('deviceready',()=>IAP.init(),false);
+
+/* --- avvio: continua o nuova partita --- */
+let hadSave=false;try{hadSave=!!localStorage.getItem(SAVEK)}catch(e){}
+if(!(hadSave&&loadGame()))reset();
+if(hadSave){$('enter').textContent='CONTINUA';$('newg').style.display='block'}
+$('newg').addEventListener('click',e=>{e.stopPropagation();if($('newg').dataset.sure!=='1'){$('newg').dataset.sure='1';$('newg').textContent='Sicuro? Tocca di nuovo';setTimeout(()=>{$('newg').dataset.sure='';$('newg').textContent='Nuova partita'},3500);return}
+  reset();$('newg').style.display='none';$('enter').textContent='ENTRA';$('enter').click()});
+
 }
 </script>
 </body>

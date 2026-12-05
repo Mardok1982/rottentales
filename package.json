@@ -2,10 +2,11 @@
   "name": "the-rotten-tales",
   "version": "0.1.0",
   "private": true,
-  "description": "The Rotten Tales — avventura grafica in stoffa (SMGAME)",
+  "description": "The Rotten Tales \u2014 avventura grafica in stoffa (SMGAME)",
   "dependencies": {
     "@capacitor/android": "^6.1.2",
-    "@capacitor/core": "^6.1.2"
+    "@capacitor/core": "^6.1.2",
+    "cordova-plugin-purchase": "^13.12.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.2"
