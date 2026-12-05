@@ -170,7 +170,9 @@ body.popbag #bag{z-index:17;transform:translateX(-50%) scale(.72);transform-orig
 #splash.gone{opacity:0;pointer-events:none}
 #intro{position:fixed;inset:0;z-index:99;background:#000;transition:opacity .7s}
 #intro.gone{opacity:0;pointer-events:none}
-#intro video{width:100%;height:100%;object-fit:cover;display:block}
+#intro video{width:100%;height:100%;object-fit:cover;display:block;background:#000;opacity:0;transition:opacity .5s}
+#intro video.on{opacity:1}
+#intro video::-webkit-media-controls{display:none!important}
 #skipi{position:absolute;right:2.5%;bottom:5%;border:0;cursor:pointer;color:var(--ink);background:#3a1f16e8;border-radius:14px;padding:.35em .9em;font:inherit;font-size:clamp(16px,2.2cqi,26px);box-shadow:0 0 0 2px #2a140c,0 0 0 4px #c9925a55,0 4px 12px #000a;opacity:.85}
 #logo{position:relative;width:min(90vw,560px,calc(80dvh*1260/770));aspect-ratio:1260/770;animation:logoin 4.2s ease forwards}
 #logo img{position:absolute;display:block}
@@ -246,7 +248,7 @@ body.skon #msg{left:10.5%;top:16%;max-width:19%;font-size:clamp(14px,1.8cqi,22px
 </head>
 <body>
 <audio id="bgm" src="mus_intro.mp3" preload="auto"></audio>
-<div id="intro"><video id="introv" src="intro.mp4" playsinline preload="auto"></video><button id="skipi">Salta »</button></div>
+<div id="intro"><video id="introv" src="intro.mp4" playsinline preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video><button id="skipi">Salta »</button></div>
 <div id="splash" aria-label="SMGAME"><div id="logo"><img src="splash_base.png" alt="SMGAME" style="inset:0;width:100%;height:100%"><img id="balloon" src="splash_mongolfiera.png" alt=""><canvas id="sflag"></canvas></div></div>
 <div id="stage">
   <div id="scene"></div>
@@ -1219,7 +1221,7 @@ const bgmPlay=()=>{const p=bgm.play();if(p)p.catch(()=>{const go=()=>{bgm.play()
 window.bgmFade=(to,ms,stop)=>{const from=bgm.volume,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms);bgm.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(f);else if(stop){bgm.pause()}};requestAnimationFrame(f)};
 bgmPlay();
 const endIntro=()=>{if(iend)return;iend=true;bgm.pause();bgm.playbackRate=1;bgm.loop=true;bgm.currentTime=0;bgm.volume=0;bgmPlay();bgmFade(.3,1500);io.classList.add('gone');setTimeout(()=>{iv.pause();iv.removeAttribute('src');iv.load();io.remove()},800)};
-iv.addEventListener('ended',endIntro);iv.addEventListener('timeupdate',()=>{if(iv.duration&&iv.currentTime>=iv.duration-.2)return endIntro();
+iv.addEventListener('playing',()=>iv.classList.add('on'));iv.addEventListener('ended',endIntro);iv.addEventListener('timeupdate',()=>{if(iv.duration&&iv.currentTime>=iv.duration-.2)return endIntro();
   if(iend||bgm.paused||!bgm.duration||!iv.duration||iv.currentTime<.3)return;const vr=iv.duration-iv.currentTime,mr=bgm.duration-bgm.currentTime;
   if(vr>1){const r=Math.max(.8,Math.min(1.15,mr/vr));if(Math.abs(r-bgm.playbackRate)>.01){bgm.preservesPitch=true;bgm.playbackRate=r}}});iv.addEventListener('playing',()=>{if(iv.duration&&!iv._t){iv._t=setTimeout(endIntro,(iv.duration-iv.currentTime)*1000+2500)}});iv.addEventListener('error',endIntro);$('skipi').addEventListener('click',e=>{e.stopPropagation();endIntro()});
 const out=()=>{if(done)return;done=true;if(bgm.paused)bgmPlay();const pl=iv.play();if(pl)pl.catch(()=>{iv.muted=true;iv.play().catch(endIntro)});sp.classList.add('gone');setTimeout(()=>sp.remove(),600)};
