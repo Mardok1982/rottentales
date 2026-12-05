@@ -259,6 +259,21 @@ body.skon #msg{left:10.5%;top:16%;max-width:19%;font-size:clamp(14px,1.8cqi,22px
 .cmb .need:active{transform:scale(.95)}
 @keyframes needpulse{50%{box-shadow:inset 0 0 18px #000,0 0 14px #e0b06c88}}
 .cmb .pourer{position:absolute;width:24%;aspect-ratio:1;background:center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 6px 8px #000b)}
+
+.bub{bottom:-4%;width:1.1%;aspect-ratio:1;border-radius:50%;border:1.5px solid #d8f4ffaa;background:radial-gradient(circle at 35% 30%,#ffffffcc 0 18%,#bfeaff22 40%,transparent 70%);animation:bubup 7s linear infinite;pointer-events:none}
+@keyframes bubup{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}50%{transform:translate(8px,-55cqh)}100%{transform:translate(-6px,-110cqh);opacity:0}}
+#scene.sea{animation:seasway 9s ease-in-out infinite;scale:1.03}
+@keyframes seasway{0%,100%{translate:-.4% 0}50%{translate:.4% -.3%}}
+.moon{position:relative;height:96%;aspect-ratio:1;margin:auto;touch-action:manipulation;cursor:pointer}
+.moon .rg{position:absolute;inset:0;border-radius:50%;background-size:cover;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.moon .rg.r0{-webkit-mask-image:radial-gradient(circle,#000 0 22%,transparent 22.4%);mask-image:radial-gradient(circle,#000 0 22%,transparent 22.4%)}
+.moon .rg.r1{-webkit-mask-image:radial-gradient(circle,transparent 0 22.6%,#000 23% 37%,transparent 37.4%);mask-image:radial-gradient(circle,transparent 0 22.6%,#000 23% 37%,transparent 37.4%)}
+.moon .rg.r2{-webkit-mask-image:radial-gradient(circle,transparent 0 37.6%,#000 38% 52%,transparent 52.4%);mask-image:radial-gradient(circle,transparent 0 37.6%,#000 38% 52%,transparent 52.4%)}
+.moon .rg.r3{-webkit-mask-image:radial-gradient(circle,transparent 0 52.6%,#000 53% 70.5%,transparent 71%);mask-image:radial-gradient(circle,transparent 0 52.6%,#000 53% 70.5%,transparent 71%)}
+.moon .sep{position:absolute;left:50%;top:50%;border-radius:50%;border:2px solid #2c160caa;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 4px #0008}
+.moon .rim{position:absolute;inset:-1%;border-radius:50%;border:3px dashed #e0b06c;pointer-events:none;box-shadow:0 0 0 6px #2c160c,0 6px 14px #000a}
+.moon .tick{position:absolute;left:50%;top:-5%;width:0;height:0;border:9px solid transparent;border-top:14px solid #e0b06c;transform:translateX(-50%);pointer-events:none}
+.moon.ok .rim{border-color:#ffd27a;box-shadow:0 0 0 6px #2c160c,0 0 26px #ffd27a}
 </style>
 </head>
 <body>
@@ -268,7 +283,7 @@ body.skon #msg{left:10.5%;top:16%;max-width:19%;font-size:clamp(14px,1.8cqi,22px
 <div id="stage">
   <div id="scene"></div>
   <div id="msg" role="status"></div>
-  <button class="fbtn" id="endbtn">Ricomincia la demo</button>
+  <button class="fbtn" id="endbtn">Capitolo 2: il mare »</button>
   <div id="veil"></div>
   <div id="pop" role="dialog" aria-label="Dettaglio"><img src="popup.png" alt=""><div id="content"></div><div id="caption"></div><button id="close" aria-label="Chiudi"></button></div>
   <div id="bag"><img src="bag.png" alt="Bisaccia"></div>
@@ -298,6 +313,7 @@ body.skon #msg{left:10.5%;top:16%;max-width:19%;font-size:clamp(14px,1.8cqi,22px
 const $=id=>document.getElementById(id),stage=$('stage'),sceneEl=$('scene');
 const ITEMS={carte:{img:'it_carte.png',name:'il mazzo del banco'},moneta:{img:'it_moneta.png',name:'una moneta appiccicosa'},boccale:{img:'it_boccale.png',name:'un boccale di birra tiepida'},rum:{img:'it_rum.png',name:'una bottiglia di rum del polpo'},bottone:{img:'it_bottone.png',name:'il bottone del gufo'},grappa:{img:'it_sali.png',name:'la grappa tripla X'},sapone:{img:'it_sapone.png',name:'una saponetta mai usata'},manifesto:{img:'it_manifesto.png',name:'il manifesto della veglia'},fungo:{img:'it_fungo.png',name:'un fungo a pois'},specchio:{img:'it_specchio.png',name:'uno specchio nuovo di zecca'},lampada:{img:'it_lampada.png',name:'la lampada a olio del becchino'},bussola:{img:'it_bussola.png',name:'la bussola del becchino'},forbici:{img:'it_forbici.png',name:'le forbici del becchino'},pergamena:{img:'it_pergamena.png',name:'mezza mappa'},corda:{img:'it_corda.png',name:'una corda robusta'},olio:{img:'it_olio.png',name:'l\'olio per lanterne'},
  teschio:{img:'it_teschio.png',name:'il teschio-chiave di Blackstitch'},
+ chiave:{img:'it_chiave.png',name:'la chiave a quadrifoglio con la gemma rossa'},
  taccuino:{img:'it_taccuino.png',name:'il taccuino del becchino',read:'Dal taccuino del becchino: «Blackstitch: la benda è cucita stretta, ci vogliono le mie forbici. Le ho lasciate al faro.» E più sotto: «La Carcassa custodisce l\'altra metà. Non dirlo a nessuno, vecchio mio.»'}};
 const PLACES=[['bar','Il Boccale Marcio'],['porto','Il porto'],['foresta','La foresta'],['stanza','Casa della Rosa'],['bagno','Il bagno'],['bosco','Il bosco'],['cancello','Il cancello'],['cimitero','Il cimitero'],['tomba','La cripta'],['sentiero','Il sentiero'],['faro','Il faro'],['spiaggia','La spiaggia'],['ponte','La Carcassa'],['cabina','La cabina']];
 const SLOT_X=[21.07-6,35.86-6,50.57-6,65.21-6,80-6];
@@ -519,6 +535,34 @@ const SC={
    {r:[345,478,495,548],say:'Il diario di bordo. Le ultime pagine sono state strappate… e ricucite al contrario.'},
    {r:[620,465,930,545],act:openMap}
   ]},
+ mare:{img:'mare.jpg',W:1870,H:841,
+  flames:[],glows:[[440,215,240,'flick']],smoke:[],
+  hot:[
+   {r:[1420,90,1700,520],act:sirena},
+   {r:[1130,270,1390,480],say:'Una sirena dai capelli d\'alga dorme abbracciata a uno scoglio. Nel sonno conta le onde. Ha perso il conto.'},
+   {r:[1700,240,1870,420],say:'La sirena bionda russa. Dalle sue labbra escono bollicine a forma di cuore.'},
+   {r:[1115,20,1345,250],say:'La luna piena. Ha le stesse cuciture delle macchie che si vedono da Rotten City.'},
+   {r:[420,270,760,640],say:'Il timone della Carcassa. Scricchiola come le ginocchia del capitano.'},
+   {r:[370,100,510,330],say:'La lanterna di bordo. Qualcuno l\'ha accesa prima che tu salissi. Chi?'},
+   {r:[215,410,380,620],say:'Un barile di rum. Vuoto. Sul fondo, inciso col coltello: «non fidarti delle sirene sveglie».'},
+   {r:[330,500,575,700],act:forzMare},
+   {r:[990,420,1420,560],act:()=>{if(S.sel)return nope();if(!S.f.sirena)return say('Il mare è nero e freddo. Prima di tuffarti, vorresti sapere cosa cerchi là sotto.');AU.sfx('whoosh');go('fondale')}}
+  ]},
+ fondale:{get img(){return S.f.ostrica?'fondale2.jpg':'fondale.jpg'},W:1870,H:841,
+  flames:[],glows:[],smoke:[],
+  hot:[
+   {r:[1310,515,1730,775],act:Z(openMoon,null,{pick:true,cap:'L\'ostrica gigante. Sul guscio è cucita una luna fatta a anelli, tutta scombinata. Toccala per rimetterla a posto.'}),when:()=>!S.f.ostrica},
+   {r:[1385,555,1665,700],act:Z(e=>{},null,{pick:true,cap:'Dentro l\'ostrica, su un cuscino di velluto viola: una chiave dorata con una gemma rossa.',targets:[{r:[1385,555,1665,700],act:(e,b)=>{if(S.f.chiave)return;S.f.chiave=true;give('chiave',b);setCaption('Una chiave a quadrifoglio, con una gemma rossa. La serratura del forziere sulla Carcassa aveva proprio quella forma.');popOnClose=()=>build(cur);winClose(2600)}}]}),when:()=>S.f.ostrica&&!S.f.chiave},
+   {r:[1310,515,1730,775],say:'L\'ostrica gigante, aperta e vuota. Sbadiglia.',when:()=>S.f.ostrica&&S.f.chiave},
+   {r:[140,340,600,660],say:'Un forziere incrostato di conchiglie. Il lucchetto ha la forma di un teschio che ride. Non è la tua chiave… non ancora.'},
+   {r:[40,550,270,740],say:'Un teschio di pezza. Ha ancora la sabbia negli occhi e un\'aria offesa.'},
+   {r:[590,465,775,670],say:'Una bottiglia piena d\'acqua di mare. Il messaggio dentro si è sciolto: restano solo le virgole.'},
+   {r:[965,495,1185,650],say:'Una perla grossa come un uovo. Appena allunghi la mano, la conchiglia fa schioccare le valve. Meglio di no.'},
+   {r:[350,40,1060,420],say:'Il relitto di una nave più vecchia della Carcassa. Sulla prua, una scritta mangiata dalle alghe: «…STITCH».'},
+   {r:[1310,100,1745,520],say:'Un timone coperto d\'alghe. Gira da solo, piano, come se qualcuno lo stesse ancora guidando.'},
+   {r:[180,40,380,170],say:'Un pesce di pezza ti fissa con aria di rimprovero. Ha un bottone al posto di un occhio.'},
+   {r:[1500,0,1690,110],say:'Un pesce viola. Nuota in tondo. Forse è perso, forse è un filosofo.'}
+  ]},
  foresta:{img:'foresta.jpg',W:1870,H:841,
   flames:[[829,427,28,43]],
   glows:[[829,427,227,'flick'],[1107,283,179,'flick'],[1424,467,210,'flick']],
@@ -553,6 +597,7 @@ function build(id){
     h+=`<img class="fx" id="pdrool" src="p_drool.png" alt="" style="${pct(s,839,555,34,93)}">`}
   if(id==='bosco'||id==='cancello')h+=`<canvas class="fx" id="flies" style="inset:0;width:100%;height:100%"></canvas>`;
   if(id==='foresta'&&!S.f.bottone)h+=`<div class="fx tbutton" style="${pct(s,47,250,80,80)}"></div>`;
+  if(id==='fondale')h+=[[8,9,0],[22,7,3],[47,6,1.5],[61,8,5],[72,5,2.2],[86,7,4]].map(([x,d,dl])=>`<div class="fx bub" style="left:${x}%;animation-duration:${d}s;animation-delay:-${dl}s"></div>`).join('');
   if(id==='spiaggia')h+=`<img class="fx" id="sship" src="sp_ship.png" alt="" style="${pct(s,1165,92,330,292)}"><img class="fx" id="sbott" src="sp_bott.png" alt="" style="${pct(s,1395,500,180,119)}">`;
   if(id==='bosco'&&!S.f.luce)h+=`<div class="fx dark" id="dark"></div>`;
   if(id==='faro'&&!S.f.luceFaro)h+=`<div class="fx dark" id="dark" style="background:radial-gradient(ellipse 17% 30% at 75.1% 15%,rgba(0,0,0,0) 0,rgba(0,0,0,.25) 55%,rgba(0,0,0,.9) 100%)"></div><div class="fx glow pulse" style="left:75%;top:2%;width:22%;aspect-ratio:1;animation-duration:3s;opacity:.5"></div>`;
@@ -564,7 +609,7 @@ function build(id){
     if(S.f.porta)h+=`<div class="fx doorlight" style="${pct(s,1017,350,257,343)}"></div>`;
     h+=`<canvas class="fx" id="flies" style="inset:0;width:100%;height:100%"></canvas>`}
   s.hot.forEach((o,i)=>{if(o.when&&!o.when())return;const [a,b,c,d]=o.r;h+=`<button class="hot" data-i="${i}" style="${pct(s,a,b,c-a,d-b)}" aria-label="punto da esplorare"></button>`});
-  sceneEl.innerHTML=h;sceneEl.classList.toggle('deck',id==='ponte'||id==='cabina');
+  sceneEl.innerHTML=h;sceneEl.classList.toggle('deck',id==='ponte'||id==='cabina'||id==='mare');sceneEl.classList.toggle('sea',id==='fondale');
   flies=['foresta','bosco','cancello'].includes(id)?initFlies():null;
   smokes=[...sceneEl.querySelectorAll('canvas[data-sm]')].map(c=>{c.width=260;c.height=430;return{c,x:c.getContext('2d'),p:[],last:0}});
 }
@@ -724,7 +769,7 @@ async function captain(){
     take('boccale');setTimeout(()=>AU.sfx('gulp'),1150);await t;animating=false;return say('Il capitano tracanna il boccale in un sorso e ti timbra la fronte. Ora il passaggio verso la foresta è aperto.',5200)}
   if(S.sel)return nope();
   say('«Il bosco? Di notte? Timbro solo chi mi bagna la gola», biascica il capitano del porto. Gli manca un bottone della giacca, e non se ne accorge.')}
-$('endbtn').addEventListener('click',reset);
+$('endbtn').addEventListener('click',e=>{e.stopPropagation();$('endbtn').style.display='none';S.f.cap2=true;saveGame();say('Il filo rosso esce dalla nicchia, attraversa il cimitero e scende fino al porto. Finisce dritto nell\'acqua. Non c\'è altro da fare: si prende la Carcassa.',6500);setTimeout(()=>go('mare'),2500)});
 $('map').addEventListener('click',()=>{if(popOpen)closePop();S.sel=null;renderBag();
   openPop(null,`<div class="places">${PLACES.map(([id,n])=>S.v[id]?`<button class="place${id===cur?' here':''}" data-go="${id}"><div class="th" style="background-image:url(${SC[id].img})"></div><span class="fbtn">${n}</span></button>`
     :`<div class="place lock"><div class="th">?</div><span class="fbtn">???</span></div>`).join('')}</div>`,'');
@@ -799,7 +844,7 @@ $('content').addEventListener('click',e=>{const b=e.target.closest('[data-d]');i
   if(code.join('')==='317'){S.f.baule=true;AU.sfx('unlock');setTimeout(()=>AU.creak(),400);setCaption('Clac! Il lucchetto cede. Dentro, avvolto in un boa di piume, c\'è uno specchio nuovo di zecca. Mai usato: lei aspettava un\'occasione.');
     setTimeout(()=>{give('specchio',b);setTimeout(()=>{closePop();build(cur)},1000)},700)}});
 /* ================= CAPITOLO 2: bosco, cimitero, faro, spiaggia, Carcassa ================= */
-const ARRIVE={bosco:'Il bosco dietro il cottage. Buio come l\'interno di un sacco.',cancello:'Il cancello del cimitero di Rotten City. Un corvo ti studia dall\'alto.',
+const ARRIVE={mare:'In mare aperto, sulla Carcassa. Su uno scoglio dormono tre sirene. Il filo rosso finisce in acqua, proprio sotto di loro.',fondale:'Giù, sul fondo. Silenzio, bollicine, e un relitto che conosci per sentito dire.',bosco:'Il bosco dietro il cottage. Buio come l\'interno di un sacco.',cancello:'Il cancello del cimitero di Rotten City. Un corvo ti studia dall\'alto.',
  cimitero:'Il cimitero. Qui il becchino lavorava quarant\'anni. Qui, adesso, ci dorme anche lui.',tomba:'La cripta di Capitan Blackstitch. Odore di rum stantio e di segreti.',
  sentiero:'Il sentiero degli scogli, verso il faro. Un gabbiano ti sbarra la strada con lo sguardo.',faro:'Dentro il faro. La grande lanterna è spenta.',
  spiaggia:'La spiaggia. Laggiù, all\'ancora, la «Carcassa»: il vascello di Capitan Blackstitch.',ponte:'Sottocoperta della Carcassa. Un pappagallo di pezza ti tiene d\'occhio.',
@@ -880,7 +925,7 @@ async function angel(){
     animating=true;AU.sfx('whoosh');const t=throwItem('teschio',[{x:300,y:420,s:1,r:-15,t:.6},{x:215,y:450,s:.6,r:0,t:.85},{x:215,y:450,s:.5,o:0,t:1}],1200);take('teschio');await t;animating=false;
     S.f.fine=true;AU.creak();
     say('Il teschio-chiave si incastra con un clic. La lastra scivola: sotto l\'angelo c\'è una nicchia cucita nella pietra… vuota. Dentro, solo un filo rosso, ancora caldo. Qualcuno è arrivato prima di te. — Fine del capitolo 1 —',10000);
-    $('endbtn').style.display='block';return}
+    if(popOpen)popOnClose=()=>{$('endbtn').style.display='block'};else $('endbtn').style.display='block';return}
   if(S.sel)return nope();
   say('Un angelo di pietra dorme abbracciato a una tomba. Ha una toppa rossa sulla spalla, come una ferita ricucita.')}
 /* --- cripta: la benda --- */
@@ -1160,6 +1205,12 @@ const AU=(()=>{let C,M,NB,REV,bus=null,timers=[],alive=0;
     o2.frequency.setValueAtTime(f*2,t);o2.frequency.linearRampToValueAtTime(f*1.8,t+len);const g2=C.createGain();g2.gain.value=.15;o2.connect(g2).connect(lp);
     lp.type='lowpass';lp.frequency.value=900;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.14,t+.07);g.gain.setTargetAtTime(.0001,t+len*.7,.08);
     o.connect(lp).connect(g);g.connect(out);g.connect(REV);o.start(t);o2.start(t);o.stop(t+len+.6);o2.stop(t+len+.6)}
+  function hum(out,v=1){const t=C.currentTime+.05,notes=[[523,0],[587,.9],[659,1.8],[587,2.9]],d=R(.8,1.1);
+    notes.forEach(([f,o])=>{const a=C.createOscillator(),vib=C.createOscillator(),vg=C.createGain(),bp=C.createBiquadFilter(),g=C.createGain();a.type='triangle';a.frequency.value=f*R(.98,1.02);vib.frequency.value=5.5;vg.gain.value=f*.012;vib.connect(vg).connect(a.frequency);
+      bp.type='bandpass';bp.frequency.value=900;bp.Q.value=1.2;g.gain.setValueAtTime(.0001,t+o);g.gain.exponentialRampToValueAtTime(.09*v,t+o+.35);g.gain.exponentialRampToValueAtTime(.0001,t+o+d+.6);
+      a.connect(bp).connect(g).connect(out);a.start(t+o);vib.start(t+o);a.stop(t+o+d+.7);vib.stop(t+o+d+.7)})}
+  function blub(out,v=1){const t=C.currentTime+.02,n=Math.floor(R(2,6));for(let k=0;k<n;k++){const s=t+k*R(.06,.16),a=C.createOscillator(),g=C.createGain(),f=R(380,900);a.type='sine';a.frequency.setValueAtTime(f,s);a.frequency.exponentialRampToValueAtTime(f*2.2,s+.08);
+      g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.12*v,s+.01);g.gain.exponentialRampToValueAtTime(.0001,s+.09);a.connect(g).connect(out);a.start(s);a.stop(s+.12)}}
   function croak(out,v=1){const t0=C.currentTime+.05,n=Math.random()<.5?2:3,base=R(95,125);
     for(let k=0;k<n;k++){const t=t0+k*R(.22,.3),o=C.createOscillator(),lp=C.createBiquadFilter(),bp=C.createBiquadFilter(),g=C.createGain(),am=C.createOscillator(),ag=C.createGain();
       o.type='sawtooth';o.frequency.setValueAtTime(base*1.15,t);o.frequency.exponentialRampToValueAtTime(base*.85,t+.16);
@@ -1189,7 +1240,7 @@ const AU=(()=>{let C,M,NB,REV,bus=null,timers=[],alive=0;
       g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.15);o.connect(g).connect(out);g.connect(REV);o.start(t);o.stop(t+.2)},900,2600,id);
     else loopEvery(()=>{const t=C.currentTime;for(let i=0;i<3;i++){const s=t+i*.12,n=noise(),bp=C.createBiquadFilter(),g=C.createGain();bp.type='bandpass';bp.frequency.value=R(180,320);bp.Q.value=2;
       g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.05,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.25);n.connect(bp).connect(g).connect(out);n.stop(s+.3)}},5000,9000,id)}
-  const make={bosco:(o,id)=>{fileLoop('foresta',o,.9);loopEvery(()=>croak(o,R(.5,.9)),3500,9000,id)},cancello:(o)=>fileLoop('foresta',o,.9),cimitero:(o)=>fileLoop('foresta',o,.8),tomba:(o,id)=>interno(o,id,true),sentiero:(o)=>fileLoop('porto',o,.9),spiaggia:(o)=>fileLoop('porto',o,.9),faro:(o,id)=>{fileLoop('porto',o,.35,true);interno(o,id,false)},ponte:(o,id)=>{fileLoop('porto',o,.5,true);interno(o,id,false)},cabina:(o,id)=>{fileLoop('porto',o,.4,true);interno(o,id,false)},stanza:(o,id)=>{fileLoop('casa',o,.8)},bagno:(o,id)=>{fileLoop('bagno',o,.9)},porto:(o,id)=>{fileLoop('porto',o,.9)},bar:(o,id)=>{fileLoop('bar',o,.9)},foresta:(o,id)=>{fileLoop('foresta',o,.9)}};
+  const make={mare:(o,id)=>{fileLoop('porto',o,.7);loopEvery(()=>hum(o,R(.5,.9)),7000,14000,id)},fondale:(o,id)=>{fileLoop('bagno',o,.35,true);loopEvery(()=>blub(o,R(.5,1)),900,2600,id)},bosco:(o,id)=>{fileLoop('foresta',o,.9);loopEvery(()=>croak(o,R(.5,.9)),3500,9000,id)},cancello:(o)=>fileLoop('foresta',o,.9),cimitero:(o)=>fileLoop('foresta',o,.8),tomba:(o,id)=>interno(o,id,true),sentiero:(o)=>fileLoop('porto',o,.9),spiaggia:(o)=>fileLoop('porto',o,.9),faro:(o,id)=>{fileLoop('porto',o,.35,true);interno(o,id,false)},ponte:(o,id)=>{fileLoop('porto',o,.5,true);interno(o,id,false)},cabina:(o,id)=>{fileLoop('porto',o,.4,true);interno(o,id,false)},stanza:(o,id)=>{fileLoop('casa',o,.8)},bagno:(o,id)=>{fileLoop('bagno',o,.9)},porto:(o,id)=>{fileLoop('porto',o,.9)},bar:(o,id)=>{fileLoop('bar',o,.9)},foresta:(o,id)=>{fileLoop('foresta',o,.9)}};
   return{
     start(){init();if(C.state==='suspended')C.resume();['bar','foresta','porto','casa','bagno'].forEach(load)},
     scene(id){if(!C)return;alive++;timers.forEach(clearTimeout);timers=[];
@@ -1298,6 +1349,33 @@ let prev=performance.now();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;smokes.forEach(s=>smoke(s,now/1000,dt));drawFlies(now/1000,dt);if(!reduce)requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+/* --- capitolo 2: il mare delle sirene --- */
+function sirena(){if(S.sel)return nope();
+  if(!S.f.sirena){S.f.sirena=true;AU.note(523);setTimeout(()=>AU.note(659),300);setTimeout(()=>AU.note(587),600);
+    return say('La sirena rossa dorme e canticchia nel sonno: «…la chiave del capitano… nell\'ostrica grande, laggiù… si apre solo quando la luna torna intera…» Poi si gira dall\'altra parte e russa.',9000)}
+  say(S.f.chiave?'La sirena sorride nel sonno: «…brava pezza… ora il forziere…»':'La sirena mormora: «…l\'ostrica… la luna intera…» e si riaddormenta.',4000)}
+function forzMare(e){
+  if(S.f.forzMare)return say('Il forziere aperto. Dentro c\'è solo l\'odore di sale e una piuma di gabbiano.');
+  if(S.sel==='chiave'){take('chiave');S.f.forzMare=true;AU.sfx('unlock');setTimeout(()=>AU.creak(),450);saveGame();
+    return say('La chiave a quadrifoglio gira con un clic. Dentro: una bussola che non indica il nord… indica Rotten City. E un biglietto: «Le sirene non dormono mai davvero. — C.B.» — Continua nel prossimo aggiornamento —',12000)}
+  if(S.sel)return nope();
+  say('Un forziere di bordo. La serratura ha una forma strana: un quadrifoglio con un buco rosso al centro.')}
+let moon=null;
+function openMoon(){if(S.sel)return nope();
+  const st=[0,0,0,0];const tapR=i=>{st[i]=(st[i]+1)%6;st[i%3+1]=(st[i%3+1]+1)%6};
+  do{for(let k=0;k<14;k++)tapR(1+Math.floor(Math.random()*3))}while(st[1]===0&&st[2]===0&&st[3]===0);
+  moon={st,moves:0};const bg=crop('mare',1135,40,192,192);
+  openPop(lastEvt,`<div class="moon" id="moon">${[0,1,2,3].map(i=>`<div class="rg r${i}" style="${bg}"></div>`).join('')}${[31.8,53,74.2].map(d=>`<div class="sep" style="width:${d}%;height:${d}%"></div>`).join('')}<div class="rim"></div><div class="tick"></div></div>`,
+    'Riporta la luna intera. Toccare un anello lo fa girare… ma trascina con sé anche quello più esterno (e l\'anello esterno trascina quello interno).');
+  moonDraw();addSkip('moon')}
+function moonDraw(){const m=$('moon');if(!m||!moon)return;m.querySelectorAll('.rg').forEach((r,i)=>{r.style.transform=`rotate(${moon.st[i]*60}deg)`})}
+$('content').addEventListener('click',e=>{const m=e.target.closest('#moon');if(!m||!moon)return;const r=m.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)/(r.width/2);
+  const i=d<.45?0:d<.74?1:d<1.04?2:d<1.42?3:-1;if(i<1){if(i===0)setCaption('Il centro della luna non si muove: è lui a fare da guida.');return}
+  moon.st[i]=(moon.st[i]+1)%6;moon.st[i%3+1]=(moon.st[i%3+1]+1)%6;moon.moves++;AU.note(330+i*90);moonDraw();
+  if(moon.st[1]===0&&moon.st[2]===0&&moon.st[3]===0)moonWin()});
+function moonWin(){moon=null;S.f.ostrica=true;$('moon')?.classList.add('ok');AU.sfx('chime');setTimeout(()=>AU.creak(),500);saveGame();
+  setCaption('La luna torna intera e brilla. Sotto di te l\'ostrica trema… e lentamente si apre.');popOnClose=()=>{const im=sceneEl.querySelector('img.bg');if(im){im.style.transition='opacity .8s';im.style.opacity=0}setTimeout(()=>build(cur),800)};winClose(2600)}
+
 /* --- oggetti che hanno bisogno di un altro oggetto: si apre il popup --- */
 const NEEDS={lampada:{need:'olio',when:()=>!S.f.olio,
   cap:()=>S.inv.includes('olio')?'La lampada del becchino è vuota. Prendi l\'olio dalla bisaccia e mettilo nel cerchio.':'La lampada del becchino è vuota: lo stoppino è secco. Senza olio non farà mai luce. Chissà dove se ne trova…',
@@ -1326,7 +1404,7 @@ $('content').addEventListener('click',e=>{if(!e.target.closest('#cmbneed'))retur
 function saveGame(){if(!S||!cur)return;try{localStorage.setItem(SAVEK,JSON.stringify({inv:S.inv,f:S.f,v:S.v,h:S.h||{},cur,hist:hist.slice(-30),o:[...osteAsked],r:[...rosaAsked],p:[...polpoAsked],c:[...corvoAsked],g:[...gabAsked],t:Date.now()}))}catch(e){}}
 function loadGame(){let d;try{d=JSON.parse(localStorage.getItem(SAVEK)||'null')}catch(e){}if(!d||!d.cur||!SC[d.cur])return false;
   S={inv:d.inv||[],sel:null,f:d.f||{},v:d.v||{},h:d.h||{}};osteAsked=new Set(d.o||[]);rosaAsked=new Set(d.r||[]);polpoAsked=new Set(d.p||[]);(d.c||[]).forEach(x=>corvoAsked.add(x));(d.g||[]).forEach(x=>gabAsked.add(x));
-  if(S.f.olio)ITEMS.lampada.name='la lampada del becchino, piena d\'olio';hist=(d.hist||[]).filter(x=>SC[x]);renderBag();$('endbtn').style.display=S.f.fine?'block':'none';cur=null;go(d.cur,true);return true}
+  if(S.f.olio)ITEMS.lampada.name='la lampada del becchino, piena d\'olio';hist=(d.hist||[]).filter(x=>SC[x]);renderBag();$('endbtn').style.display=S.f.fine&&!S.f.cap2?'block':'none';cur=null;go(d.cur,true);return true}
 setInterval(saveGame,4000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});addEventListener('pagehide',saveGame);addEventListener('beforeunload',saveGame);
 
@@ -1369,7 +1447,12 @@ const HINTS=[
  ['botola',()=>!S.f.botola,'Il boccaporto della nave si apre con una parola.','Sul ponte della nave scrivi il nome della nave: CARCASSA.'],
  ['forziere',()=>!S.f.forziere,'Nella cabina il forziere ha un lucchetto a rompicapo.','Tocca il forziere e porta il teschio alla freccia gialla. Se proprio non ci riesci, la campanella nel gioco lo salta per 10 suggerimenti.'],
  ['mappa',()=>!S.f.mappa,'Sul tavolo della cabina c\'è l\'altra metà della mappa.','Tocca il tavolo della cabina e usa la mezza mappa.'],
- ['fine',()=>!S.f.fine,'La mappa porta all\'angelo che dorme, al cimitero.','Al cimitero tocca l\'angelo e usa il teschio-chiave sul teschio scolpito.']];
+ ['fine',()=>!S.f.fine,'La mappa porta all\'angelo che dorme, al cimitero.','Al cimitero tocca l\'angelo e usa il teschio-chiave sul teschio scolpito.'],
+ ['cap2',()=>!S.f.cap2,'Il filo rosso nella nicchia porta lontano.','Tocca il pulsante «Capitolo 2» per salpare con la Carcassa.'],
+ ['sirena',()=>!S.f.sirena,'Le sirene dormono, ma nel sonno parlano.','Tocca la sirena rossa sullo scoglio: nel sonno ti dirà dove cercare.'],
+ ['ostrica',()=>!S.f.ostrica,'Laggiù, sul fondo, c\'è un\'ostrica grande come una botte.','Tuffati dal parapetto della nave e tocca l\'ostrica gigante: rimetti intera la luna cucita sul guscio.'],
+ ['chiave',()=>!S.f.chiave,'L\'ostrica si è aperta. Qualcosa luccica dentro.','Tocca l\'ostrica aperta e prendi la chiave a quadrifoglio.'],
+ ['forzMare',()=>!S.f.forzMare,'Quella chiave ha la forma di una serratura che hai già visto, sulla nave.','Torna sulla nave e usa la chiave sul forziere vicino al timone.']];
 function curHint(){return HINTS.find(h=>h[1]())}
 function showHint(){
   const h=curHint();S.h=S.h||{};
@@ -1429,6 +1512,7 @@ const SKIP={
     $('content').querySelectorAll('.tn').forEach(b=>b.classList.toggle('ok',TROUTE.includes(b.dataset.tn)));
     const g=$('tok');if(g)g.innerHTML=TROUTE.slice(1).map((n,i)=>`<line x1="${TN[TROUTE[i]][4]}" y1="${TN[TROUTE[i]][5]}" x2="${TN[n][4]}" y2="${TN[n][5]}"/>`).join('');
     setCaption('Sei arrivato alla nave! Sul retro della mappa, di pugno di Blackstitch: «La mia cabina si apre col nome della mia nave.»');popOnClose=()=>say('Il nome della nave… l\'hai già sentito, al porto e su questa spiaggia.',5000);AU.sfx('paper');winClose(3400)},
+  moon(){if(!moon)return;moon.st=[0,0,0,0];moonDraw();moonWin()},
   skull(){if(!sk||sk.done)return;sk.p[0][2]=4;const el=$('skb').querySelector('[data-k="0"]');skPos(el,sk.p[0]);skWin()}};
 
 /* --- avvio: continua o nuova partita --- */
