@@ -59,6 +59,9 @@ canvas.fx{pointer-events:none}
 #snd{position:absolute;right:1.2%;top:2%;width:min(8cqw,14cqh);aspect-ratio:300/312;z-index:13;border:0;padding:0;background:url(snd_on.png) center/contain no-repeat;cursor:pointer;filter:drop-shadow(0 4px 8px #000c);transition:transform .15s}
 #snd.off{background-image:url(snd_off.png)}
 #snd:active{transform:scale(.92)}
+.tforb{background:url(it_forbici.png) center/contain no-repeat;filter:drop-shadow(0 3px 3px #000c);transform:rotate(-12deg)}
+.tolio{background:url(it_olio.png) center/contain no-repeat;filter:drop-shadow(0 4px 4px #000c)}
+.tbutton{background:url(it_bottone.png) center/contain no-repeat;filter:drop-shadow(0 3px 4px #000b)}
 .owl{background:url(owl.png) 0 0/500% 100% no-repeat;transform-origin:50% 100%;filter:drop-shadow(0 3px 3px #000a)}
 .owl.drunk,.owl.count{animation:nod 1.1s ease-in-out infinite}
 @keyframes nod{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg) translateY(2%)}75%{transform:rotate(7deg) translateY(2%)}}
@@ -102,10 +105,10 @@ body.popbag #bag{z-index:17;transform:translateX(-50%) scale(.72);transform-orig
 #pop.withbag{top:39%;width:min(80cqw,calc(74cqh * 1400 / 877))}
 .pick{position:absolute;left:0;top:0;z-index:32;pointer-events:none;filter:drop-shadow(0 0 16px #ffd27a) drop-shadow(0 6px 8px #000a)}
 .fungobox{position:relative;height:100%;aspect-ratio:1.6;border-radius:12px;background:url(burlap.jpg) center/cover;box-shadow:inset 0 0 0 3px #6b3a22,inset 0 0 40px #000a;overflow:hidden}
-.fungobox .fp{position:absolute;left:30%;top:12%;width:40%;aspect-ratio:300/260;background:url(it_fungo.png) center/100% 100% no-repeat;border:0;padding:0;cursor:pointer}
-.fungobox .stem{clip-path:inset(63% 0 0 0);pointer-events:none}
-.fungobox .cap{clip-path:inset(0 0 37% 0);background-color:transparent}
-.fungobox .cutline{position:absolute;left:41%;top:61%;width:18%;height:3%;border-radius:50%;background:#e9d3b0;box-shadow:inset 0 -2px 3px #8a6a4a;opacity:0;transition:opacity .4s}
+.fungobox .fp{position:absolute;left:28%;top:9%;width:44%;aspect-ratio:371/420;background:url(it_fungo.png) center/100% 100% no-repeat;border:0;padding:0;cursor:pointer}
+.fungobox .stem{clip-path:inset(86% 0 0 0);pointer-events:none}
+.fungobox .cap{clip-path:inset(0 0 14% 0);background-color:transparent}
+.fungobox .cutline{position:absolute;left:42.5%;top:77.5%;width:11%;height:3%;border-radius:50%;background:#e9d3b0;box-shadow:inset 0 -2px 3px #8a6a4a;opacity:0;transition:opacity .4s}
 .mapz{position:relative;height:100%;aspect-ratio:640/400;max-width:100%}
 .mapz .mh{position:absolute;top:0;height:100%;width:52.2%;filter:drop-shadow(0 4px 6px #0008)}
 .mapz .l{left:0}.mapz .r{right:0;opacity:0;transition:opacity .9s}
@@ -178,14 +181,14 @@ body.popbag #bag{z-index:17;transform:translateX(-50%) scale(.72);transform-orig
 .dark{inset:0;width:100%;height:100%;pointer-events:none;background:radial-gradient(circle at 72.5% 33%,rgba(0,0,0,.25) 0,rgba(0,0,0,.94) 16%);transition:opacity 1.4s}
 .dark.off{opacity:0}
 .simon{display:grid;grid-template-columns:repeat(4,1fr);gap:5%;width:92%;align-items:center}
-.mush{aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;box-shadow:0 4px 10px #0008,inset 0 0 0 3px #6b3a22;filter:brightness(.62);transition:filter .15s,transform .15s;background-repeat:no-repeat}
+.mush{aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;background:#3a1f16 url(it_fungo.png) center 55%/68% auto no-repeat !important;box-shadow:0 4px 10px #0008,inset 0 0 0 3px #6b3a22;filter:brightness(.62);transition:filter .15s,transform .15s;background-repeat:no-repeat}
 .mush.lit{filter:brightness(1.45) saturate(1.3);transform:scale(1.1);box-shadow:0 0 26px #ffd27a,inset 0 0 0 3px #ffd27a}
 .memo{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%}
 .mc{aspect-ratio:1;border:0;padding:0;cursor:pointer;perspective:500px;background:transparent;position:relative}
 .mc .in{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d}
 .mc.up .in,.mc.ok .in{transform:rotateY(180deg)}
 .mc .f,.mc .b{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 3px 6px #0007}
-.mc .b{background:url(burlap.jpg) center/cover;outline:2px dashed #a8452a;outline-offset:-6px}
+.mc .b{background:url(memo_back.png) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 3px 4px #0008)}
 .mc .f{transform:rotateY(180deg);background-repeat:no-repeat}
 .mc.ok .f{box-shadow:0 0 0 3px #e0a33c}
 .lo{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:5px;height:100%;aspect-ratio:510/260;max-width:100%}
@@ -234,6 +237,11 @@ body.skon #msg{left:10.5%;top:16%;max-width:19%;font-size:clamp(14px,1.8cqi,22px
 .hbox .pk b{font-size:1.5em;color:#f3dcae}.hbox .pk small{opacity:.85}
 .hbox .cnt{color:#f3dcae;font-size:clamp(16px,2.2cqi,26px)}
 #newg{left:auto;right:3%;transform:none;font-size:clamp(14px,2cqi,24px);animation:none;opacity:.9;display:none}
+
+.skipg{position:absolute;left:6.5%;top:8%;width:9.5%;aspect-ratio:360/341;border:0;padding:0;cursor:pointer;background:url(hint.png) center/contain no-repeat;filter:drop-shadow(0 3px 6px #000b);z-index:5;transition:transform .15s}
+.skipg:active{transform:scale(.92)}
+.skipg span{position:absolute;right:-12%;top:-10%;min-width:52%;aspect-ratio:1;border-radius:50%;background:#a3241b;color:#fff3d6;font:clamp(12px,1.8cqi,22px)/1 "Caveat Brush",cursive;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #2c160c,0 2px 5px #000a}
+#skp .skipg{left:1.5%;top:auto;bottom:4%;width:min(9cqw,16cqh)}
 </style>
 </head>
 <body>
@@ -271,7 +279,7 @@ body.skon #msg{left:10.5%;top:16%;max-width:19%;font-size:clamp(14px,1.8cqi,22px
 <script>
 {
 const $=id=>document.getElementById(id),stage=$('stage'),sceneEl=$('scene');
-const ITEMS={carte:{img:'it_carte.png',name:'il mazzo del banco'},moneta:{img:'it_moneta.png',name:'una moneta appiccicosa'},boccale:{img:'it_boccale.png',name:'un boccale di birra tiepida'},rum:{img:'it_rum.png',name:'una bottiglia di rum del polpo'},bottone:{img:'it_bottone.png',name:'il bottone del gufo'},grappa:{img:'it_sali.png',name:'la grappa tripla X'},sapone:{img:'it_sapone.png',name:'una saponetta mai usata'},manifesto:{img:'it_manifesto.png',name:'il manifesto della veglia'},fungo:{img:'it_cappello.png',name:'il cappello di un fungo a pois'},specchio:{img:'it_specchio.png',name:'uno specchio nuovo di zecca'},lampada:{img:'it_lampada.png',name:'la lampada a olio del becchino'},bussola:{img:'it_bussola.png',name:'la bussola del becchino'},forbici:{img:'it_forbici.png',name:'le forbici del becchino'},pergamena:{img:'it_pergamena.png',name:'mezza mappa'},corda:{img:'it_corda.png',name:'una corda robusta'},olio:{img:'it_olio.png',name:'l\'olio per lanterne'},
+const ITEMS={carte:{img:'it_carte.png',name:'il mazzo del banco'},moneta:{img:'it_moneta.png',name:'una moneta appiccicosa'},boccale:{img:'it_boccale.png',name:'un boccale di birra tiepida'},rum:{img:'it_rum.png',name:'una bottiglia di rum del polpo'},bottone:{img:'it_bottone.png',name:'il bottone del gufo'},grappa:{img:'it_sali.png',name:'la grappa tripla X'},sapone:{img:'it_sapone.png',name:'una saponetta mai usata'},manifesto:{img:'it_manifesto.png',name:'il manifesto della veglia'},fungo:{img:'it_fungo.png',name:'un fungo a pois'},specchio:{img:'it_specchio.png',name:'uno specchio nuovo di zecca'},lampada:{img:'it_lampada.png',name:'la lampada a olio del becchino'},bussola:{img:'it_bussola.png',name:'la bussola del becchino'},forbici:{img:'it_forbici.png',name:'le forbici del becchino'},pergamena:{img:'it_pergamena.png',name:'mezza mappa'},corda:{img:'it_corda.png',name:'una corda robusta'},olio:{img:'it_olio.png',name:'l\'olio per lanterne'},
  teschio:{img:'it_teschio.png',name:'il teschio-chiave di Blackstitch'},
  taccuino:{img:'it_taccuino.png',name:'il taccuino del becchino',read:'Dal taccuino del becchino: «Blackstitch: la benda è cucita stretta, ci vogliono le mie forbici. Le ho lasciate al faro.» E più sotto: «La Carcassa custodisce l\'altra metà. Non dirlo a nessuno, vecchio mio.»'}};
 const PLACES=[['bar','Il Boccale Marcio'],['porto','Il porto'],['foresta','La foresta'],['stanza','Casa della Rosa'],['bagno','Il bagno'],['bosco','Il bosco'],['cancello','Il cancello'],['cimitero','Il cimitero'],['tomba','La cripta'],['sentiero','Il sentiero'],['faro','Il faro'],['spiaggia','La spiaggia'],['ponte','La Carcassa'],['cabina','La cabina']];
@@ -443,8 +451,8 @@ const SC={
    {r:[870,480,1650,841],act:faroTable},
    {r:[960,560,1340,740],act:faroMap},
    {r:[1150,0,1660,270],act:lens},
-   {r:[1385,668,1512,782],act:Z(e=>{},null,{pick:true,cap:'Alla luce del faro: tra mappe e compassi, un paio di forbici con fili rossi tra le lame.',targets:[{r:[1385,668,1512,782],act:(e,b)=>{if(S.f.forbici)return;S.f.forbici=true;give('forbici',b||e.target);build(cur);setCaption('Le forbici del becchino! Ancora affilate. Potrebbero servire a tagliare… o a scucire.')}}]}),when:()=>S.f.luceFaro&&!S.f.forbici},
-   {r:[1418,385,1542,535],act:Z(e=>{},null,{pick:true,cap:'Una bottiglia impagliata in una rete. Dentro sciaborda qualcosa di denso: olio da lanterna.',targets:[{r:[1418,385,1542,535],act:(e,b)=>{if(S.f.preso_olio)return;S.f.preso_olio=true;give('olio',b||e.target);build(cur);setCaption('Olio per lanterne. Il becchino ne teneva una scorta qui, per le sue notti al faro.')}}]}),when:()=>!S.f.preso_olio},
+   {r:[1385,668,1512,782],act:Z(e=>{},null,{pick:true,cap:'Alla luce del faro: tra mappe e compassi, un paio di forbici con fili rossi tra le lame.',fx:()=>S.f.forbici?[]:[['tforb',1378,668,140,93]],targets:[{r:[1385,668,1512,782],act:(e,b)=>{if(S.f.forbici)return;S.f.forbici=true;document.querySelectorAll('.tforb').forEach(x=>x.remove());give('forbici',b||e.target);build(cur);setCaption('Le forbici del becchino! Ancora affilate. Potrebbero servire a tagliare… o a scucire.')}}]}),when:()=>S.f.luceFaro&&!S.f.forbici},
+   {r:[1205,440,1300,575],act:Z(e=>{},null,{pick:true,cap:'Sul tavolo, accanto alla candela, una bottiglia col tappo di sughero. Dentro sciaborda qualcosa di denso: olio da lanterna.',fx:()=>S.f.preso_olio?[]:[['tolio',1215,450,72,108]],targets:[{r:[1205,440,1300,575],act:(e,b)=>{if(S.f.preso_olio)return;S.f.preso_olio=true;document.querySelectorAll('.tolio').forEach(x=>x.remove());give('olio',b||e.target);build(cur);setCaption('Olio per lanterne. Il becchino ne teneva una scorta qui, per le sue notti al faro.')}}]}),when:()=>S.f.luceFaro&&!S.f.preso_olio},
   ]},
  spiaggia:{img:'spiaggia.jpg',W:1870,H:841,
   flames:[],
@@ -500,8 +508,8 @@ const SC={
   smoke:[[1336,70]],
   hot:[
    {r:[1064,381,1226,646],act:Z(door,()=>S.f.porta)},
-   {r:[297,67,409,179],act:Z(owl,()=>S.f.gufo,{rect:[0,0,700,378],fx:()=>[['owl'+(S.f.gufo?' count':''),305,62,96,114]],targets:[{r:[297,67,409,179],act:owl},{r:[43,246,132,333],act:treeButton}]})},
-   {r:[43,246,132,333],act:Z(treeButton,null,{pick:true,rect:[0,0,700,378],fx:()=>[['owl'+(S.f.gufo?' count':''),305,62,96,114]],cap:()=>S.f.gufo?'Il gufo è impegnato a contare. È il momento: tocca il bottone.':'Un grosso bottone a quattro buchi, cucito alla corteccia. Il gufo non lo perde di vista.',targets:[{r:[297,67,409,179],act:owl},{r:[43,246,132,333],act:treeButton}]}),when:()=>!S.f.bottone},
+   {r:[297,67,409,179],act:Z(owl,()=>S.f.gufo,{rect:[0,0,700,378],fx:()=>[['owl'+(S.f.gufo?' count':''),305,62,96,114],...(S.f.bottone?[]:[['tbutton',47,250,80,80]])],targets:[{r:[297,67,409,179],act:owl},{r:[43,246,132,333],act:treeButton}]})},
+   {r:[43,246,132,333],act:Z(treeButton,null,{pick:true,rect:[0,0,700,378],fx:()=>[['owl'+(S.f.gufo?' count':''),305,62,96,114],...(S.f.bottone?[]:[['tbutton',47,250,80,80]])],cap:()=>S.f.gufo?'Il gufo è impegnato a contare. È il momento: tocca il bottone.':'Un grosso bottone a quattro buchi, cucito alla corteccia. Il gufo non lo perde di vista.',targets:[{r:[297,67,409,179],act:owl},{r:[43,246,132,333],act:treeButton}]}),when:()=>!S.f.bottone},
    {r:[911,501,1025,614],say:'Un barile con scritto XX. Qui anche la pioggia è alcolica.'},
    {r:[1273,573,1373,662],say:'Una brocca. Dentro c\'è un dente. Non tuo, per fortuna.'},
    {r:[769,331,889,483],say:'La lanterna è accesa. Qualcuno aspetta visite… o cena.'},
@@ -527,7 +535,11 @@ function build(id){
     h+=`<img class="fx" src="p_front.png" alt="" style="${pct(s,0,278,693,191)}">`;
     h+=`<img class="fx" id="pdrool" src="p_drool.png" alt="" style="${pct(s,839,555,34,93)}">`}
   if(id==='bosco'||id==='cancello')h+=`<canvas class="fx" id="flies" style="inset:0;width:100%;height:100%"></canvas>`;
+  if(id==='foresta'&&!S.f.bottone)h+=`<div class="fx tbutton" style="${pct(s,47,250,80,80)}"></div>`;
   if(id==='bosco'&&!S.f.luce)h+=`<div class="fx dark" id="dark"></div>`;
+  if(id==='faro'&&!S.f.luceFaro)h+=`<div class="fx dark" id="dark" style="background:radial-gradient(ellipse 17% 30% at 75.1% 15%,rgba(0,0,0,0) 0,rgba(0,0,0,.25) 55%,rgba(0,0,0,.9) 100%)"></div><div class="fx glow pulse" style="left:75%;top:2%;width:22%;aspect-ratio:1;animation-duration:3s;opacity:.5"></div>`;
+  if(id==='faro'&&S.f.luceFaro&&!S.f.forbici)h+=`<div class="fx tforb" style="${pct(s,1378,668,140,93)}"></div>`;
+  if(id==='faro'&&S.f.luceFaro&&!S.f.preso_olio)h+=`<div class="fx tolio" id="tolio" style="${pct(s,1215,450,72,108)}"></div>`;
   if(id==='faro'&&S.f.luceFaro)h+=`<div class="fx glow pulse" style="left:75%;top:12%;width:40%;aspect-ratio:1;animation-duration:4s"></div>`;
   if(id==='bar')h+=`<img class="fx sign" src="sign.png" alt="" style="${pct(s,338,28,195,164)}">`;
   if(id==='foresta'){h+=`<div class="fx owl${S.f.gufo?' count':''}" id="owl" style="${pct(s,305,62,96,114)}"></div>`;if(S.f.bottone)h+=`<div class="fx patch" style="${pct(s,40,242,94,94)}${crop(id,164,284,94,94)}"></div>`;
@@ -604,14 +616,16 @@ async function mugUnderTap(x,y){
   give('boccale',el);await wait(120);el.remove()}
 
 /* ---------- popup con zoom ---------- */
-function openPop(fromEvt,html,cap){
+let popSeq=0;
+function winClose(ms=2600){const q=popSeq;setTimeout(()=>{if(popOpen&&popSeq===q&&!animating)closePop();else if(popOpen&&popSeq===q)setTimeout(()=>{if(popOpen&&popSeq===q)closePop()},1200)},ms)}
+function openPop(fromEvt,html,cap){popSeq++;
   const p=$('pop'),st=stage.getBoundingClientRect();
   if(fromEvt){const pr=p.getBoundingClientRect?null:null;const x=(fromEvt.clientX-st.left)/st.width*100,y=(fromEvt.clientY-st.top)/st.height*100;
     p.style.transformOrigin='50% 50%'}
-  zr=null;$('pop').classList.remove('withbag');document.body.classList.remove('popbag');$('content').innerHTML=html;setCaption(cap||'');
+  document.querySelectorAll('#pop .skipg').forEach(x=>x.remove());zr=null;$('pop').classList.remove('withbag');document.body.classList.remove('popbag');$('content').innerHTML=html;setCaption(cap||'');
   $('veil').classList.add('on');p.classList.add('on');popOpen=true;$('msg').classList.remove('show')}
 let popOnClose=null;
-function closePop(quiet){$('pop').classList.remove('on');$('veil').classList.remove('on');popOpen=false;game=null;sim=null;memo=null;zr=null;$('pop').classList.remove('withbag');document.body.classList.remove('popbag');const f=popOnClose;popOnClose=null;if(f)f()}
+function closePop(quiet){document.querySelectorAll('#pop .skipg').forEach(x=>x.remove());$('pop').classList.remove('on');$('veil').classList.remove('on');popOpen=false;game=null;sim=null;memo=null;zr=null;$('pop').classList.remove('withbag');document.body.classList.remove('popbag');const f=popOnClose;popOnClose=null;if(f)f()}
 $('close').addEventListener('click',()=>closePop());$('veil').addEventListener('click',()=>closePop());
 let lastEvt=null;stage.addEventListener('pointerdown',e=>lastEvt=e,true);
 
@@ -664,10 +678,10 @@ function startShell(){
       let a=Math.floor(Math.random()*3),b=(a+1+Math.floor(Math.random()*2))%3;
       const ia=g.pos.indexOf(a),ib=g.pos.indexOf(b);g.pos[ia]=b;g.pos[ib]=a;
       g.cards.forEach((c,i)=>c.style.left=(6+g.pos[i]*31)+'%');setTimeout(step,380)};
-    setTimeout(step,650)},1300)}
+    setTimeout(step,650)},1300);addSkip('shell')}
 $('content').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c||!game||!game.ready)return;
   game.ready=false;const i=+c.dataset.c;c.classList.remove('down');
-  if(i===game.ace){S.f.vinto=true;S.f.carte=true;setCaption('Asso! Gorgo ti lancia una moneta, poi crolla di nuovo sul mazzo… e tu gli sfili anche quello.');
+  if(i===game.ace){S.f.vinto=true;S.f.carte=true;AU.sfx('coin');setCaption('Asso! Gorgo ti lancia una moneta, poi crolla di nuovo sul mazzo… e tu gli sfili anche quello.');
     setTimeout(()=>{give('moneta',c);setTimeout(()=>give('carte',c),900);setTimeout(()=>{closePop();build(cur);say('Una moneta e un mazzo truccato. Da qualche parte qui dentro, qualcosa si paga.')},2200)},600)}
   else{setTimeout(()=>game.cards[game.ace].classList.remove('down'),450);
     setCaption(i===0?'Il Re ti sorride senza labbra. Gorgo ride nel sonno. Tocca le carte per riprovare.':'La Regina ti fa l\'occhiolino con un\'orbita vuota. Tocca le carte per riprovare.');
@@ -746,14 +760,14 @@ function mirror(){
   moves=0;const X=295,Y=193,T=106;
   openPop(lastEvt,`<div class="mirror slide">${[...Array(N*N-1).keys()].map(t=>`<button class="tile" data-t="${t}" aria-label="frammento ${t+1}" style="${crop('stanza',X+(t%N)*T,Y+Math.floor(t/N)*T,T,T)}"></button>`).join('')}<div class="lips">3 1 7</div></div>`,
    'Lo specchio è in frantumi. Fai scorrere i frammenti nello spazio vuoto per ricomporre il volto.');
-  placeTiles()}
+  placeTiles();addSkip('mirror')}
 $('content').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||b.closest('.ok'))return;
   const t=+b.dataset.t,pos=board.indexOf(t),e0=board.indexOf(EMPTY);
   const adj=(Math.abs(pos-e0)===N)||(Math.abs(pos-e0)===1&&Math.floor(pos/N)===Math.floor(e0/N));
   if(!adj){AU.sfx('coin',.15);b.animate([{transform:'translateX(0)'},{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],{duration:180});return}
   [board[pos],board[e0]]=[board[e0],board[pos]];moves++;placeTiles();AU.sfx('shuffle');
   if(board.every((x,i)=>x===i)){S.f.specchio=true;const m=b.closest('.mirror');
-    setTimeout(()=>{m.insertAdjacentHTML('afterbegin',`<div class="tile last" style="${crop('stanza',507,405,106,106)}left:66.667%;top:66.667%"></div>`);m.classList.add('ok');AU.sfx('coin');setCaption(`Il volto della bambola torna intero (${moves} mosse). E sopra, col rossetto, compare una scritta: 3 1 7… il baule.`)},350);
+    setTimeout(()=>{m.insertAdjacentHTML('afterbegin',`<div class="tile last" style="${crop('stanza',507,405,106,106)}left:66.667%;top:66.667%"></div>`);m.classList.add('ok');AU.sfx('chime');setCaption(`Il volto della bambola torna intero (${moves} mosse). E sopra, col rossetto, compare una scritta: 3 1 7… il baule.`);winClose(3200)},350);
     popOnClose=()=>{build(cur);say('3 1 7. Meglio ricordarselo.')}}});
 /* lucchetto del baule */
 let code=[0,0,0];
@@ -762,7 +776,7 @@ function chest(){
   code=[0,0,0];
   openPop(lastEvt,`<div class="lock">${code.map((d,i)=>`<button class="dial" data-d="${i}">${d}</button>`).join('')}</div>`,'Un lucchetto a tre rotelle. Tocca le rotelle per cambiare i numeri.')}
 $('content').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||S.f.baule)return;const i=+b.dataset.d;code[i]=(code[i]+1)%10;b.textContent=code[i];AU.sfx('coin',.2);
-  if(code.join('')==='317'){S.f.baule=true;AU.creak();setCaption('Clac! Il lucchetto cede. Dentro, avvolto in un boa di piume, c\'è uno specchio nuovo di zecca. Mai usato: lei aspettava un\'occasione.');
+  if(code.join('')==='317'){S.f.baule=true;AU.sfx('unlock');setTimeout(()=>AU.creak(),400);setCaption('Clac! Il lucchetto cede. Dentro, avvolto in un boa di piume, c\'è uno specchio nuovo di zecca. Mai usato: lei aspettava un\'occasione.');
     setTimeout(()=>{give('specchio',b);setTimeout(()=>{closePop();build(cur)},1000)},700)}});
 /* ================= CAPITOLO 2: bosco, cimitero, faro, spiaggia, Carcassa ================= */
 const ARRIVE={bosco:'Il bosco dietro il cottage. Buio come l\'interno di un sacco.',cancello:'Il cancello del cimitero di Rotten City. Un corvo ti studia dall\'alto.',
@@ -788,6 +802,7 @@ function toGate(){
 const MUSH=[[330,262,175,175],[436,378,96,96],[205,660,200,200],[1585,690,170,170]],NOTE=[392,523,659,784];
 let sim=null;
 async function frog(){
+  AU.croak(1);
   if(S.f.rospo)return say('Il rospo ti saluta con la lingua. Ha ancora la bussola sulla coscienza.');
   if(!S.f.rospoPieno){
     if(S.sel==='fungo'){animating=true;AU.sfx('whoosh');const t=throwItem('fungo',[{x:300,y:380,s:1,r:-40,t:.55},{x:225,y:520,s:.5,r:20,o:0,t:1}],1100);take('fungo');await t;AU.sfx('gulp');animating=false;S.f.rospoPieno=true;
@@ -795,8 +810,8 @@ async function frog(){
     if(S.sel)return nope();
     return say('«Croak. Io qui canto con i funghi», dice il rospo. «Ma a stomaco vuoto non canto. Un fungo, magari a pois.»')}
   if(S.sel)return nope();
-  openPop(lastEvt,`<div class="simon">${MUSH.map((m,i)=>`<button class="mush" data-mu="${i}" aria-label="fungo ${i+1}" style="${crop('bosco',...m)}"></button>`).join('')}</div>`,'Il rospo gonfia la gola: «Ascolta i funghi e ripeti. Tre canzoni. Sbagli una nota e si ricomincia.»');
-  sim={seq:[],step:0,round:0,ready:false};setTimeout(()=>sim&&simRound(),1600)}
+  openPop(lastEvt,`<div class="simon">${MUSH.map((m,i)=>`<button class="mush" data-mu="${i}" aria-label="fungo ${i+1}"></button>`).join('')}</div>`,'Il rospo gonfia la gola: «Ascolta i funghi e ripeti. Tre canzoni. Sbagli una nota e si ricomincia.»');
+  sim={seq:[],step:0,round:0,ready:false};setTimeout(()=>sim&&simRound(),1600);addSkip('sim')}
 function flashM(i){const b=$('content').querySelector(`[data-mu="${i}"]`);if(!b)return;b.classList.add('lit');AU.note(NOTE[i]);setTimeout(()=>b.classList.remove('lit'),360)}
 function simRound(){const g=sim;g.ready=false;while(g.seq.length<g.round+3)g.seq.push(Math.floor(Math.random()*4));g.step=0;
   setCaption(`Canzone ${g.round+1} di 3: ascolta…`);g.seq.forEach((m,k)=>setTimeout(()=>{if(sim===g)flashM(m)},500+k*620));
@@ -806,7 +821,7 @@ $('content').addEventListener('click',e=>{const b=e.target.closest('[data-mu]');
   if(++sim.step<sim.seq.length)return;
   sim.ready=false;if(++sim.round<3){const g=sim;setCaption('«Non male, per uno straccio.» Prossima canzone…');return setTimeout(()=>{if(sim===g)simRound()},1100)}
   S.f.rospo=true;sim=null;setCaption('Il rospo applaude con le zampe, ha un singhiozzo e sputa qualcosa di lucido: la bussola del becchino! «L\'avevo ingoiata per sbaglio. Tre settimane fa.»');
-  setTimeout(()=>give('bussola',b),900);popOnClose=()=>{build(cur);say('Con la bussola, forse, il sentiero nella nebbia smette di girare in tondo.')}});
+  AU.croak(1);setTimeout(()=>{AU.sfx('gulp');give('bussola',b)},900);popOnClose=()=>{build(cur);say('Con la bussola, forse, il sentiero nella nebbia smette di girare in tondo.')};winClose(3000)});
 /* --- cancello: corvo --- */
 const CORVO=[['Chi sei?','«Cra. Il custode delle chiavi del cimitero. Senza chiavi, da quando il vecchio è morto. Lui non chiudeva mai: “i morti non scappano”, diceva.»'],
  ['Hai visto cosa è successo al becchino?','«Ho visto un\'ombra con un ago lunghissimo, la notte della luna storta. Poi il vecchio non ha più scavato. L\'ombra è andata verso il porto.»'],
@@ -828,15 +843,15 @@ function chapel(){
   const deck=[0,1,2,3,4,5,0,1,2,3,4,5].sort(()=>Math.random()-.5);
   openPop(lastEvt,`<div class="memo">${deck.map((k,i)=>`<button class="mc" data-mc="${i}" data-k="${k}" aria-label="pietra ${i+1}"><div class="in"><div class="b"></div><div class="f" style="${crop('cimitero',...MEMO[k])}"></div></div></button>`).join('')}</div>`,
     'Sulla porta della cappella, dodici pietre girate. Trova le coppie: il becchino ci riusciva a occhi chiusi.');
-  memo={first:null,lock:false,pairs:0,tries:0}}
+  memo={first:null,lock:false,pairs:0,tries:0};addSkip('memo')}
 $('content').addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(!b||!memo||memo.lock||b.classList.contains('up')||b.classList.contains('ok'))return;
   b.classList.add('up');AU.sfx('shuffle');
   if(!memo.first){memo.first=b;return}
   const a=memo.first;memo.first=null;memo.tries++;
   if(a.dataset.k===b.dataset.k){a.classList.add('ok');b.classList.add('ok');AU.sfx('coin',.4);
-    if(++memo.pairs===6){S.f.cappella=true;memo=null;AU.creak();
+    if(++memo.pairs===6){S.f.cappella=true;memo=null;AU.sfx('grind');
       setCaption('La porta della cappella si apre con un sospiro di polvere. Sull\'altare c\'è il taccuino del becchino. Dietro, una scala crollata scende nella cripta.');
-      setTimeout(()=>give('taccuino',b),900);popOnClose=()=>{build(cur);say(ITEMS.taccuino.read,9000)}}
+      setTimeout(()=>give('taccuino',b),900);popOnClose=()=>{build(cur);say(ITEMS.taccuino.read,9000)};winClose(3000)}
     return}
   memo.lock=true;const m=memo;setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');if(memo===m)m.lock=false},850)});
 async function angel(){
@@ -871,11 +886,11 @@ function lens(){
   do{st.fill(1);for(let k=0;k<6;k++)press(Math.floor(Math.random()*9))}while(st.every(v=>v));
   lo={st,press,moves:0};
   openPop(lastEvt,`<div class="lo">${st.map((v,i)=>`<button class="pane${v?'':' off'}" data-lo="${i}" aria-label="vetro ${i+1}" style="${crop('faro',1150+(i%3)*170,Math.floor(i/3)*87,170,87)}"></button>`).join('')}</div>`,
-    'I nove vetri della lanterna. Toccarne uno lo accende o lo spegne, insieme ai vetri vicini. Accendili tutti.')}
+    'I nove vetri della lanterna. Toccarne uno lo accende o lo spegne, insieme ai vetri vicini. Accendili tutti.');addSkip('lens')}
 $('content').addEventListener('click',e=>{const b=e.target.closest('[data-lo]');if(!b||!lo)return;lo.press(+b.dataset.lo);lo.moves++;AU.note(523+lo.moves%5*40);
   $('content').querySelectorAll('[data-lo]').forEach((p,i)=>p.classList.toggle('off',!lo.st[i]));
   if(lo.st.every(v=>v)){lo=null;S.f.luceFaro=true;AU.sfx('coin');
-    setCaption('La lanterna si accende! Il fascio spazza la stanza… e sul tavolo luccica qualcosa che prima era nel buio.');popOnClose=()=>{build(cur);say('Il faro è di nuovo acceso. Ora sul tavolo si vede tutto.')}}});
+    setCaption('La lanterna si accende! Il fascio spazza la stanza… e sul tavolo luccica qualcosa che prima era nel buio.');popOnClose=()=>{const d=$('dark');if(d){d.classList.add('off');AU.sfx('whoosh');setTimeout(()=>build(cur),1500)}else build(cur);say('Il faro è di nuovo acceso. Ora sul tavolo si vede tutto.')};AU.sfx('chime');winClose(2200)}});
 function faroTable(){if(S.sel)return nope();say(S.f.luceFaro?'Mappe, una bussola, libri di bordo. Il becchino veniva qui a studiare, non a guardare il mare.':'Troppo buio per frugare sul tavolo: la lanterna del faro è spenta.')}
 function faroMap(){if(S.sel)return nope();say(S.f.luceFaro?'Alla luce del faro, sulla mappa compaiono segni a matita: la Carcassa, una croce sul cimitero e la scritta «metà e metà».':'Una mappa. Al buio sembra solo una macchia.')}
 /* --- spiaggia: messaggio nella bottiglia (la strada di Blackstitch) --- */
@@ -897,7 +912,7 @@ function bottle(){
   const nodes=Object.entries(TN).map(([k,[sc,x,y,w,px,py]])=>`<button class="tn" data-tn="${k}" aria-label="${k}" style="left:${px}%;top:${py}%;${crop(sc,x,y,w,w)}"></button>`).join('');
   openPop(lastEvt,`<div class="trail" id="trail"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke="#5a2a12" stroke-width=".7" stroke-dasharray="1.6 1.2" vector-effect="non-scaling-stroke" style="stroke-width:3px">${ln}</g><g id="tok" fill="none" stroke="#b0201a" stroke-dasharray="3 1.5" vector-effect="non-scaling-stroke" style="stroke-width:5px"></g></svg>${nodes}<img class="tk" id="tk" src="it_bottone.png" alt="" style="left:${TN.palma[4]}%;top:${TN.palma[5]}%"></div>`,
     'Dentro la bottiglia, una mappa e un messaggio di Blackstitch. Parti dalla palma e tocca le tappe una alla volta. '+TPOEM);
-  trMark()}
+  trMark();addSkip('trail')}
 function trMark(){$('content').querySelectorAll('.tn').forEach(b=>{b.classList.toggle('at',b.dataset.tn===TROUTE[tr.step]);b.classList.toggle('ok',TROUTE.indexOf(b.dataset.tn)>-1&&TROUTE.indexOf(b.dataset.tn)<tr.step)})}
 function trEdge(a,b){return TE.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a))}
 async function trWalk(to,ms){const tk=$('tk');const a=tk.animate([{left:tk.style.left,top:tk.style.top},{left:TN[to][4]+'%',top:TN[to][5]+'%'}],{duration:RM?80:ms,easing:'ease-in-out',fill:'forwards'});await a.finished;tk.style.left=TN[to][4]+'%';tk.style.top=TN[to][5]+'%';a.cancel()}
@@ -908,7 +923,7 @@ $('content').addEventListener('click',async e=>{const b=e.target.closest('[data-
   if(TROUTE[tr.step+1]===to){
     const l=document.createElementNS('http://www.w3.org/2000/svg','line');[['x1',TN[at][4]],['y1',TN[at][5]],['x2',TN[to][4]],['y2',TN[to][5]]].forEach(([k,v])=>l.setAttribute(k,v));$('tok').appendChild(l);
     tr.step++;trMark();
-    if(to==='nave'){tr=null;S.f.msg=true;AU.sfx('coin');setCaption('Sei arrivato alla nave! Sul retro della mappa, di pugno di Blackstitch: «La mia cabina si apre col nome della mia nave.»');popOnClose=()=>say('Il nome della nave… l\'hai già sentito, al porto e su questa spiaggia.',5000);return}
+    if(to==='nave'){tr=null;S.f.msg=true;AU.sfx('paper');setTimeout(()=>AU.sfx('coin'),300);winClose(3400);setCaption('Sei arrivato alla nave! Sul retro della mappa, di pugno di Blackstitch: «La mia cabina si apre col nome della mia nave.»');popOnClose=()=>say('Il nome della nave… l\'hai già sentito, al porto e su questa spiaggia.',5000);return}
     const T=['Il granchio ti guarda storto, ma ti lascia passare.','Il barile russa. Sei sulla strada giusta.','Ti inchini alla croce. Il sentiero continua.','Il corvo gracchia: «Più in alto! Più in alto!»','L\'occhio del faro ti saluta. Adesso, a casa.'];
     setCaption(T[tr.step-1]||'Giusto!');tr.busy=false;return}
   tr.fails++;AU.sfx('whoosh');$('trail').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:300});
@@ -923,14 +938,14 @@ function hatch(){
   if(S.sel)return nope();
   const letters=(WORD+'TNO').split('').sort(()=>Math.random()-.5);ana={fill:[],letters};
   openPop(lastEvt,`<div class="ana"><div class="slots">${[...WORD].map((_,i)=>`<button class="ls" data-ls="${i}"></button>`).join('')}</div><div class="tiles">${letters.map((l,i)=>`<button class="lt" data-lt="${i}">${l}</button>`).join('')}</div></div>`,
-    'Il boccaporto della cabina ha un lucchetto a lettere: otto caselle. Tocca le lettere per comporre la parola, tocca una casella per toglierla.')}
+    'Il boccaporto della cabina ha un lucchetto a lettere: otto caselle. Tocca le lettere per comporre la parola, tocca una casella per toglierla.');addSkip('ana')}
 function anaDraw(){const sl=$('content').querySelectorAll('[data-ls]'),tl=$('content').querySelectorAll('[data-lt]');sl.forEach((s,i)=>s.textContent=ana.fill[i]!=null?ana.letters[ana.fill[i]]:'');tl.forEach((t,i)=>t.classList.toggle('used',ana.fill.includes(i)))}
 $('content').addEventListener('click',e=>{if(!ana)return;const t=e.target.closest('[data-lt]'),s=e.target.closest('[data-ls]');
   if(t&&ana.fill.length<WORD.length&&!ana.fill.includes(+t.dataset.lt)){ana.fill.push(+t.dataset.lt);AU.note(500)}
   else if(s&&ana.fill[+s.dataset.ls]!=null){ana.fill.splice(+s.dataset.ls,1);AU.note(330)}else return;
   anaDraw();
   if(ana.fill.length===WORD.length){const w=ana.fill.map(i=>ana.letters[i]).join('');
-    if(w===WORD){ana=null;S.f.botola=true;AU.creak();setCaption('CARCASSA. Il lucchetto scatta e il boccaporto si spalanca: la scala porta alla cabina del capitano.');popOnClose=()=>build(cur)}
+    if(w===WORD){ana=null;S.f.botola=true;AU.sfx('unlock');setTimeout(()=>AU.sfx('thud'),500);winClose(2600);setCaption('CARCASSA. Il lucchetto scatta e il boccaporto si spalanca: la scala porta alla cabina del capitano.');popOnClose=()=>build(cur)}
     else{setCaption(`«${w}»? Il lucchetto non è d'accordo. Togli qualche lettera e riprova.`);$('content').querySelector('.slots').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260})}}});
 /* --- cabina: il lucchetto del forziere (porta il teschio all'uscita) --- */
 const SKX=[362,505,650,798,945,1095],SKY=[112,268,420,568,715,868],SKW=1448,SKH=1086;
@@ -961,16 +976,13 @@ function openSkull(){
     o.innerHTML=`<div id="skb">${bt('undo',40,910,170,1045,'annulla mossa')}${bt('reset',190,910,320,1045,'ricomincia')}${bt('help',1255,915,1395,1045,'aiuto')}</div><div id="skmoves"></div><button id="skclose" aria-label="chiudi"></button>`;
     stage.appendChild(o);skBind(o)}
   closePop();sk={p:SKINIT.map(a=>[...a]),hist:[],moves:0,done:false};skRender();o.classList.add('on');document.body.classList.add('skon');requestAnimationFrame(()=>o.classList.add('vis'));AU.creak();
-  say('Porta il teschio fino alla freccia gialla. Ogni botte e ogni baule si sposta da solo, in tutte le direzioni. Se ti serve, tocca il punto interrogativo.',6000)}
+  say('Porta il teschio fino alla freccia gialla. Ogni botte e ogni baule si sposta da solo, in tutte le direzioni. Il punto interrogativo spiega le regole.',6000);addSkip('skull',o)}
 function closeSkull(){const o=$('skp');o.classList.remove('vis');document.body.classList.remove('skon');setTimeout(()=>o.classList.remove('on'),450)}
 function skBind(o){let dr=null;
   o.addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(e.target.id==='skclose'){closeSkull();return}if(!b||!sk||sk.done)return;const a=b.dataset.sk;
     if(a==='undo'){if(!sk.hist.length)return say('Non c\'è niente da annullare.',2000);sk.p=sk.hist.pop();sk.moves++;AU.note(330);skRender()}
     else if(a==='reset'){sk.hist=[];sk.p=SKINIT.map(x=>[...x]);sk.moves=0;AU.sfx('shuffle');skRender()}
-    else if(a==='help'){const now=performance.now();
-      if(!sk.rules||now-sk.rules>9000){sk.rules=now;return say('Come si gioca: porta il teschio fino alla freccia gialla, a destra. Trascina le botti e i bauli uno alla volta, in alto, in basso, a destra o a sinistra: scivolano finché trovano spazio, ma non si sovrappongono e non escono dalla griglia. Ogni scivolata è una mossa. La freccia storta annulla l\'ultima mossa, quella tonda ricomincia da capo. Tocca di nuovo il punto interrogativo per un suggerimento.',14000)}
-      sk.rules=0;const path=skSolve(sk.p);if(!path)return;const[i]=path[0];const el=$('skb').querySelector(`[data-k="${i}"]`);el.classList.remove('hint');void el.offsetWidth;el.classList.add('hint');
-      say(`Il pappagallo, da lontano: «Cra! Quello! Quello!» Mancano almeno ${path.length} mosse.`,3500)}});
+    else if(a==='help'){say('Come si gioca: porta il teschio fino alla freccia gialla, a destra. Trascina le botti e i bauli uno alla volta, in alto, in basso, a destra o a sinistra: scivolano finché trovano spazio, ma non si sovrappongono e non escono dalla griglia. Ogni scivolata è una mossa. La freccia storta annulla l\'ultima mossa, quella tonda ricomincia da capo.',14000)}});
   o.addEventListener('pointerdown',e=>{const el=e.target.closest('.skpc');if(!el||!sk||sk.done)return;const i=+el.dataset.k,p=sk.p[i],br=$('skb').getBoundingClientRect();
     dr={el,i,p,cw:br.width*(SKX[5]-SKX[0])/5/SKW,ch:br.height*(SKY[5]-SKY[0])/5/SKH,x:e.clientX,y:e.clientY,ax:null,d:0};el.classList.add('drag');el.setPointerCapture(e.pointerId)});
   o.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;
@@ -981,7 +993,7 @@ function skBind(o){let dr=null;
     const ax=dax;if(k&&ax){sk.hist.push(sk.p.map(x=>[...x]));if(ax==='h')sk.p[i][2]+=k;else sk.p[i][1]+=k;sk.moves++;AU.note(p[0]==='skull'?520:260+Math.random()*60)}
     skPos(el,sk.p[i]);$('skmoves').textContent='Mosse: '+sk.moves;if(skWon(sk.p))skWin()};
   o.addEventListener('pointerup',up);o.addEventListener('pointercancel',up)}
-async function skWin(){sk.done=true;const el=$('skb').querySelector('[data-k="0"]');AU.sfx('coin');
+async function skWin(){sk.done=true;const el=$('skb').querySelector('[data-k="0"]');AU.sfx('unlock');
   await el.animate([{transform:'translateX(0)'},{transform:'translateX(120%) rotate(15deg)',opacity:.9}],{duration:RM?100:900,easing:'ease-in',fill:'forwards'}).finished;
   say(`Il teschio esce dalla freccia in ${sk.moves} mosse: clic! Il lucchetto si apre.`,3000);await wait(RM?200:1600);closeSkull();await wait(500);
   S.f.forziere=true;build(cur);giveAt('teschio',1395,580);AU.creak();
@@ -1004,13 +1016,13 @@ $('content').addEventListener('click',async e=>{const c=e.target.closest('#fcap'
   if(S.sel!=='forbici'){if(S.sel)return nope();return setCaption('Tiri, ma il gambo non cede. Servirebbe qualcosa di affilato.')}
   animating=true;S.sel=null;renderBag();const st=stage.getBoundingClientRect(),cr=c.getBoundingClientRect(),sl=slotOf('forbici').getBoundingClientRect();
   const sc=document.createElement('img');sc.className='pick';sc.src=ITEMS.forbici.img;const w=st.width*.08;sc.style.width=w+'px';stage.appendChild(sc);
-  const P=(x,y,r)=>`translate(${x-w/2}px,${y-w/2}px) rotate(${r}deg)`,tx=cr.left-st.left+cr.width*.58,ty=cr.top-st.top+cr.height*.63;
+  const P=(x,y,r)=>`translate(${x-w/2}px,${y-w/2}px) rotate(${r}deg)`,tx=cr.left-st.left+cr.width*.5,ty=cr.top-st.top+cr.height*.86;
   await sc.animate([{transform:P(sl.left-st.left+sl.width/2,sl.top-st.top+sl.height/2,0)},{transform:P(tx+40,ty,-20)}],{duration:RM?100:600,easing:'ease-out',fill:'forwards'}).finished;
   for(let i=0;i<2;i++){AU.sfx('shuffle');await sc.animate([{transform:P(tx+40,ty,-20)},{transform:P(tx,ty,-35)},{transform:P(tx+40,ty,-20)}],{duration:RM?60:260}).finished}
-  sc.remove();$('fcut').style.opacity=1;S.f.fungo=true;setCaption('Zac! Un taglio netto: il cappello si stacca dal gambo.');
+  sc.remove();$('fcut').style.opacity=1;S.f.fungo=true;setCaption('Zac! Un taglio netto alla base: il fungo è tuo.');
   await c.animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate(8%,-14%) rotate(-18deg)',offset:.4},{transform:'translate(30%,6%) rotate(24deg)'}],{duration:RM?100:800,easing:'ease-in',fill:'forwards'}).finished;
   give('fungo',c);setTimeout(()=>{c.style.visibility='hidden'},150);animating=false;build(cur);
-  setTimeout(()=>setCaption('Il cappello del fungo a pois. Puzza di cantina e di segreti: a qualcuno, nel bosco, piacerà.'),1700)});
+  setTimeout(()=>setCaption('Il fungo a pois. Puzza di cantina e di segreti: a qualcuno, nel bosco, piacerà.'),1700)});
 /* la mappa: metà sul tavolo, metà dalla cripta */
 function openMap(){
   openPop(lastEvt,`<div class="mapz${S.f.mappa?' joined':''}" id="mapz"><img class="mh l" src="map_l.png" alt="metà sinistra della mappa"><img class="mh r" src="map_r.png" alt="metà destra della mappa"><button class="slotr" id="mslot">?</button></div>`,
@@ -1062,7 +1074,7 @@ function scatterCards(x,y){const st=stage.getBoundingClientRect();for(let i=0;i<
   d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.4}px) rotate(${r*.5}deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) rotate(${r}deg)`,opacity:0}],{duration:RM?200:1800+Math.random()*1200,easing:'ease-in',fill:'forwards'}).onfinish=()=>d.remove()}}
 function treeButton(e){
   if(!S.f.gufo){AU.hoot(.7);owlTurn();return say('Appena allunghi la mano, il gufo gira la testa tutta intorno. Finché fissa il bottone, non si tocca.')}
-  S.f.bottone=true;say('Mentre il gufo conta, scuci il grosso bottone dalla corteccia. L\'albero sospira, sollevato.');give('bottone',arguments[1]||e.target);setTimeout(()=>build('foresta'),900)}
+  S.f.bottone=true;document.querySelectorAll('.tbutton').forEach(x=>x.remove());say('Mentre il gufo conta, scuci il grosso bottone dalla corteccia. L\'albero sospira, sollevato.');give('bottone',arguments[1]||e.target);setTimeout(()=>build('foresta'),900)}
 async function door(){
   if(S.f.porta)return go('stanza');
   if(S.sel==='bottone'){
@@ -1076,7 +1088,7 @@ function riddle(){
   const opts=['Una botte','Un bottone','Una rete'];
   openPop(lastEvt,`<div style="width:100%"><p class="riddle">«Ho quattro buchi e non affondo mai, tengo chiuso ciò che vuoi, e se mi perdi resti in mutande. Cosa sono?»</p><div class="answers">${opts.map((o,i)=>`<button class="fbtn" data-a="${i}">${o}</button>`).join('')}</div></div>`,'Il battente della porta ha una bocca. E un\'opinione.')}
 $('content').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
-  if(b.dataset.a==='1'){S.f.riddle=true;setCaption('«Esatto. Ora portamelo, e ti apro.»');setTimeout(()=>closePop(),1700)}
+  if(b.dataset.a==='1'){S.f.riddle=true;AU.sfx('chime');setCaption('«Esatto. Ora portamelo, e ti apro.»');setTimeout(()=>closePop(),1700)}
   else setCaption('Il battente ti morde un dito. «Ritenta, genio.»')});
 
 /* ---------- lucciole ---------- */
@@ -1128,6 +1140,13 @@ const AU=(()=>{let C,M,NB,REV,bus=null,timers=[],alive=0;
     o2.frequency.setValueAtTime(f*2,t);o2.frequency.linearRampToValueAtTime(f*1.8,t+len);const g2=C.createGain();g2.gain.value=.15;o2.connect(g2).connect(lp);
     lp.type='lowpass';lp.frequency.value=900;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.14,t+.07);g.gain.setTargetAtTime(.0001,t+len*.7,.08);
     o.connect(lp).connect(g);g.connect(out);g.connect(REV);o.start(t);o2.start(t);o.stop(t+len+.6);o2.stop(t+len+.6)}
+  function croak(out,v=1){const t0=C.currentTime+.05,n=Math.random()<.5?2:3,base=R(95,125);
+    for(let k=0;k<n;k++){const t=t0+k*R(.22,.3),o=C.createOscillator(),lp=C.createBiquadFilter(),bp=C.createBiquadFilter(),g=C.createGain(),am=C.createOscillator(),ag=C.createGain();
+      o.type='sawtooth';o.frequency.setValueAtTime(base*1.15,t);o.frequency.exponentialRampToValueAtTime(base*.85,t+.16);
+      bp.type='bandpass';bp.frequency.value=R(520,700);bp.Q.value=3;lp.type='lowpass';lp.frequency.value=1500;
+      am.frequency.value=R(28,36);ag.gain.value=.5;am.connect(ag).connect(g.gain);
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5*v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);
+      o.connect(bp).connect(lp).connect(g).connect(out);o.start(t);am.start(t);o.stop(t+.22);am.stop(t+.22)}}
   function hoot(out,v=1){const t=C.currentTime+.05,f=R(340,410);hootAt(out,t,f,.45);hootAt(out,t+.95,f*1.03,.22);hootAt(out,t+1.3,f,.22);hootAt(out,t+1.65,f*.97,.5)}
   function foresta(out,id){
     const n=noise(),lp=C.createBiquadFilter(),g=C.createGain();lp.type='lowpass';lp.frequency.value=420;g.gain.value=.04;n.connect(lp).connect(g).connect(out);wander(g.gain,.015,.09,3,id);
@@ -1150,7 +1169,7 @@ const AU=(()=>{let C,M,NB,REV,bus=null,timers=[],alive=0;
       g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.15);o.connect(g).connect(out);g.connect(REV);o.start(t);o.stop(t+.2)},900,2600,id);
     else loopEvery(()=>{const t=C.currentTime;for(let i=0;i<3;i++){const s=t+i*.12,n=noise(),bp=C.createBiquadFilter(),g=C.createGain();bp.type='bandpass';bp.frequency.value=R(180,320);bp.Q.value=2;
       g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.05,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.25);n.connect(bp).connect(g).connect(out);n.stop(s+.3)}},5000,9000,id)}
-  const make={bosco:(o)=>fileLoop('foresta',o,.9),cancello:(o)=>fileLoop('foresta',o,.9),cimitero:(o)=>fileLoop('foresta',o,.8),tomba:(o,id)=>interno(o,id,true),sentiero:(o)=>fileLoop('porto',o,.9),spiaggia:(o)=>fileLoop('porto',o,.9),faro:(o,id)=>{fileLoop('porto',o,.35,true);interno(o,id,false)},ponte:(o,id)=>{fileLoop('porto',o,.5,true);interno(o,id,false)},cabina:(o,id)=>{fileLoop('porto',o,.4,true);interno(o,id,false)},stanza:(o,id)=>{fileLoop('casa',o,.8)},bagno:(o,id)=>{fileLoop('bagno',o,.9)},porto:(o,id)=>{fileLoop('porto',o,.9)},bar:(o,id)=>{fileLoop('bar',o,.9)},foresta:(o,id)=>{fileLoop('foresta',o,.9)}};
+  const make={bosco:(o,id)=>{fileLoop('foresta',o,.9);loopEvery(()=>croak(o,R(.5,.9)),3500,9000,id)},cancello:(o)=>fileLoop('foresta',o,.9),cimitero:(o)=>fileLoop('foresta',o,.8),tomba:(o,id)=>interno(o,id,true),sentiero:(o)=>fileLoop('porto',o,.9),spiaggia:(o)=>fileLoop('porto',o,.9),faro:(o,id)=>{fileLoop('porto',o,.35,true);interno(o,id,false)},ponte:(o,id)=>{fileLoop('porto',o,.5,true);interno(o,id,false)},cabina:(o,id)=>{fileLoop('porto',o,.4,true);interno(o,id,false)},stanza:(o,id)=>{fileLoop('casa',o,.8)},bagno:(o,id)=>{fileLoop('bagno',o,.9)},porto:(o,id)=>{fileLoop('porto',o,.9)},bar:(o,id)=>{fileLoop('bar',o,.9)},foresta:(o,id)=>{fileLoop('foresta',o,.9)}};
   return{
     start(){init();if(C.state==='suspended')C.resume();['bar','foresta','porto','casa','bagno'].forEach(load)},
     scene(id){if(!C)return;alive++;timers.forEach(clearTimeout);timers=[];
@@ -1158,6 +1177,7 @@ const AU=(()=>{let C,M,NB,REV,bus=null,timers=[],alive=0;
       bus=C.createGain();bus.gain.value=0;bus.connect(M);bus.gain.setTargetAtTime(1,C.currentTime+.2,.5);make[id](bus,alive)},
     mute(on){if(C)M.gain.setTargetAtTime(on?0:.9,C.currentTime,.15)},
     hoot(v){if(C&&bus)hoot(bus,v)},
+    croak(v){if(C&&bus)croak(bus,v)},
     note(f){if(!C)return;const t=C.currentTime,o=C.createOscillator(),g=C.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.42);o.connect(g).connect(M);o.start(t);o.stop(t+.5)},
     sfx(n,v=1){if(!C)return;const t=C.currentTime,o=M;
       if(n==='coin'){[1,1.5,2.76].forEach((k,i)=>{const a=C.createOscillator(),g=C.createGain();a.frequency.value=2200*k*v**.3;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12/(i+1),t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.5);a.connect(g).connect(o);a.start(t);a.stop(t+.6)})}
@@ -1165,6 +1185,14 @@ const AU=(()=>{let C,M,NB,REV,bus=null,timers=[],alive=0;
         f.frequency.setValueAtTime(n==='pour'?500:900,t);f.frequency.exponentialRampToValueAtTime(n==='pour'?1100:n==='shuffle'?3500:2600,t+d);
         g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(n==='pour'?.25:.18,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(g).connect(o);s.stop(t+d+.1);
         if(n==='shuffle')for(let i=0;i<6;i++)g.gain.setValueAtTime(i%2?.03:.2,t+.06+i*.07)}
+      const tone=(f,s,d,g0,type='sine',to=null)=>{const a=C.createOscillator(),g=C.createGain();a.type=type;a.frequency.setValueAtTime(f,s);if(to)a.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(g0,s+.006);g.gain.exponentialRampToValueAtTime(.0001,s+d);a.connect(g).connect(o);a.start(s);a.stop(s+d+.05)};
+      const burst=(s,d,fq,q,g0,lp)=>{const n0=noise(),f=C.createBiquadFilter(),g=C.createGain();f.type=lp?'lowpass':'bandpass';f.frequency.value=fq;f.Q.value=q;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(g0,s+.008);g.gain.exponentialRampToValueAtTime(.0001,s+d);n0.connect(f).connect(g).connect(o);n0.stop(s+d+.05)};
+      if(n==='unlock'){burst(t,.05,3200,4,.35);tone(1900,t,.12,.08,'square');burst(t+.18,.06,2600,5,.4);tone(1500,t+.18,.15,.07,'square');burst(t+.34,.12,700,2,.45);tone(180,t+.34,.18,.25,'triangle',90)}
+      if(n==='key'){[0,.07,.15,.22].forEach((d,i)=>{tone(2600+i*420,t+d,.35,.06,'triangle');burst(t+d,.04,5000,6,.15)})}
+      if(n==='thud'){burst(t,.35,220,1,.9,true);tone(85,t,.4,.5,'sine',45);burst(t+.05,.15,900,1.5,.2)}
+      if(n==='grind'){const n0=noise(),f=C.createBiquadFilter(),g=C.createGain();f.type='lowpass';f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(700,t+1.4);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.15);for(let i=0;i<10;i++)g.gain.setValueAtTime(i%2?.25:.5,t+.15+i*.12);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);n0.connect(f).connect(g).connect(o);n0.stop(t+1.7);tone(70,t+1.4,.4,.4,'sine',40)}
+      if(n==='chime'){[784,988,1175,1568].forEach((f,i)=>{tone(f,t+i*.11,1.2,.1);tone(f*2.01,t+i*.11,.6,.03)})}
+      if(n==='paper'){burst(t,.25,2500,.8,.2);burst(t+.2,.3,3200,.8,.18)}
       if(n==='gulp'){for(let i=0;i<3;i++){const a=C.createOscillator(),g=C.createGain(),s=t+i*.28;a.frequency.setValueAtTime(260,s);a.frequency.exponentialRampToValueAtTime(110,s+.16);
         g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.22,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.2);a.connect(g).connect(o);a.start(s);a.stop(s+.25)}}},
     creak(){if(!C||!bus)return;const t=C.currentTime,o=C.createOscillator(),bp=C.createBiquadFilter(),g=C.createGain();o.type='sawtooth';o.frequency.setValueAtTime(60,t);o.frequency.linearRampToValueAtTime(140,t+1.6);
@@ -1285,7 +1313,7 @@ const HINTS=[
  ['olio',()=>!S.f.olio,'Lampada e olio, nella bisaccia, vanno d\'accordo.','Seleziona la lampada nella bisaccia e poi tocca l\'olio: la riempi.'],
  ['fungo',()=>!S.f.fungo,'Nella foresta c\'è un fungo a pois che fa gola a qualcuno.','Tocca il fungo a pois nella foresta e taglialo con le forbici.'],
  ['luce',()=>!S.f.luce,'Il bosco oltre la foresta è troppo buio.','Dalla foresta entra nel bosco (a destra) e usa la lampada piena d\'olio.'],
- ['rospoPieno',()=>!S.f.rospoPieno,'Il rospo del bosco ha fame.','Dai il cappello del fungo al rospo.'],
+ ['rospoPieno',()=>!S.f.rospoPieno,'Il rospo del bosco ha fame.','Dai il fungo a pois al rospo.'],
  ['rospo',()=>!S.f.rospo,'A pancia piena il rospo vuole cantare.','Tocca il rospo e ripeti le sue tre canzoni sui funghi: ti darà la bussola.'],
  ['rotta',()=>!S.f.rotta,'Nel bosco le strade si confondono. Serve chi sa dov\'è l\'est.','Usa la bussola sul cartello del sentiero nel bosco.'],
  ['cappella',()=>!S.f.cappella,'La cappella del cimitero mette alla prova la memoria.','Tocca la cappella e trova tutte e 6 le coppie di pietre.'],
@@ -1294,7 +1322,7 @@ const HINTS=[
  ['benda',()=>!S.f.benda,'Il pirata nella cripta nasconde qualcosa sotto la benda.','Usa le forbici sulla benda del pirata: troverai mezza mappa.'],
  ['msg',()=>!S.f.msg,'Il mare ha portato un messaggio sulla spiaggia.','Dal porto prendi la barca per la spiaggia, apri la bottiglia e segui la strada indicata da Blackstitch.'],
  ['botola',()=>!S.f.botola,'Il boccaporto della nave si apre con una parola.','Sul ponte della nave scrivi il nome della nave: CARCASSA.'],
- ['forziere',()=>!S.f.forziere,'Nella cabina il forziere ha un lucchetto a rompicapo.','Tocca il forziere e porta il teschio alla freccia gialla. Il ? del gioco suggerisce le mosse.'],
+ ['forziere',()=>!S.f.forziere,'Nella cabina il forziere ha un lucchetto a rompicapo.','Tocca il forziere e porta il teschio alla freccia gialla. Se proprio non ci riesci, la campanella nel gioco lo salta per 10 suggerimenti.'],
  ['mappa',()=>!S.f.mappa,'Sul tavolo della cabina c\'è l\'altra metà della mappa.','Tocca il tavolo della cabina e usa la mezza mappa.'],
  ['fine',()=>!S.f.fine,'La mappa porta all\'angelo che dorme, al cimitero.','Al cimitero tocca l\'angelo e usa il teschio-chiave sul teschio scolpito.']];
 function curHint(){return HINTS.find(h=>h[1]())}
@@ -1325,6 +1353,38 @@ const IAP={store:null,
     if(TEST_PURCHASES){grantPack(p.id);return}
     setCaption('Il negozio non è disponibile in questo momento. Controlla la connessione e riprova.')}};
 document.addEventListener('deviceready',()=>IAP.init(),false);
+
+/* --- salta il gioco con 10 suggerimenti --- */
+const SKIPCOST=10;
+function addSkip(key,host){host=host||$('pop');host.querySelectorAll('.skipg').forEach(x=>x.remove());
+  const b=document.createElement('button');b.className='skipg';b.dataset.skip=key;b.setAttribute('aria-label','Salta il gioco: '+SKIPCOST+' suggerimenti');b.innerHTML='<span>'+SKIPCOST+'</span>';host.appendChild(b)}
+const skipMsg=t=>popOpen&&!$('skp')?.classList.contains('on')?setCaption(t):say(t,4500);
+document.addEventListener('click',e=>{const b=e.target.closest('.skipg');if(!b)return;e.stopPropagation();e.preventDefault();
+  if(hints<SKIPCOST){if(b.closest('#skp'))closeSkull();return showShop(`Per saltare il gioco servono ${SKIPCOST} suggerimenti (ne hai ${hints}). Prendine un pacchetto:`)}
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';setTimeout(()=>{b.dataset.sure=''},4000);return skipMsg(`Saltare il gioco costa ${SKIPCOST} suggerimenti (ne hai ${hints}). Tocca di nuovo la campanella per confermare.`)}
+  const k=b.dataset.skip;b.remove();setHints(hints-SKIPCOST);AU.sfx('coin');SKIP[k]();saveGame()},true);
+const SKIP={
+  shell(){if(!game)return;const c=game.cards[game.ace];game.ready=false;game=null;S.f.vinto=true;S.f.carte=true;
+    $('content').querySelectorAll('.card').forEach(x=>x.classList.add('down'));c.classList.remove('down');
+    setCaption('Asso! Gorgo ti lancia una moneta, poi crolla di nuovo sul mazzo… e tu gli sfili anche quello.');
+    setTimeout(()=>{give('moneta',c);setTimeout(()=>give('carte',c),900);setTimeout(()=>{closePop();build(cur);say('Una moneta e un mazzo truccato. Da qualche parte qui dentro, qualcosa si paga.')},2200)},600)},
+  mirror(){board=[...Array(N*N).keys()];placeTiles();S.f.specchio=true;const m=$('content').querySelector('.mirror');
+    setTimeout(()=>{m.insertAdjacentHTML('afterbegin',`<div class="tile last" style="${crop('stanza',507,405,106,106)}left:66.667%;top:66.667%"></div>`);m.classList.add('ok');AU.sfx('chime');setCaption('Il volto della bambola torna intero. E sopra, col rossetto, compare una scritta: 3 1 7… il baule.');winClose(3200)},350);
+    popOnClose=()=>{build(cur);say('3 1 7. Meglio ricordarselo.')}},
+  sim(){sim=null;S.f.rospo=true;setCaption('Il rospo applaude con le zampe, ha un singhiozzo e sputa qualcosa di lucido: la bussola del becchino! «L\'avevo ingoiata per sbaglio. Tre settimane fa.»');
+    AU.croak(1);setTimeout(()=>{AU.sfx('gulp');give('bussola',$('content').querySelector('[data-mu]')||$('content'))},900);popOnClose=()=>{build(cur);say('Con la bussola, forse, il sentiero nella nebbia smette di girare in tondo.')};winClose(3000)},
+  memo(){memo=null;S.f.cappella=true;$('content').querySelectorAll('[data-mc]').forEach(x=>x.classList.add('up','ok'));AU.sfx('grind');
+    setCaption('La porta della cappella si apre con un sospiro di polvere. Sull\'altare c\'è il taccuino del becchino. Dietro, una scala crollata scende nella cripta.');
+    setTimeout(()=>give('taccuino',$('content').querySelector('[data-mc]')||$('content')),900);popOnClose=()=>{build(cur);say(ITEMS.taccuino.read,9000)};winClose(3000)},
+  lens(){lo=null;S.f.luceFaro=true;$('content').querySelectorAll('[data-lo]').forEach(p=>p.classList.remove('off'));
+    setCaption('La lanterna si accende! Il fascio spazza la stanza… e sul tavolo luccica qualcosa che prima era nel buio.');popOnClose=()=>{const d=$('dark');if(d){d.classList.add('off');AU.sfx('whoosh');setTimeout(()=>build(cur),1500)}else build(cur);say('Il faro è di nuovo acceso. Ora sul tavolo si vede tutto.')};AU.sfx('chime');winClose(2200)},
+  ana(){ana=null;S.f.botola=true;const sl=$('content').querySelectorAll('[data-ls]');[...WORD].forEach((l,i)=>{if(sl[i])sl[i].textContent=l});AU.sfx('unlock');setTimeout(()=>AU.sfx('thud'),500);winClose(2600);
+    setCaption('CARCASSA. Il lucchetto scatta e il boccaporto si spalanca: la scala porta alla cabina del capitano.');popOnClose=()=>build(cur)},
+  trail(){tr=null;S.f.msg=true;const tk=$('tk');if(tk){tk.style.left=TN.nave[4]+'%';tk.style.top=TN.nave[5]+'%'}
+    $('content').querySelectorAll('.tn').forEach(b=>b.classList.toggle('ok',TROUTE.includes(b.dataset.tn)));
+    const g=$('tok');if(g)g.innerHTML=TROUTE.slice(1).map((n,i)=>`<line x1="${TN[TROUTE[i]][4]}" y1="${TN[TROUTE[i]][5]}" x2="${TN[n][4]}" y2="${TN[n][5]}"/>`).join('');
+    setCaption('Sei arrivato alla nave! Sul retro della mappa, di pugno di Blackstitch: «La mia cabina si apre col nome della mia nave.»');popOnClose=()=>say('Il nome della nave… l\'hai già sentito, al porto e su questa spiaggia.',5000);AU.sfx('paper');winClose(3400)},
+  skull(){if(!sk||sk.done)return;sk.p[0][2]=4;const el=$('skb').querySelector('[data-k="0"]');skPos(el,sk.p[0]);skWin()}};
 
 /* --- avvio: continua o nuova partita --- */
 let hadSave=false;try{hadSave=!!localStorage.getItem(SAVEK)}catch(e){}
