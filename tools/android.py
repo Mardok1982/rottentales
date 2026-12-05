@@ -82,6 +82,7 @@ if os.path.exists(vg):
     t = open(vg).read()
     import re as _re
     t = _re.sub(r'compileSdkVersion\s*=\s*\d+', 'compileSdkVersion = 35', t)
+    t = _re.sub(r'minSdkVersion\s*=\s*\d+', 'minSdkVersion = 23', t)
     open(vg, 'w').write(t)
 gp = os.path.join(ROOT, 'android', 'gradle.properties')
 with open(gp, 'a') as f:
